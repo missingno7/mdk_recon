@@ -3,6 +3,7 @@
 #define MDK_PLATFORM_H
 
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
 
 enum { MDK_SCREEN_WIDTH = 640, MDK_SCREEN_HEIGHT = 480 };
@@ -17,6 +18,9 @@ typedef struct {
 
 extern VideoOptions video;
 void mdk_video_option(const char *name, const char *value);
+/* Load before command-line options. The launcher then changes to the user directory. */
+void mdk_settings_load(const char *user, char *data, size_t size);
+bool mdk_settings_save(const char *name, const char *value);
 
 int mdk_platform_open(const char *title, char *err, unsigned err_size);
 void mdk_platform_close(void);

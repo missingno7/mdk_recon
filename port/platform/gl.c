@@ -16,12 +16,13 @@ static Uint32 changes[640 * 480];
 static bool drawing, cpu_access, frame_locked, clear_depth, scene_drawn;
 static bool cpu_background, have_target, full_page;
 static SDL_Rect thumbnail;
-static int max_size, samples;
+static int max_size;
+static bool sample_counts[9];
 static bool profile;
 static Uint64 layer_ns, frame_ns, scenes, overlays, frame_overlays;
 
 typedef struct {
-    int w, h;
+    int w, h, samples;
     GLuint scene, color, depth, resolve, resolved_color;
 } Target;
 static Target target;
@@ -69,9 +70,39 @@ static void destroy_target(Target *t)
     SDL_zero(*t);
 }
 
-static bool allocate_target(int w, int h)
+/* GL may round a requested sample count up. Only offer distinct counts
+ * the driver actually provides for our colour format. */
+static void probe_samples(void)
 {
-    Target t = {.w = w, .h = h};
+    GLint limit;
+    gl.GetIntegerv(GL_MAX_SAMPLES, &limit);
+    GLuint rb;
+    gl.GenRenderbuffers(1, &rb);
+    gl.BindRenderbuffer(GL_RENDERBUFFER, rb);
+    SDL_zeroa(sample_counts);
+    int requested = video.samples;
+    video.samples = 0;
+    for (int n = 2; n <= 8 && n <= limit; n *= 2) {
+        GLint actual = 0;
+        gl.RenderbufferStorageMultisample(GL_RENDERBUFFER, n, GL_RGBA8, 8, 8);
+        gl.GetRenderbufferParameteriv(GL_RENDERBUFFER, GL_RENDERBUFFER_SAMPLES, &actual);
+        if (gl.GetError() == GL_NO_ERROR && (actual == 2 || actual == 4 || actual == 8)) {
+            sample_counts[actual] = true;
+            if (n <= requested)
+                video.samples = actual;
+        }
+    }
+    gl.DeleteRenderbuffers(1, &rb);
+}
+
+bool gl_supports_samples(int count)
+{
+    return count == 0 || ((unsigned)count < SDL_arraysize(sample_counts) && sample_counts[count]);
+}
+
+static bool allocate_target(int w, int h, int samples)
+{
+    Target t = {.w = w, .h = h, .samples = samples};
     gl.GenFramebuffers(1, &t.scene);
     gl.BindFramebuffer(GL_FRAMEBUFFER, t.scene);
     t.color = attachment(GL_COLOR_ATTACHMENT0, GL_RGBA8, w, h, samples);
@@ -94,7 +125,7 @@ static bool allocate_target(int w, int h)
     return true;
 }
 
-static bool resize_target(SDL_Rect rect)
+static bool resize_target(SDL_Rect rect, bool allow_fallback)
 {
     int w = SDL_max(1, (rect.w * video.scale + 50) / 100);
     int h = SDL_max(1, (rect.h * video.scale + 50) / 100);
@@ -103,33 +134,62 @@ static bool resize_target(SDL_Rect rect)
         h = SDL_max(1, (int)((Sint64)h * max_size / longer));
         w = SDL_max(1, (int)((Sint64)w * max_size / longer));
     }
-    if (target.w == w && target.h == h)
+    if (target.w == w && target.h == h && target.samples == video.samples &&
+        (target.depth != 0) == video.depth)
         return true;
-    if (allocate_target(w, h))
+    if (allocate_target(w, h, video.samples))
         return true;
-    if (samples) {
+    if (allow_fallback && video.samples && allocate_target(w, h, 0)) {
         fprintf(stderr, "mdk: cannot allocate multisample target, disabling MSAA\n");
-        samples = 0;
-        if (allocate_target(w, h))
-            return true;
+        video.samples = 0;
+        return true;
     }
-    return target.scene != 0;
+    return false;
+}
+
+static void screen_filter(GLuint id)
+{
+    gl.BindTexture(GL_TEXTURE_2D, id);
+    gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, video.linear ? GL_LINEAR : GL_NEAREST);
+    gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, video.linear ? GL_LINEAR : GL_NEAREST);
 }
 
 static GLuint screen_texture(void)
 {
     GLuint id;
     gl.GenTextures(1, &id);
-    gl.BindTexture(GL_TEXTURE_2D, id);
-    gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, video.linear ? GL_LINEAR : GL_NEAREST);
-    gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, video.linear ? GL_LINEAR : GL_NEAREST);
+    screen_filter(id);
     gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
     gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
     gl.TexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, 640, 480, 0, GL_RGBA, GL_UNSIGNED_BYTE, NULL);
     return id;
 }
 
-static bool initialize(SDL_Window *window, int vsync)
+/* Called between frames. Keep the existing target intact if allocation
+ * fails so the menu can restore the old setting and draw the error. */
+bool gl_apply_video(VideoOptions previous)
+{
+    if (previous.scale != video.scale || previous.samples != video.samples ||
+        previous.fill != video.fill || previous.depth != video.depth) {
+        if (!resize_target(output_rect(mdk_window()), false)) {
+            gl.BindFramebuffer(GL_FRAMEBUFFER, 0);
+            return false;
+        }
+    }
+    if (previous.linear != video.linear) {
+        screen_filter(background);
+        screen_filter(overlay);
+        if (retained)
+            screen_filter(retained);
+    }
+    if (previous.linear != video.linear || previous.anisotropy != video.anisotropy)
+        refresh_colors();
+    if (previous.ui_filter != video.ui_filter)
+        gl_update_ui_filter();
+    return true;
+}
+
+static bool initialize(SDL_Window *window)
 {
     context = SDL_GL_CreateContext(window);
     if (!context)
@@ -142,24 +202,20 @@ static bool initialize(SDL_Window *window, int vsync)
     if (!gl_scene_init())
         return false;
     gl.GetIntegerv(GL_MAX_RENDERBUFFER_SIZE, &max_size);
-    int limit;
-    gl.GetIntegerv(GL_MAX_SAMPLES, &limit);
-    samples = SDL_min(video.samples, limit);
+    probe_samples();
     gl.ClearColor(0, 0, 0, 1);
     background = screen_texture();
     overlay = screen_texture();
-    if (!resize_target(output_rect(window)))
+    if (!resize_target(output_rect(window), true))
         return SDL_SetError("cannot allocate GL scene framebuffer");
-    if (!SDL_GL_SetSwapInterval(vsync) && vsync == -1)
-        SDL_GL_SetSwapInterval(1);
     profile = SDL_getenv("MDK_RENDER_STATS") != NULL;
     scenes = overlays = layer_ns = 0;
     fprintf(stderr, "mdk: OpenGL %s, %s, scene %dx%d, MSAA %d\n",
-            gl.GetString(GL_VERSION), gl.GetString(GL_RENDERER), target.w, target.h, samples);
+            gl.GetString(GL_VERSION), gl.GetString(GL_RENDERER), target.w, target.h, target.samples);
     return true;
 }
 
-SDL_Window *gl_open(const char *title, SDL_WindowFlags flags, int vsync)
+SDL_Window *gl_open(const char *title, SDL_WindowFlags flags)
 {
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3);
@@ -168,7 +224,7 @@ SDL_Window *gl_open(const char *title, SDL_WindowFlags flags, int vsync)
     SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
     SDL_Window *window = SDL_CreateWindow(title, video.width, video.height,
                                          flags | SDL_WINDOW_OPENGL | SDL_WINDOW_HIGH_PIXEL_DENSITY);
-    if (window && initialize(window, vsync)) {
+    if (window && initialize(window)) {
         gl_enabled = true;
         return window;
     }
@@ -392,7 +448,7 @@ static void start_target(bool scene)
         retain_view();
     else
         release_view();
-    resize_target(output_rect(mdk_window()));
+    resize_target(output_rect(mdk_window()), true);
     gl.BindFramebuffer(GL_FRAMEBUFFER, target.scene);
     gl.Disable(GL_SCISSOR_TEST);
     Uint64 start = profile ? SDL_GetTicksNS() : 0;

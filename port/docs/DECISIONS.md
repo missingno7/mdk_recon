@@ -2,8 +2,8 @@
 
 ## Shared game
 
-The native and historical targets compile the same 87 game units directly from `src/`. Of these, 48
-are unchanged and 39 have shared adaptations. The historical target keeps its own backend, assembler,
+The native and historical targets compile the same 87 game units directly from `src/`. Of these, 47
+are unchanged and 40 have shared adaptations. The historical target keeps its own backend, assembler,
 file loaders, movie wrappers and save implementation. Native code uses the original call sites and
 takes over the parts that depend on the machine, pointer layout or persistent record format.
 The original material loader already steps through fixed-width fields and allocates with `sizeof`,
@@ -57,7 +57,7 @@ are preserved.
 
 ## Conditional inventory
 
-The first table lists the 11 `MDK_NATIVE` sites and one declaration guard in `src/`.
+The first table lists the 12 `MDK_NATIVE` sites and one declaration guard in `src/`.
 Locations refer to this port revision.
 
 | Site under `src/` | Native behaviour |
@@ -67,6 +67,7 @@ Locations refer to this port revision.
 | `main/finish.c:80` | Use the native movie frame callback |
 | `main/finish.c:431` | Use the SDL event loop and movie surfaces |
 | `main/main.c:461` | Omit the Watcom math error hook |
+| `main/optmenu.c:14` | Select “Video” for row 8 at line 206. The historical expansion remains “Direct3D”. Five blank lines hold the conditional so the diagnostic lines stay at 77 and 107. |
 | `main/optperf.c:19` | `MDK_MOUSE_H` suppresses the integer declaration when the whole mouse record is visible |
 | `main/optsave.c:105` | Use memmove to slide characters within the same save name |
 | `main/soundset.c:358` | Free the expanded corridor BSP |

@@ -12,12 +12,14 @@ MouseStruct mouse;
 Timing g_timing;
 byte menu_palette[768];
 static int frames;
+static int down, click;
 
+void SOUND_Process(float *matrix) { (void)matrix; }
 int options_up(void) { return 0; }
-int options_down(void) { return 0; }
+int options_down(void) { return down; }
 int options_left(void) { return 0; }
 int options_right(void) { return 0; }
-int options_click(void) { return 1; }
+int options_click(void) { return click; }
 void finish_frame(void) { ++frames; }
 void draw_pointer(int x, int y) { (void)x; (void)y; }
 char *gf_text_find(const char *id) { (void)id; return "Quit"; }
@@ -49,7 +51,7 @@ void STREAM_DrawClippedTri(Point3D2D *a, Point3D2D *b, Point3D2D *c, int x, int 
     draw_line_3d(a,b,x);
 }
 
-static void test_video_options(void)
+void test_video_options(void)
 {
     VideoOptions saved = video;
     assert(video.enhanced && video.full_size && video.linear && !video.depth);
@@ -94,13 +96,23 @@ static void test_video_options(void)
 
 void test_options(void)
 {
-    test_video_options();
     unsigned initial = renderer_options;
     open_d3d();
-    assert(GAME_STATE.menu_mode == 14);
+    assert(GAME_STATE.menu_mode == SubModeD3D && !video.enhanced);
+    /* Dummy video falls back to original. Its fourth row opens Direct3D. */
+    down = 1;
+    for (int i = 0; i < 3; ++i)
+        update_d3d_options();
+    down = 0;
+    click = 1;
     update_d3d_options();
-    assert(frames == 1 && config.modified && renderer_options == (initial ^ 1));
+    assert(renderer_options == initial);
+    update_d3d_options();
+    assert(frames == 4 && config.modified && renderer_options == (initial ^ 1));
+    click = 0;
     keys.escape_key = 1;
     update_d3d_options();
-    assert(GAME_STATE.menu_mode == 11);
+    assert(GAME_STATE.menu_mode == SubModeD3D);
+    update_d3d_options();
+    assert(GAME_STATE.menu_mode == SubModeOptions);
 }

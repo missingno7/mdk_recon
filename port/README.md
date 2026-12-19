@@ -41,6 +41,18 @@ directory to isolate a test profile. Keep it outside the game data.
 
 ## Video
 
+Choose **Options → Video** from the main menu, or press **F12** during play and select **Video**.
+Use Up and Down to select a row. Left and Right cycle its values. Enter or a mouse click selects
+the next value. Press Escape or choose Back to return.
+
+Display mode and VSync take effect immediately. With the enhanced renderer you can also change
+render scale, anti-aliasing, anisotropic filtering, texture filtering, the 2D filter, view and
+depth while playing. Scale changes in 25 percentage point steps from 25% to 400%. The menu
+offers the MSAA levels your GPU supports. Anisotropic filtering requires linear texture filtering.
+With the original renderer, **Direct3D options** opens the game's own controls and feature test.
+Changing **Renderer** takes effect **after restart**. The page keeps showing the controls for
+the active renderer until then.
+
 The enhanced renderer uses OpenGL 3.3 core through SDL3. It renders 3D at the drawable resolution
 with perspective-correct textures and colours. Sprites, the HUD and text share that resolution.
 By default, the enhanced renderer fits the same 600 by 360 area to the window at 5:3 throughout
@@ -56,8 +68,10 @@ Alt+Enter switches between a window and fullscreen. In menus the game's pointer 
 system cursor, so the window can be moved, resized or left; play captures the mouse while the
 window has focus.
 
-Put one `name=value` per line in the user directory's `settings.cfg`. The game keeps its own options
-in `MDK.CFG` beside it. Command-line values override the file.
+Video saves each change in the user directory's `settings.cfg`. You can also edit it by hand using
+one `name=value` per line. The game keeps its own options, including Direct3D, in `MDK.CFG` beside it.
+Command-line values override the file for one run. A switch becomes a saved preference only if
+you change that same setting in Video. Alt+Enter alone leaves your saved display mode unchanged.
 Use `--name value` or `--name=value`. For example, `--render-scale 125` and `--render_scale 125`
 are equivalent. Invalid values produce a warning and restore that option's default.
 

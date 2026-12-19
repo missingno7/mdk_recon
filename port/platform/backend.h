@@ -11,6 +11,7 @@
 
 SDL_Window *mdk_window(void);
 SDL_Renderer *mdk_renderer(void);
+bool mdk_apply_vsync(void);
 extern void *game_instance, *game_window;
 extern int window_active, force_software, force_hel;
 int init_window(void *instance, void *previous, char *command, int show);

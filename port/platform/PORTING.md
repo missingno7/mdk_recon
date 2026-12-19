@@ -17,7 +17,8 @@ Original paths refer to the reconstructed PC units at mdk_recon 5f0df89. Native 
 - d3d/d3d_overlay.c (mechanically adapted) original additive RGB565 box, platform includes.
 - d3d/texture.c (substantially rewritten) SDL texture cache, indexed conversion and original material setup.
 - d3d/gfxtback.c (substantially rewritten) wrapped RGB565 rows replace tiled DirectDraw blits.
-- d3d/optd3d.c (mechanically adapted) original menu and feature test with C cross product and SDL cache refresh.
+- d3d/optd3d.c (adapted) Video dispatch and original Direct3D submenu and feature test.
+- optvideo.c and settings.c (new platform code) live Video options and user profile storage.
 - surfaces.c (new platform code) CPU surfaces for the tunnel background.
 - movie.c (new platform code) movie frame surfaces, palette expansion and ending event loop.
 - movie_audio.c (new platform code) SDL stream and PCM ring for decoded movie audio.

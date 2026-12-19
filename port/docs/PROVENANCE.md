@@ -72,7 +72,7 @@ infrastructure falls under part 2.
 | `src/main/optjoy.c` | shared | Original unit |
 | `src/main/optkey.c` | shared | Original unit |
 | `src/main/optload.c` | adapted | Game and menu modes |
-| `src/main/optmenu.c` | shared | Original unit |
+| `src/main/optmenu.c` | adapted | Native Video label on row 8 |
 | `src/main/optmouse.c` | shared | Original unit |
 | `src/main/optperf.c` | adapted | Game and timer fields, separate mouse coordinate names and PC data alignment |
 | `src/main/optsave.c` | adapted | Safe deletion within the save name |
@@ -158,8 +158,10 @@ New SDL device code is covered by part 2. See [backend notes](../platform/PORTIN
 | `platform/movie.c` | new | Ending movie surfaces and event loop |
 | `platform/movie_audio.c` | new | Movie PCM buffering through SDL |
 | `platform/optd3d.c` | replaced | src/d3d/optd3d.c |
+| `platform/optvideo.c` | new | Video menu and live application of settings |
 | `platform/palette.c` | replaced | src/d3d/palette.c |
 | `platform/platform.c` | new | SDL lifetime, renderer and user paths |
+| `platform/settings.c` | new | Profile reader and atomic per-option updates |
 | `platform/surfaces.c` | new | Tunnel surfaces and wrapped blits |
 | `platform/texture.c` | replaced | src/d3d/texture.c |
 | `platform/window.c` | replaced | src/share/window.c |
@@ -185,6 +187,7 @@ New SDL device code is covered by part 2. See [backend notes](../platform/PORTIN
 | `tests/headless.cmake` | new | Launch and image checks against the real program |
 | `platform/tests/backend.c` | adapted | SDL window, input, sound and installed menu image tests |
 | `platform/tests/options.c` | adapted | Video options |
+| `platform/tests/settings.c` | new | Windowless profile and override tests |
 | `platform/tests/render.c` | adapted | Palette, textures and draw submission |
 
 CMake, platform interface headers and documentation are infrastructure. SDL3 is an external

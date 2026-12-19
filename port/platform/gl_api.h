@@ -42,6 +42,7 @@
     X(GenRenderbuffers, PFNGLGENRENDERBUFFERSPROC) \
     X(DeleteRenderbuffers, PFNGLDELETERENDERBUFFERSPROC) \
     X(BindRenderbuffer, PFNGLBINDRENDERBUFFERPROC) \
+    X(GetRenderbufferParameteriv, PFNGLGETRENDERBUFFERPARAMETERIVPROC) \
     X(RenderbufferStorageMultisample, PFNGLRENDERBUFFERSTORAGEMULTISAMPLEPROC) \
     X(FramebufferRenderbuffer, PFNGLFRAMEBUFFERRENDERBUFFERPROC) \
     X(CreateShader, PFNGLCREATESHADERPROC) \
@@ -76,6 +77,7 @@ typedef struct {
 
 extern GLFunctions gl;
 bool gl_scene_init(void);
+void gl_update_ui_filter(void);
 void gl_flush(void);
 void gl_projection(float sx, float sy, float dx, float dy);
 void gl_prepare_draw(bool scene);

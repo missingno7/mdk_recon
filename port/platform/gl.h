@@ -4,7 +4,10 @@
 #include "render.h"
 
 extern bool gl_enabled;
-SDL_Window *gl_open(const char *title, SDL_WindowFlags flags, int vsync);
+extern int gl_max_anisotropy;
+bool gl_supports_samples(int count);
+bool gl_apply_video(VideoOptions previous);
+SDL_Window *gl_open(const char *title, SDL_WindowFlags flags);
 void gl_close(void);
 void gl_cpu_access(Uint16 *pixels);
 void gl_frame_lock(bool locked);

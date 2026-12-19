@@ -60,5 +60,7 @@ void backdrop_release(void);
 void refresh_display(void);
 void open_d3d(void);
 void update_d3d_options(void);
+void open_video_menu(void);
+bool update_video_menu(void);
 
 #endif

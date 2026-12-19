@@ -19,8 +19,8 @@ typedef struct {
 static SceneVertex vertices[12288];
 static Draw draws[2048];
 static int vertex_count, draw_count;
-static GLint mode, placement;
-static float anisotropy;
+static GLint mode, placement, ui_filter;
+int gl_max_anisotropy;
 
 /* The game has already divided by camera z. Reconstruct clip space so
  * smooth varyings use 1/z. A zero weight denotes the screen-mapped sky. */
@@ -134,7 +134,8 @@ bool gl_scene_init(void)
     mode = gl.GetUniformLocation(program, "mode");
     placement = gl.GetUniformLocation(program, "placement");
     gl.Uniform1i(gl.GetUniformLocation(program, "palette"), 1);
-    gl.Uniform1i(gl.GetUniformLocation(program, "uiFilter"), video.ui_filter);
+    ui_filter = gl.GetUniformLocation(program, "uiFilter");
+    gl_update_ui_filter();
     GLuint vao, vbo;
     gl.GenVertexArrays(1, &vao);
     gl.BindVertexArray(vao);
@@ -147,15 +148,20 @@ bool gl_scene_init(void)
         gl.EnableVertexAttribArray(i);
     gl.DepthFunc(GL_LEQUAL);
 
-    anisotropy = 1;
-    if (video.linear && video.anisotropy > 1 &&
-        (SDL_GL_ExtensionSupported("GL_EXT_texture_filter_anisotropic") ||
-         SDL_GL_ExtensionSupported("GL_ARB_texture_filter_anisotropic"))) {
+    gl_max_anisotropy = 1;
+    if (SDL_GL_ExtensionSupported("GL_EXT_texture_filter_anisotropic") ||
+        SDL_GL_ExtensionSupported("GL_ARB_texture_filter_anisotropic")) {
         GLfloat limit;
         gl.GetFloatv(GL_MAX_TEXTURE_MAX_ANISOTROPY_EXT, &limit);
-        anisotropy = SDL_min(limit, video.anisotropy);
+        gl_max_anisotropy = SDL_min((int)limit, 16);
     }
+    video.anisotropy = SDL_min(video.anisotropy, gl_max_anisotropy);
     return true;
+}
+
+void gl_update_ui_filter(void)
+{
+    gl.Uniform1i(ui_filter, video.ui_filter);
 }
 
 void gl_projection(float sx, float sy, float dx, float dy)
@@ -336,8 +342,8 @@ GLuint gl_upload(const TextureSlot *slot, const Uint32 palette[256], SDL_Surface
     gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
     gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, video.linear ? GL_LINEAR_MIPMAP_LINEAR : GL_NEAREST);
     gl.TexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, video.linear ? GL_LINEAR : GL_NEAREST);
-    if (anisotropy > 1)
-        gl.TexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAX_ANISOTROPY_EXT, anisotropy);
+    if (video.linear && video.anisotropy > 1)
+        gl.TexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAX_ANISOTROPY_EXT, video.anisotropy);
     gl.TexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, w, h, 0, GL_BGRA, GL_UNSIGNED_BYTE, surface->pixels);
     if (video.linear)
         gl.GenerateMipmap(GL_TEXTURE_2D);

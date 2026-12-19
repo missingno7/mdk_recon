@@ -9,6 +9,14 @@ static SDL_Window *window;
 static SDL_Renderer *renderer;
 static int headless;
 
+bool mdk_apply_vsync(void)
+{
+    int interval = headless ? 0 : video.vsync;
+    if (gl_enabled)
+        return SDL_GL_SetSwapInterval(interval) || (interval == -1 && SDL_GL_SetSwapInterval(1));
+    return SDL_SetRenderVSync(renderer, interval) || (interval == -1 && SDL_SetRenderVSync(renderer, 1));
+}
+
 int mdk_platform_open(const char *title, char *err, unsigned err_size)
 {
     if (!SDL_Init(SDL_INIT_VIDEO)) {
@@ -18,18 +26,19 @@ int mdk_platform_open(const char *title, char *err, unsigned err_size)
     SDL_WindowFlags flags = SDL_WINDOW_RESIZABLE;
     if (video.fullscreen)
         flags |= SDL_WINDOW_FULLSCREEN;
-    int vsync = headless ? 0 : video.vsync;
     if (video.enhanced) {
-        window = gl_open(title, flags, vsync);
-        if (window)
+        window = gl_open(title, flags);
+        if (window) {
+            mdk_apply_vsync();
             return 1;
+        }
+        video.enhanced = false;
     }
     if (!SDL_CreateWindowAndRenderer(title, video.width, video.height, flags, &window, &renderer)) {
         snprintf(err, err_size, "SDL_CreateWindowAndRenderer: %s", SDL_GetError());
         return 0;
     }
-    if (!SDL_SetRenderVSync(renderer, vsync) && vsync == -1)
-        SDL_SetRenderVSync(renderer, 1);
+    mdk_apply_vsync();
     SDL_SetRenderLogicalPresentation(renderer, MDK_SCREEN_WIDTH, MDK_SCREEN_HEIGHT,
                                      SDL_LOGICAL_PRESENTATION_LETTERBOX);
     return 1;

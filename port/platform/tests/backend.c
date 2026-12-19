@@ -202,11 +202,13 @@ static void test_input(void)
 
 void test_render(void);
 void test_options(void);
+void test_video_options(void);
 
 int main(int argc, char **argv)
 {
     SDL_Event event = {0};
     unsigned long before = time_ms();
+    test_video_options();
     mdk_platform_headless(1);
     assert(init_window(NULL, NULL, "", 0));
     assert(game_window && window_active);

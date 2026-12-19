@@ -144,20 +144,47 @@ search. The target records the crop at draw time because the game enters the sav
 before requesting the image. The original path and CPU-only frames retain the surface reader.
 
 Tunnel surfaces and the movie decoder use in-memory buffers. Audio mixing uses an SDL stream.
-Completion callbacks run on the game thread. The launcher reads its `name=value` settings from
-`settings.cfg` before processing switches. The game's own `MDK.CFG` is a separate file, because the
-game rewrites it whole.
+Completion callbacks run on the game thread.
 
 Interactive timing uses SDL ticks. With `--frames`, each time query advances a simulated millisecond,
 vertical sync is off and the event pump requests a normal quit on the final iteration. This exercises
 the original frame counter, timer and mode transitions. The screenshot hook captures the presented
 image before mode cleanup can clear it. Use bounded runs to check progression through the game. Use interactive runs to measure performance.
 
+## Video options and persistence
+
+The launcher reads `settings.cfg` before it parses switches or changes directory. The shared
+reader in `platform/settings.c` exposes `mdk_settings_load(user, data, size)` for that step.
+It returns the configured game directory through the caller's buffer and passes video keys to
+`mdk_video_option`, the parser also used for switches and menu choices. During play the working
+directory is the user directory. Each menu edit replaces just that key in `settings.cfg`.
+`mdk_settings_save` writes the new definition and copies every unrelated line, including `data=`,
+to a temporary file in the same directory. It closes the file before calling `SDL_RenamePath`.
+Unedited command-line values never enter the write path. The game independently rewrites
+`MDK.CFG` for its own controls and the original Direct3D flags.
+
+Options row 8 enters `SubModeD3D`. The backend in `optd3d.c` dispatches to `optvideo.c` and
+processes menu sounds. The active renderer (`gl_enabled`) determines which controls appear.
+On the original path a subpage retains the Direct3D controls and test scene. The requested
+renderer (`video.enhanced`) may differ until restart because the SDL window, GL context,
+software scene and image caches are created together at startup.
+
+The page applies changes between frames. Display mode uses SDL desktop fullscreen and reads
+the window flags to reflect Alt+Enter. VSync updates the GL swap interval or SDL renderer with
+ordinary sync as the adaptive fallback. GL probes the actual sample counts of small RGBA8
+renderbuffers since a driver can round a request up. Target reuse checks size, samples and depth.
+A failed menu allocation keeps the previous target and preference. View selection also drives
+the projection and mouse mapping. Texture filtering updates CPU layer samplers. A change to
+texture filtering or anisotropy evicts cached material images for upload on next use. The 2D
+filter is a shader uniform, so changing it preserves the indexed images and glyph atlases.
+
 ## Verification
 
 The default tests cover portable game helpers and packet fields, archive and picture readers, and
-the backend with SDL dummy drivers. With a game data directory they also exercise installed resources,
-level 7 BSP and CMI geometry, 316 FLC frames and 3,128 MVE frames. The headless CMake test checks
+the backend with SDL dummy drivers. The windowless `settings` test covers profile loading, saving,
+duplicate keys, unknown lines and per-run overrides. With a game data directory the tests also
+exercise installed resources, level 7 BSP and CMI geometry, 316 FLC frames and 3,128 MVE frames.
+The headless CMake test checks
 the program exit, frame counter, intro flag and two distinct 640 by 480 BMPs. These are smoke checks.
 The new game test sends SDL key events to select New Game and advance the briefing. It checks the
 briefing, freefall and traversal modes through frame 2,200. The playback test exercises the first

@@ -11,11 +11,11 @@ int mouse_column;
 
 byte *saved_palette = 0;
 
-
-
-
-
-
+#ifdef MDK_NATIVE
+#define VIDEO_LABEL "Video"
+#else
+#define VIDEO_LABEL "Direct3D"
+#endif
 
 
 
@@ -203,7 +203,7 @@ void optmenu_action(void)
     optmenu_item(5, "OM_PERF");
     optmenu_item(6, config.skill == 0 ? "OM_SK_0" : config.skill == 1 ? "OM_SK_1" : "OM_SK_2");
     optmenu_item(7, "OM_DISPL");
-    options_text_bigcen(menu_row == 8, 319, "Direct3D");
+    options_text_bigcen(menu_row == 8, 319, VIDEO_LABEL);
     optmenu_item(9, "OM_QUIT");
     draw_pointer(mouse.pointer_x, mouse.pointer_y);
     end_frame();

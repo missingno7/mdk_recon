@@ -3,6 +3,7 @@
 #include "mdkmem.h"
 #include "xform3d.h"
 #include "mouse.h"
+#include "3d_snd2.h"
 #include <string.h>
 
 void draw_effect(Point3D2D *, Point3D2D *, int, int);
@@ -54,22 +55,21 @@ static void close_d3d_test(void);
 static void set_test_camera(Point3D *, Point3D *);
 static void test_color(TestColor *, int);
 static void render_d3d_test(void);
-#define LEAVE_D3D_OPTIONS() do { \
-    GAME_STATE.menu_mode = 11; \
-    if (d3d_test_stage) \
-        close_d3d_test(); \
-} while (0)
+static bool legacy_page;
 
 void open_d3d(void)
 {
-    GAME_STATE.menu_mode = 14;
-    d3d_selected_option = 0;
+    GAME_STATE.menu_mode = SubModeD3D;
+    legacy_page = false;
     d3d_test_stage = 0;
+    open_video_menu();
 }
 
-void close_d3d(void)
+static void close_d3d(void)
 {
-    LEAVE_D3D_OPTIONS();
+    if (d3d_test_stage)
+        close_d3d_test();
+    legacy_page = false;
 }
 
 static void draw_d3d_option(int row, int selected, int value, int unavailable)
@@ -107,7 +107,7 @@ static void draw_d3d_option(int row, int selected, int value, int unavailable)
 #define OPT_KURT_TEXTURE  0x10000
 #define OPT_SCREEN_FADES  0x20000
 
-void update_d3d_options(void)
+static void update_legacy_page(void)
 {
     int row;
     unsigned toggled;
@@ -117,7 +117,7 @@ void update_d3d_options(void)
         return;
     }
     if (keys.escape_key) {
-        LEAVE_D3D_OPTIONS();
+        close_d3d();
         return;
     }
 
@@ -169,7 +169,7 @@ void update_d3d_options(void)
                 renderer_options ^= OPT_KURT_TEXTURE;
             break;
         case 8:
-            LEAVE_D3D_OPTIONS();
+            close_d3d();
             return;
         case 7:
             init_d3d_test();
@@ -233,6 +233,18 @@ void update_d3d_options(void)
     draw_pointer(mouse.pointer_x, mouse.pointer_y);
     end_frame();
     finish_frame();
+}
+
+void update_d3d_options(void)
+{
+    if (legacy_page)
+        update_legacy_page();
+    else if (update_video_menu()) {
+        d3d_selected_option = 0;
+        legacy_page = true;
+    }
+    /* Unlike the other option pages, SubModeD3D has no mixer update in main.c. */
+    SOUND_Process(NULL);
 }
 
 float d3d_test_time;
