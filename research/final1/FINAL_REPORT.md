@@ -180,7 +180,8 @@ accepted functions STRICT.
 
 ## 9. Proposed completion milestone
 
-**Reconstruction complete, v1.0.** All of the following are true at the proposed commit:
+**Reconstruction complete, v1.0.** Tagged `recon-v1.0.0` on dc02a5c. Reconstruction releases use `recon-v*` tags and port
+releases use `port-v*` tags. All of the following are true at that commit:
 - 1,169 of 1,170 game C functions are STRICT, with WinMain STRICT_RESTORED.
 - All 97 assembly functions and the rebuilt runtime are STRICT.
 - 1,130 game functions are closed and 39 are pending a binding, each with its reason.
