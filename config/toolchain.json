@@ -1,5 +1,5 @@
 {
- "note": "D4 reproduction profile for framed C. tu_profiles maps src/dir/file.c to a named profile. debug is experimental. base-d2: D23 (tr_alcmd.c).",
+ "note": "D4 reproduction profile for framed C. tu_profiles maps src/dir/file.c to a named profile. debug is experimental. base-d2: D23 (tr_alcmd.c). base-on: D61 (tr_damp.c, -on).",
  "default": "base",
  "installs": {
   "msvc42": {
@@ -161,6 +161,21 @@
     "-d2"
    ]
   },
+  "base-on": {
+   "install": "wc110",
+   "tool": "wcc386",
+   "flags": [
+    "-zq",
+    "-bt=nt",
+    "-mf",
+    "-5r",
+    "-s",
+    "-oaxt",
+    "-of+",
+    "-fpi",
+    "-on"
+   ]
+  },
   "debug": {
    "install": "wc110",
    "tool": "wcc386",
@@ -240,6 +255,7 @@
  },
  "tu_profiles": {
   "src/main/tr_alcmd.c": "base-d2",
+  "src/main/tr_damp.c": "base-on",
   "src/asm/mve_decode.asm": "masm600b"
  },
  "asm_default": "tasm32-50"

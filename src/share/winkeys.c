@@ -1,5 +1,6 @@
 /* Inferred path: share/winkeys.c. */
 #include "mdk.h"
+#include "win_types.h"
 #include "platform_input.h"
 #include <string.h>
 

@@ -2247,226 +2247,248 @@ void DAMP_ControlAlertDroid(void)
     next_damp_animpri = next_damp_anim = 0;
     damp_loc.vpn = TurnToAngle(damp_loc.targetvpn, damp_loc.vpn, SECONDS * 360.0);
 }
-/* UNRESOLVED: shape */
+/* Follow the board path and bank the view with the board. */
 void DAMP_ControlSnowBoard(void)
 {
-    int ground = 0, can_steer = 1, axes = 0, contacts = 0;
-    float s, c, dx, dy, start_x, start_y, step, pitch, slope, angle, turn, bank;
-    float idx, distance, previous, scale, fine, last_fine;
-    /* The PC path only writes this local on advance. Its other path is unresolved. */
-    float heading = damp_loc.targetvpn;
-    PathData *path;
-    Plane3D *wall;
-    Point3D delta, front, rear, probe, hit, point, origin;
-    ssam *ski, *land, *carve;
+    float costa, sinta, oldx, oldy, target_vup = 0, tvpnz;
+    int movedflags = 0;
+    float newvpn, speed;
+    int onfloor = 0, ucontrol = 1;
+    ssam *sfx, *sfx2, *sfx3;
+    int hitflags = 0;
 
     if (!player.health && !GAME_STATE.no_die)
         damp_loc.controlalien->flags &= ~CONTROLLED;
-    ski = SOUND_Lookup("SKI");
-    land = SOUND_Lookup("SKILAND");
-    carve = SOUND_Lookup("SKITURN");
+    sfx = SOUND_Lookup("SKI");
+    sfx2 = SOUND_Lookup("SKILAND");
+    sfx3 = SOUND_Lookup("SKITURN");
     next_damp_anim = 201;
     next_damp_animpri = 2;
-    damp_loc.controlalien->vpnz -= fabs(BOARD_STEER) * .25;
-    if (damp_loc.controlalien->flags & 0x4000000) can_steer = 0;
-    if (damp_loc.draw_flags & BOARD_GROUND) ground = 1;
-    sincosd(damp_loc.targetvpn, &s, &c);
-
-    if (can_steer && control.snow_turn_speed > 0) {
+    damp_loc.controlalien->vpnz -= fabs(damp_loc.controlalien->pathangle) * .25;
+    if (damp_loc.controlalien->flags & 0x4000000)
+        ucontrol = 0;
+    if (damp_loc.draw_flags & BOARD_GROUND)
+        onfloor = 1;
+    sincosd(damp_loc.targetvpn, &sinta, &costa);
+    if (ucontrol && control.snow_turn_speed > 0) {
         damp_loc.newturnhyst += TICKS;
-        if (BOARD_STEER > 0)
-            BOARD_STEER = 0;
+        if (damp_loc.controlalien->pathangle > 0)
+            damp_loc.controlalien->pathangle = 0;
         else {
-            float rate = control.snow_turn_speed;
-            if (ground && damp_loc.newturnhyst < 15)
-                rate = damp_loc.newturnhyst * control.snow_turn_speed * 2.0 * 0.03333333333333333;
-            BOARD_STEER -= rate * DT;
-            if (BOARD_STEER < -30.0) BOARD_STEER = -30;
+            if (onfloor && damp_loc.newturnhyst < 15)
+                speed = control.snow_turn_speed * damp_loc.newturnhyst * 2.0 / 30.0;
+            else
+                speed = control.snow_turn_speed;
+            damp_loc.controlalien->pathangle -= speed * DT;
+            if (damp_loc.controlalien->pathangle < -30.0) damp_loc.controlalien->pathangle = -30;
         }
-    } else if (can_steer && control.snow_turn_speed < 0) {
+    } else if (ucontrol && control.snow_turn_speed < 0) {
         damp_loc.newturnhyst += TICKS;
-        if (BOARD_STEER < 0)
-            BOARD_STEER = 0;
+        if (damp_loc.controlalien->pathangle < 0)
+            damp_loc.controlalien->pathangle = 0;
         else {
-            float rate = control.snow_turn_speed;
-            if (ground && damp_loc.newturnhyst < 15)
-                rate = damp_loc.newturnhyst * control.snow_turn_speed * 2.0 * 0.03333333333333333;
-            BOARD_STEER -= rate * DT;
-            if (BOARD_STEER > 30.0) BOARD_STEER = 30;
+            if (onfloor && damp_loc.newturnhyst < 15)
+                speed = control.snow_turn_speed * damp_loc.newturnhyst * 2.0 / 30.0;
+            else
+                speed = control.snow_turn_speed;
+            damp_loc.controlalien->pathangle -= speed * DT;
+            if (damp_loc.controlalien->pathangle > 30.0) damp_loc.controlalien->pathangle = 30;
         }
     } else {
-        double steering = BOARD_STEER;
         damp_loc.newturnhyst = 0;
-        if (steering < 0) {
-            BOARD_STEER = steering + DT * 3.0;
-            if (BOARD_STEER > 0) BOARD_STEER = 0;
-        } else if (steering > 0) {
-            BOARD_STEER = steering - DT * 3.0;
-            if (BOARD_STEER < 0) BOARD_STEER = 0;
+        if (damp_loc.controlalien->pathangle < 0.0) {
+            damp_loc.controlalien->pathangle += DT * 3.0;
+            if (damp_loc.controlalien->pathangle > 0.0) damp_loc.controlalien->pathangle = 0;
+        } else if (damp_loc.controlalien->pathangle > 0.0) {
+            damp_loc.controlalien->pathangle -= DT * 3.0;
+            if (damp_loc.controlalien->pathangle < 0.0) damp_loc.controlalien->pathangle = 0;
         }
     }
-    if (ground) {
-        double steering = BOARD_STEER;
-        if (steering) {
-            damp_loc.side = steering * (-25.0 / 30) * damp_loc.forward * (1.0 / 80);
-            axes |= 2;
+
+    if (onfloor) {
+        if (damp_loc.controlalien->pathangle != 0.0) {
+            damp_loc.side = damp_loc.controlalien->pathangle * (-25.0 / 30) * damp_loc.forward * (1.0 / 80);
+            movedflags |= 2;
         }
-        if (!can_steer) {
+        if (!ucontrol) {
             if (damp_loc.forward < 2.5) {
                 damp_loc.forward += DT * .05;
-                if (damp_loc.forward > 2.5) damp_loc.forward = 2.5f;
+                if (damp_loc.forward > 2.5) damp_loc.forward = 2.5;
             }
-            axes |= 1;
-        } else if (control.snow_move_speed > 0) {
+            movedflags |= 1;
+        } else if (ucontrol && control.snow_move_speed > 0) {
             if (damp_loc.forward < 2.5) {
                 damp_loc.forward += control.snow_move_speed * DT;
-                if (damp_loc.forward > 2.5) damp_loc.forward = 2.5f;
+                if (damp_loc.forward > 2.5) damp_loc.forward = 2.5;
             }
-            axes |= 1;
-        } else if (control.snow_move_speed < 0) {
+            movedflags |= 1;
+        } else if (ucontrol && control.snow_move_speed < 0) {
             if (damp_loc.forward > BOARD_MIN) {
                 damp_loc.forward += control.snow_move_speed * DT;
                 if (damp_loc.forward < BOARD_MIN) damp_loc.forward = BOARD_MIN;
             }
-            axes |= 1;
+            movedflags |= 1;
         } else if (damp_loc.forward < 1.5) {
             damp_loc.forward += DT * .05;
-            if (damp_loc.forward > 1.5) damp_loc.forward = 1.5f;
+            if (damp_loc.forward > 1.5) damp_loc.forward = 1.5;
         } else if (damp_loc.forward > 1.5) {
-            damp_loc.forward -= DT * (1.0/360);
-            if (damp_loc.forward < 1.5) damp_loc.forward = 1.5f;
+            damp_loc.forward -= DT * (1.0 / 360);
+            if (damp_loc.forward < 1.5) damp_loc.forward = 1.5;
         }
     }
-    if (!(axes & 2) && !ground)
-        DAMP_LoseInertia(&damp_loc.side, 1.f/180);
-    start_x = damp_loc.pos.x;
-    start_y = damp_loc.pos.y;
-    delta.x = delta.y = delta.z = 0;
-    if (damp_loc.forward) {
-        delta.x = dx = damp_loc.forward * DT * c;
-        delta.y = dy = damp_loc.forward * DT * s;
-        push_damp(dx, dy, 0, .75f, NULL, &wall);
-    }
-    if (damp_loc.side) {
-        push_damp(damp_loc.side * DT * s, -damp_loc.side * DT * c, 0, .75f, NULL, &wall);
-        delta.x += damp_loc.side * DT * s;
-        delta.y -= damp_loc.side * DT * c;
-    }
-    if (damp_loc.standface && !damp_loc.jumping) {
-        Plane3D plane = *STAND_PLANE;
-        if (plane.C < 0) {
-            plane.A = -plane.A;
-            plane.B = -plane.B;
-            plane.C = -plane.C;
-            plane.D = -plane.D;
+    if (!(movedflags & 2) && !onfloor)
+        DAMP_LoseInertia(&damp_loc.side, 1.f / 180);
+
+    {
+        Point3D dvel;
+        Plane3D *wall;
+
+        dvel.x = dvel.y = dvel.z = 0;
+        oldx = damp_loc.pos.x;
+        oldy = damp_loc.pos.y;
+        if (damp_loc.forward != 0.0) {
+            dvel.x += damp_loc.forward * DT * costa;
+            dvel.y += damp_loc.forward * DT * sinta;
+            push_damp(damp_loc.forward * DT * costa, damp_loc.forward * DT * sinta,
+                      0, .75f, NULL, &wall);
         }
-        if (plane.C > .25) {
-            slope = delta.y * plane.B + delta.x * plane.A;
-            if (slope > 0) {
-                slope /= -SECONDS;
-                if (damp_loc.zvel > slope) damp_loc.zvel = slope;
+        if (damp_loc.side != 0.0) {
+            push_damp(damp_loc.side * DT * sinta, -damp_loc.side * DT * costa,
+                      0, .75f, NULL, &wall);
+            dvel.x += damp_loc.side * DT * sinta;
+            dvel.y -= damp_loc.side * DT * costa;
+        }
+        if (damp_loc.standface && !damp_loc.jumping) {
+            float dotty;
+            Plane3D pl;
+
+            pl = *STAND_PLANE;
+            if (pl.C < 0) {
+                pl.A = -pl.A;
+                pl.B = -pl.B;
+                pl.C = -pl.C;
+                pl.D = -pl.D;
+            }
+            if (pl.C > .25) {
+                dotty = dvel.x * pl.A + dvel.y * pl.B;
+                if (dotty > 0) {
+                    dotty /= -SECONDS;
+                    if (damp_loc.zvel > dotty) damp_loc.zvel = dotty;
+                }
             }
         }
     }
     DAMP_ApplyGravity();
-    if (damp_loc.standface) damp_loc.draw_flags |= BOARD_GROUND;
-    else damp_loc.draw_flags &= ~BOARD_GROUND;
+    if (damp_loc.standface)
+        damp_loc.draw_flags |= BOARD_GROUND;
+    else
+        damp_loc.draw_flags &= ~BOARD_GROUND;
 
     /* Sample the ground under both ends of the board. */
-    front.x = MOTION(damp_loc.controlalien).pos.x + TRANSFORM(damp_loc.controlalien).rmat[0] * 4.0;
-    front.y = MOTION(damp_loc.controlalien).pos.y + TRANSFORM(damp_loc.controlalien).rmat[4] * 4.0;
-    front.z = MOTION(damp_loc.controlalien).pos.z + TRANSFORM(damp_loc.controlalien).rmat[8] * 4.0 - .01;
-    rear.x = MOTION(damp_loc.controlalien).pos.x - TRANSFORM(damp_loc.controlalien).rmat[0] * 4.0;
-    rear.y = MOTION(damp_loc.controlalien).pos.y - TRANSFORM(damp_loc.controlalien).rmat[4] * 4.0;
-    rear.z = MOTION(damp_loc.controlalien).pos.z - TRANSFORM(damp_loc.controlalien).rmat[8] * 4.0 - .01;
-    probe = front;
-    probe.z += 3.0;
-    if (intersect_floor_bsp(&probe, &front, BSP_DATA(damp_loc.arena), &hit) ||
-        (damp_loc.arenashow && !damp_loc.mat_loading && intersect_bsp(&probe, &front, BSP_DATA(damp_loc.arenashow), &hit))) {
-        front = hit;
-        contacts |= 1;
-    }
-    probe = rear;
-    probe.z += 3.0;
-    if (intersect_floor_bsp(&probe, &rear, BSP_DATA(damp_loc.arena), &hit) ||
-        (damp_loc.arenashow && !damp_loc.mat_loading && intersect_bsp(&probe, &rear, BSP_DATA(damp_loc.arenashow), &hit))) {
-        rear = hit;
-        contacts |= 2;
-    }
-    if (contacts == 3) {
-        probe.x = front.x - rear.x;
-        probe.y = front.y - rear.y;
-        probe.z = front.z - rear.z;
-    } else if (contacts == 1) {
-        probe.x = front.x - MOTION(damp_loc.controlalien).pos.x;
-        probe.y = front.y - MOTION(damp_loc.controlalien).pos.y;
-        probe.z = front.z - MOTION(damp_loc.controlalien).pos.z;
-    } else if (contacts == 2) {
-        probe.x = MOTION(damp_loc.controlalien).pos.x - rear.x;
-        probe.y = MOTION(damp_loc.controlalien).pos.y - rear.y;
-        probe.z = MOTION(damp_loc.controlalien).pos.z - rear.z;
-    }
-    if (contacts) {
-        probe.x = sqrt(probe.y*probe.y + probe.x*probe.x);
-        pitch = atand2pos(probe.z, probe.x);
-        if (damp_loc.controlalien->vpnz > 45.0 && damp_loc.controlalien->vpnz < 180.0)
-            pitch = 45;
-        else if (damp_loc.controlalien->vpnz < 315.0 && damp_loc.controlalien->vpnz >= 180.0)
-            pitch = 315;
-        damp_loc.draw_flags |= BOARD_GROUND;
-        if (pitch > 180.0) pitch -= 360.0;
-        if (damp_loc.controlalien->vpnz > 180.0) damp_loc.controlalien->vpnz -= 360.0;
-        step = SECONDS * 90;
-        if (damp_loc.controlalien->vpnz > pitch) {
-            damp_loc.controlalien->vpnz -= step;
-            if (damp_loc.controlalien->vpnz < pitch) damp_loc.controlalien->vpnz = pitch;
-        } else {
-            damp_loc.controlalien->vpnz += step;
-            if (damp_loc.controlalien->vpnz > pitch) damp_loc.controlalien->vpnz = pitch;
+    {
+        Point3D offs, frnt, rear, inter;
+
+        frnt.x = damp_loc.controlalien->pos.x + damp_loc.controlalien->rmat[0] * 4.0;
+        frnt.y = damp_loc.controlalien->pos.y + damp_loc.controlalien->rmat[4] * 4.0;
+        frnt.z = damp_loc.controlalien->pos.z + damp_loc.controlalien->rmat[8] * 4.0 - .01;
+        rear.x = -damp_loc.controlalien->rmat[0] * 4.0 + damp_loc.controlalien->pos.x;
+        rear.y = -damp_loc.controlalien->rmat[4] * 4.0 + damp_loc.controlalien->pos.y;
+        rear.z = -damp_loc.controlalien->rmat[8] * 4.0 + damp_loc.controlalien->pos.z - .01;
+        offs = frnt;
+        offs.z += 3.0;
+        if (intersect_floor_bsp(&offs, &frnt, BSP_DATA(damp_loc.arena), &inter) ||
+            (damp_loc.arenashow && !damp_loc.mat_loading &&
+             intersect_bsp(&offs, &frnt, BSP_DATA(damp_loc.arenashow), &inter))) {
+            hitflags |= 1;
+            frnt = inter;
         }
-        if (damp_loc.controlalien->vpnz < 0.0) damp_loc.controlalien->vpnz += 360.0;
+        offs = rear;
+        offs.z += 3.0;
+        if (intersect_floor_bsp(&offs, &rear, BSP_DATA(damp_loc.arena), &inter) ||
+            (damp_loc.arenashow && !damp_loc.mat_loading &&
+             intersect_bsp(&offs, &rear, BSP_DATA(damp_loc.arenashow), &inter))) {
+            hitflags |= 2;
+            rear = inter;
+        }
+        if (hitflags == 3) {
+            offs.x = frnt.x - rear.x;
+            offs.y = frnt.y - rear.y;
+            offs.z = frnt.z - rear.z;
+        } else if (hitflags == 1) {
+            offs.x = frnt.x - damp_loc.controlalien->pos.x;
+            offs.y = frnt.y - damp_loc.controlalien->pos.y;
+            offs.z = frnt.z - damp_loc.controlalien->pos.z;
+        } else if (hitflags == 2) {
+            offs.x = damp_loc.controlalien->pos.x - rear.x;
+            offs.y = damp_loc.controlalien->pos.y - rear.y;
+            offs.z = damp_loc.controlalien->pos.z - rear.z;
+        }
+        if (hitflags) {
+            offs.x = sqrt(offs.y * offs.y + offs.x * offs.x);
+            tvpnz = atand2pos(offs.z, offs.x);
+            if (damp_loc.controlalien->vpnz > 45.0 && damp_loc.controlalien->vpnz < 180.0)
+                tvpnz = 45;
+            else if (damp_loc.controlalien->vpnz < 315.0 && damp_loc.controlalien->vpnz >= 180.0)
+                tvpnz = 315;
+            damp_loc.draw_flags |= BOARD_GROUND;
+            if (tvpnz > 180.0) tvpnz -= 360.0;
+            if (damp_loc.controlalien->vpnz > 180.0) damp_loc.controlalien->vpnz -= 360.0;
+
+            if (damp_loc.controlalien->vpnz > tvpnz) {
+                damp_loc.controlalien->vpnz -= SECONDS * 90.f;
+                if (damp_loc.controlalien->vpnz < tvpnz) damp_loc.controlalien->vpnz = tvpnz;
+            } else {
+                damp_loc.controlalien->vpnz += SECONDS * 90.f;
+                if (damp_loc.controlalien->vpnz > tvpnz) damp_loc.controlalien->vpnz = tvpnz;
+            }
+            if (damp_loc.controlalien->vpnz < 0.0) damp_loc.controlalien->vpnz += 360.0;
+        }
     }
     if (damp_loc.draw_flags & BOARD_GROUND) {
-        slope = sind(damp_loc.controlalien->vpnz);
+        float sine;
+
+        sine = sind(damp_loc.controlalien->vpnz);
         if (damp_loc.controlalien->vpnz < 0.0 || damp_loc.controlalien->vpnz > 180.0) {
             if (damp_loc.forward < BOARD_MAX) {
-                damp_loc.forward -= slope * (2.0/30) * DT;
+                damp_loc.forward -= sine * (2.0 / 30) * DT;
                 if (damp_loc.forward > BOARD_MAX) damp_loc.forward = BOARD_MAX;
             }
         } else if (damp_loc.controlalien->vpnz > 0.0 && damp_loc.forward > BOARD_MIN) {
-            damp_loc.forward -= slope * (2.0/30) * DT;
+            damp_loc.forward -= sine * (2.0 / 30) * DT;
             if (damp_loc.forward < BOARD_MIN) damp_loc.forward = BOARD_MIN;
         }
     }
-    if (can_steer && control.jump &&
+    if (ucontrol && control.jump &&
         (!strmatch(damp_loc.arena->name, "CMEAT_1") || damp_loc.pos.y < 2131.f)) {
-        if (ground && damp_loc.landing <= 12) {
+        if (onfloor && damp_loc.landing <= 12) {
             damp_loc.zvel = 28.5f;
             damp_loc.standface = NULL;
             damp_loc.landing = 50;
-            damp_loc.animframe = damp_loc.animpri = 0;
+            damp_loc.animpri = damp_loc.animframe = 0;
             next_damp_anim = 801;
             next_damp_animpri = 8;
-            damp_loc.pos.z++;
+            damp_loc.pos.z += 1.0;
         }
         damp_loc.landing += TICKS;
     } else
         damp_loc.landing = 0;
-    if (ground) {
-        if (board_airtime >= 15) SOUND_SpotEffectOne(land, 1);
+
+    if (onfloor) {
+        if (board_airtime >= 15) SOUND_SpotEffectOne(sfx2, 1);
         board_airtime = 0;
-        SOUND_SpotEffectOne(ski, 0);
-        if (fabs(BOARD_STEER) > 22.5)
-            SOUND_SpotEffectOne(carve, 0);
+        SOUND_SpotEffectOne(sfx, 0);
+        if (fabs(damp_loc.controlalien->pathangle) > 22.5)
+            SOUND_SpotEffectOne(sfx3, 0);
         else
-            SOUND_StopOne(carve);
+            SOUND_StopOne(sfx3);
     } else {
         board_airtime += DT;
-        if (board_airtime >= 7 && SOUND_IsPlayingOne(ski)) {
-            SOUND_StopOne(ski);
-            SOUND_StopOne(carve);
+        if (board_airtime >= 7 && SOUND_IsPlayingOne(sfx)) {
+            SOUND_StopOne(sfx);
+            SOUND_StopOne(sfx3);
         }
     }
+
     if (control.fire && damp_loc.animpri <= 7 && next_damp_animpri <= 7) {
         if (!damp_loc.firing) {
             damp_loc.firing = 1;
@@ -2477,77 +2499,106 @@ void DAMP_ControlSnowBoard(void)
         damp_chaingunsound(0);
     }
 
-    /* Find the nearest point along the path in two passes. */
-    path = damp_loc.controlalien->path;
-    idx = PATH_STATE(damp_loc.controlalien).pathidx;
-    if (path->keys[path->nkeys - 1].time > idx) {
-        tpath_get_point(path, idx, &point);
-        distance = DIST2_XY(point);
-        do {
-            previous = distance;
-            idx += 1.0;
-            tpath_get_point(path, idx, &point);
-            distance = DIST2_XY(point);
-        } while (distance < previous);
-        idx -= 1.0;
-        fine = previous;
-        do {
-            last_fine = fine;
-            idx += .2;
-            tpath_get_point(path, idx, &point);
-            fine = DIST2_XY(point);
-        } while (fine < last_fine);
-        idx -= .2;
-        if (idx != PATH_STATE(damp_loc.controlalien).pathidx) {
-            tpath_get_point(path, PATH_STATE(damp_loc.controlalien).pathidx, &origin);
-            PATH_STATE(damp_loc.controlalien).pathidx = idx;
-            PATH_PAUSE(damp_loc.controlalien) = (short)idx;
-            point.x -= origin.x;
-            point.y -= origin.y;
-            heading = atand2pos(point.y, point.x);
-            if (damp_loc.forward >= BOARD_MIN) {
-                start_x -= damp_loc.pos.x;
-                start_y -= damp_loc.pos.y;
-                scale = 1.f / DT;
-                start_x *= scale;
-                start_y *= scale;
-                if (start_x*start_x + start_y*start_y < .25) {
-                    dx = origin.x - damp_loc.pos.x;
-                    dy = origin.y - damp_loc.pos.y;
-                    scale = 2.0 / sqrt(dx*dx + dy*dy);
-                    push_damp(dx * scale, dy * scale, 0, .75f, NULL, NULL);
+    /* Both PC and Mac leave newvpn unset at the end of the path or when
+     * the nearest point has the same index. The turn below still uses it. */
+    {
+        PathData *path = damp_loc.controlalien->path;
+        float t = damp_loc.controlalien->pathidx;
+
+        if (path->keys[path->nkeys - 1].time > t) {
+            Point3D pos;
+            float lastd, d, dx, dy;
+
+            /* Find the nearest path time in whole steps, then refine it in fifths. */
+            tpath_get_point(path, t, &pos);
+            dx = pos.x - damp_loc.pos.x;
+            dy = pos.y - damp_loc.pos.y;
+            d = dx * dx + dy * dy;
+            do {
+                lastd = d;
+                t += 1.0;
+                tpath_get_point(path, t, &pos);
+                dx = pos.x - damp_loc.pos.x;
+                dy = pos.y - damp_loc.pos.y;
+                d = dx * dx + dy * dy;
+            } while (d < lastd);
+            t -= 1.0;
+
+            d = lastd;
+            do {
+                lastd = d;
+                t += .2;
+                tpath_get_point(path, t, &pos);
+                dx = pos.x - damp_loc.pos.x;
+                dy = pos.y - damp_loc.pos.y;
+                d = dx * dx + dy * dy;
+            } while (d < lastd);
+            t -= .2;
+
+            /* pos still contains the sample just beyond the minimum. */
+            if (t != damp_loc.controlalien->pathidx) {
+                Point3D pos2;
+
+                tpath_get_point(path, damp_loc.controlalien->pathidx, &pos2);
+                damp_loc.controlalien->pathidx = t;
+                damp_loc.controlalien->pathpause = (int)t;
+                pos.x -= pos2.x;
+                pos.y -= pos2.y;
+                newvpn = atand2pos(pos.y, pos.x);
+                if (damp_loc.forward >= BOARD_MIN) {
+                    oldx -= damp_loc.pos.x;
+                    oldy -= damp_loc.pos.y;
+                    oldx /= DT;
+                    oldy /= DT;
+                    /* Only x and y matter here. Use z for the planar length calculation. */
+                    pos2.z = oldx * oldx + oldy * oldy;
+                    if (pos2.z < .25) {
+                        /* Push back towards the old path point if the board barely moved. */
+                        oldx = pos2.x - damp_loc.pos.x;
+                        oldy = pos2.y - damp_loc.pos.y;
+                        pos2.z = 2.0 / sqrt(oldx * oldx + oldy * oldy);
+                        oldx *= pos2.z;
+                        oldy *= pos2.z;
+                        push_damp(oldx, oldy, 0, .75f, NULL, NULL);
+                    }
                 }
             }
         }
     }
-    if (ground) {
-        angle = heading - damp_loc.targetvpn;
-        if (angle < -180 || (angle >= 0 && angle < 180))
-            turn = BOARD_TURN + BOARD_STEER * BOARD_TURN * 0.03333333333333333 * .75;
+
+    /* Reuse speed for the heading error, then the turn rate. */
+    if (onfloor) {
+        speed = newvpn - damp_loc.targetvpn;
+        if (speed < -180)
+            speed = BOARD_TURN + damp_loc.controlalien->pathangle * BOARD_TURN / 30.0 * .75;
+        else if (speed < 0)
+            speed = BOARD_TURN - damp_loc.controlalien->pathangle * BOARD_TURN / 30.0 * .75;
+        else if (speed < 180)
+            speed = BOARD_TURN + damp_loc.controlalien->pathangle * BOARD_TURN / 30.0 * .75;
         else
-            turn = BOARD_TURN - BOARD_STEER * BOARD_TURN * 0.03333333333333333 * .75;
+            speed = BOARD_TURN - damp_loc.controlalien->pathangle * BOARD_TURN / 30.0 * .75;
     } else
-        turn = .4f;
-    damp_loc.targetvpn = TurnToAngle(heading, damp_loc.targetvpn, turn * DT);
+        speed = .4f;
+    damp_loc.targetvpn = TurnToAngle(newvpn, damp_loc.targetvpn, speed * DT);
     damp_loc.vpn = TurnToAngle(damp_loc.targetvpn, damp_loc.vpn, SECONDS * 360.0);
-    MOTION(damp_loc.controlalien).pos.x = damp_loc.pos.x;
-    MOTION(damp_loc.controlalien).pos.y = damp_loc.pos.y;
-    MOTION(damp_loc.controlalien).pos.z = damp_loc.pos.z - .25;
-    MOTION(damp_loc.controlalien).vpn = damp_loc.targetvpn + BOARD_STEER;
-    damp_loc.controlalien->vpnz += fabs(BOARD_STEER) * .25;
+    damp_loc.controlalien->pos.x = damp_loc.pos.x;
+    damp_loc.controlalien->pos.y = damp_loc.pos.y;
+    damp_loc.controlalien->pos.z = damp_loc.pos.z - .25;
+    damp_loc.controlalien->vpn = damp_loc.targetvpn + damp_loc.controlalien->pathangle;
+    damp_loc.controlalien->vpnz += fabs(damp_loc.controlalien->pathangle) * .25;
     roll_set = 1;
-    bank = MOTION(damp_loc.controlalien).tilt;
-    if (VIEW.vup_ang > bank) {
+    target_vup = damp_loc.controlalien->tilt;
+    if (VIEW.vup_ang > target_vup) {
         VIEW.vup_ang -= SECONDS * 45.0;
-        if (VIEW.vup_ang < bank) VIEW.vup_ang = bank;
-    } else if (VIEW.vup_ang < bank) {
+        if (VIEW.vup_ang < target_vup) VIEW.vup_ang = target_vup;
+    } else if (VIEW.vup_ang < target_vup) {
         VIEW.vup_ang += SECONDS * 45.0;
-        if (VIEW.vup_ang > bank) VIEW.vup_ang = bank;
+        if (VIEW.vup_ang > target_vup) VIEW.vup_ang = target_vup;
     }
     if (damp_loc.aliencoll && !(damp_loc.aliencoll->flags & 0x40304000) &&
         damp_loc.aliencoll->hitpts > 0 && damp_loc.aliencoll->hitpts < 65000) {
         destroy_alien1(damp_loc.aliencoll);
-        hurt_damp(5, &MOTION(damp_loc.aliencoll).pos);
+        hurt_damp(5, &damp_loc.aliencoll->pos);
     }
 }
 

@@ -157,6 +157,21 @@ def apply_held_reviews(funcs, review):
                 or f["end_evidence"].split("+")[0] != "ret" or not row["public"] or not row["evidence"]):
             raise ValueError(f"stale held review at {va}")
         f["held_evidence"] = f"D46 public counterpart {row['public']}"
+    # D60: one owner-approved entry without a public counterpart, admitted by the evidence of its own unit.
+    named = review.get("named", {})
+    if set(named) - {"00485ba0"}:
+        raise ValueError("D60 names exactly one entry")
+    for va, row in named.items():
+        f = funcs.get(int(va, 16))
+        order = sorted(funcs)
+        k = order.index(int(va, 16)) if f else -1
+        if (not f or row.get("decision") != "D60" or f["end"] != row["end"] or f["kind"] != "function" or f["eligible"]
+                or f.get("provenance") != "third-party-mve" or f.get("range_conflicts") or f.get("held_evidence")
+                or f["callers"] or f["ptr_refs"] or f["end_evidence"].split("+")[0] != "ret"
+                or row.get("public") != "_movie_timer_elapsed" or row.get("tu") != "src/movie/mve_setup.c"
+                or [f"{order[k-1]:08x}", f"{order[k+1]:08x}"] != row.get("neighbours") or not row.get("evidence")):
+            raise ValueError(f"stale held review at {va}")
+        f.update(held_evidence="D60 named review _movie_timer_elapsed", review_tu=row["tu"], review_public=row["public"])
 
 
 FILL = ("", "90", "8bc0", "8d4000")

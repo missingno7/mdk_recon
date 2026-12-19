@@ -193,3 +193,16 @@ New SDL device code is covered by part 2. See [backend notes](../platform/PORTIN
 CMake, platform interface headers and documentation are infrastructure. SDL3 is an external
 dependency ([third-party notice](../THIRD_PARTY.md)). [MDK_SDL.md](MDK_SDL.md) records the stage 0
 comparison with mdk-sdl. No implementation was imported from that project.
+
+## Floating point
+
+The game's float arithmetic is the reconstruction's C compiled by GCC with the default IEEE semantics (SSE, no
+`-ffast-math`, no `-Ofast`). Two known differences from the original executable, both in the last bits only:
+- The original used the x87 unit with its own precision control (the game sets 64-bit significands and truncation
+  for its integer conversions, inasm_pc.h), so intermediate results could carry more precision than SSE doubles.
+- D61: the original tr_damp.c was compiled with Watcom `-on`, which turned `oldx /= DT; oldy /= DT;` in
+  DAMP_ControlSnowBoard into one reciprocal and two multiplications. The port divides twice, as the source (and the
+  Mac and PS1 builds) say. The results can differ in the last bit of the snowboard's planar speed.
+Neither is expected to change gameplay; bit-identical float results are not a goal of the port. Do not enable global
+fast-math optimizations to imitate `-on`: they would change far more than this one expression.
+

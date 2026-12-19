@@ -1240,3 +1240,42 @@ to the VGA timing routine). D46 left them out only because they were not written
 Evidence and the in-memory replay: research/final1/d46a/. 00485ba0 (`movie_timer_elapsed`) has no public counterpart
 and stays held; `test_d46_held_reviews` keeps it refused.
 
+## D61 (owner approved 2026-12-19) tr_damp.c was compiled with `-on`
+
+**Status: strongly supported inference** about the original build configuration, not a recorded fact.
+config/toolchain.json has a profile `base-on` (the `base` flags plus `-on`, Watcom's "allow numerically unstable
+optimizations"), mapped to src/main/tr_damp.c only, as tr_alcmd.c has `base-d2` (D23).
+
+Evidence (research/f1_damp3, research/final1/d61):
+- DAMP_ControlSnowBoard_ (0046ac4c, 4,684 B) was exact in every instruction but 90 bytes of stack displacements;
+  the allocator replay needed one more compiler temporary. It is Watcom's shared reciprocal: under `-on`,
+  `oldx /= DT; oldy /= DT;` becomes one reciprocal and two multiplications, as the PC code has; without `-on` two
+  divisions remain whatever the spelling (`-om` and 219 spellings tried).
+- The same source on the other platforms divides twice: Mac `fdivs` with the same register twice (+f50/+f54), PS1 two
+  calls of the division helper with one divisor. The difference is the compiler's option, not the text; the body uses
+  the Mac/PS1 forms (`/= DT`, `/ 30.0`).
+- Every other function of tr_damp.c compiles to the same bytes with `-on` (no other affected construct).
+- Game-wide (research/final1/cleanup/flagsweep.py): `-on` leaves 106 of 107 Watcom units identical; optperf.c's
+  draw_bar would turn `/ 125` into a multiplication and the original divides, so optperf.c was built without it. The
+  option is therefore per unit; for the other 105 units the bytes cannot tell.
+- Stable in 120 builds each; published with every existing STRICT function, closure, certificate and D39 record kept.
+
+src/share/winkeys.c includes win_types.h (as D47): completing tr_damp.c closes the D39 order interval after its BSS
+(ends 0057ff98); winkeys.c's keyboard_state starts at 0057ffa0. The 8 bytes are winkeys.c's 16-byte BSS alignment,
+which a unit gets when it sees a 64-bit Windows type; MDK95 (0054cb28 -> 0054cb30) and MDK3DFX (005453b8 ->
+005453c0) repeat the gap, and winkeys.c is a DirectInput unit that saw windows.h.
+
+**Native port:** the port does not reproduce `-on` and must not enable global fast-math. See port/docs/PROVENANCE.md
+("Floating point"): the original's reciprocal multiply can differ from the port's two divisions in the last bit of
+the snowboard's planar speed; no gameplay effect is expected, and bit-identical float results are not a goal of the
+port.
+
+## D60 (owner approved 2026-12-19) Named boundary review of movie_timer_elapsed (00485ba0)
+
+Specific to this one entry; no general rule. config/held_reviews.json `named` holds it: end 00485bb9, public
+`_movie_timer_elapsed`, unit src/movie/mve_setup.c. `funcmap.apply_held_reviews` re-checks it on every run (held,
+uncalled, third-party, recorded `ret` end, the inventory neighbours movie_memory and movie_io unchanged) and marks it
+`D60 named review`. Evidence (research/final1/d60): compiled from mve_setup.c with the ledger's msvc42 profile its bytes
+and references equal the image; every other function of the unit is STRICT at consecutive addresses of the same
+compiled segment; MSVC's 16-byte alignment and the one-byte movie_timer_noop at 00485bc0 sit where the object puts them.
+

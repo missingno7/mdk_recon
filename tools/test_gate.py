@@ -914,8 +914,20 @@ class Proof(unittest.TestCase):
                                 0x487670,0x487720,0x487970})   # D46 ten, D46a two
         self.assertEqual(names,{int(va,16) for va in review["entries"]})
         self.assertTrue(all(not self.funcs[va]["eligible"] for va in names))
-        for va in (0x485ba0,):   # no public counterpart: D46 cannot review it
-            self.assertNotIn("held_evidence",self.funcs[va])
+        # 00485ba0 has no public counterpart: D46 cannot review it; only its own D60 entry admits it.
+        self.assertEqual(self.funcs[0x485ba0].get("held_evidence"),"D60 named review _movie_timer_elapsed")
+        self.assertEqual((self.funcs[0x485ba0]["review_tu"],self.funcs[0x485ba0]["review_public"]),
+                         ("src/movie/mve_setup.c","_movie_timer_elapsed"))   # the gate grants it to this public only
+        clean = {k:{n:v for n,v in f.items() if n not in ("held_evidence","review_tu","review_public")}
+                 for k,f in self.funcs.items()}
+        for change in ({"end":"00485bba"},{"tu":"src/movie/mve_player.c"},{"public":"_x"},{"neighbours":["00485b80","00485c00"]},
+                       {"decision":"D46"}):
+            bad = dict(review,entries={},named={"00485ba0":dict(review["named"]["00485ba0"],**change)})
+            with self.assertRaisesRegex(ValueError,"stale held review"):
+                funcmap.apply_held_reviews({k:dict(f) for k,f in clean.items()},bad)
+        with self.assertRaisesRegex(ValueError,"exactly one"):
+            funcmap.apply_held_reviews({k:dict(f) for k,f in clean.items()},
+                                       dict(review,entries={},named={**review["named"],"00485bc0":{}}))
         for va,change in (("00485e80",{"end":"00485e96"}),("004082f0",{}),("00485be0",{"public":""})):
             bad = dict(review,entries={va:dict(dict(end=self.funcs[int(va,16)]["end"],public="x",evidence="x"),**change)})
             with self.assertRaisesRegex(ValueError,"stale held review"):

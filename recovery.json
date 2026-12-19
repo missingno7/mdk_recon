@@ -10615,8 +10615,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "d25d692a6bcea659175cb407f051ef7586df82eb4becf04c4626c5b89af6482e",
-   "preprocessed_sha256": "2dd08fbe5a190a5dadd329e346d79b7ed49b03c3a61bb658ec8c6ed2d06a24eb",
+   "source_sha256": "c79267d3a2271c6e1c0a64ac7bdd4a30275627c67fff19b8254409d4d79b152c",
+   "preprocessed_sha256": "8e2401c072cdabc3f03cfdd5cab875b31d635d172ae996689265739ba783d5c0",
    "functions": {
     "update_scan_code_": {
      "va": "0046e310",
@@ -16453,7 +16453,7 @@
    }
   },
   "src/main/tr_damp.c": {
-   "profile": "base",
+   "profile": "base-on",
    "options": {
     "install": "wc110",
     "tool": "wcc386",
@@ -16465,11 +16465,12 @@
      "-s",
      "-oaxt",
      "-of+",
-     "-fpi"
+     "-fpi",
+     "-on"
     ]
    },
-   "source_sha256": "1a7bf9b43c30e6427d3cd75dea357d943a1a702d366764847e4a343ee9f55b05",
-   "preprocessed_sha256": "3767b141491d1d32abe19ba86027c2abe2764f2af6b0ab393f67e37d82ad0f15",
+   "source_sha256": "858062572998ca61e831a5165cbf48eb91390b596b2e86c02009464eb517fcf4",
+   "preprocessed_sha256": "8edccdf3e8246e8b8623736a1ab9b2e4e123885fb8edef8c3ca8686bfb43dca6",
    "functions": {
     "sniper_forceout_": {
      "va": "004645c8",
@@ -16625,6 +16626,11 @@
      "size": 1036,
      "local": false
     },
+    "DAMP_ControlSnowBoard_": {
+     "va": "0046ac4c",
+     "size": 4684,
+     "local": false
+    },
     "DAMP_DrawBombTarget_": {
      "va": "0046be98",
      "size": 168,
@@ -16641,9 +16647,7 @@
      "local": false
     }
    },
-   "peers": {
-    "DAMP_ControlSnowBoard_": "0046ac4c"
-   },
+   "peers": {},
    "data_version": 1,
    "data": {
     "_BSS": {
@@ -16810,15 +16814,13 @@
       "0046a38a",
       "0046a38f",
       "0046ab00",
-      "0046ab0c"
-     ],
-     "excluded": [
-      "0046acbc",
-      "0046acd5",
-      "0046b406",
-      "0046b41d",
-      "0046b4a0",
-      "0046b80f"
+      "0046ab0c",
+      "0046acb4",
+      "0046acd6",
+      "0046b3e9",
+      "0046b3f8",
+      "0046b481",
+      "0046b80e"
      ]
     },
     "CONST": {
@@ -17027,6 +17029,77 @@
       "0046aa57",
       "0046aae1",
       "0046abfa",
+      "0046ac8a",
+      "0046ac97",
+      "0046aca4",
+      "0046acd0",
+      "0046ada0",
+      "0046adac",
+      "0046add2",
+      "0046ade3",
+      "0046adf5",
+      "0046af8e",
+      "0046b002",
+      "0046b035",
+      "0046b0a0",
+      "0046b112",
+      "0046b1e5",
+      "0046b1fa",
+      "0046b22e",
+      "0046b23f",
+      "0046b25a",
+      "0046b26b",
+      "0046b27d",
+      "0046b2e3",
+      "0046b33d",
+      "0046b34b",
+      "0046b363",
+      "0046b38e",
+      "0046b44e",
+      "0046b55e",
+      "0046b575",
+      "0046b5bf",
+      "0046b658",
+      "0046b6a7",
+      "0046b6de",
+      "0046b72e",
+      "0046b742",
+      "0046b750",
+      "0046b756",
+      "0046b78a",
+      "0046b7ca",
+      "0046b7ec",
+      "0046b82f",
+      "0046b8a3",
+      "0046b8a9",
+      "0046b8ce",
+      "0046b952",
+      "0046b958",
+      "0046b97d",
+      "0046b9d2",
+      "0046ba08",
+      "0046ba47",
+      "0046ba86",
+      "0046baad",
+      "0046bad7",
+      "0046bae8",
+      "0046bafa",
+      "0046bb24",
+      "0046bb36",
+      "0046bc75",
+      "0046bc8a",
+      "0046bccb",
+      "0046bcf7",
+      "0046bd09",
+      "0046bd21",
+      "0046bde1",
+      "0046bdef",
+      "0046bdf5",
+      "0046be05",
+      "0046be19",
+      "0046be27",
+      "0046be2d",
+      "0046be52",
       "0046bf09",
       "0046bf61",
       "0046c001",
@@ -17037,76 +17110,6 @@
       "0046c1a0",
       "0046c1ce",
       "004920d8"
-     ],
-     "excluded": [
-      "0046ac92",
-      "0046ac9f",
-      "0046acac",
-      "0046acdd",
-      "0046adb1",
-      "0046adb9",
-      "0046adde",
-      "0046adef",
-      "0046ae01",
-      "0046afa5",
-      "0046b02b",
-      "0046b05e",
-      "0046b0c3",
-      "0046b135",
-      "0046b208",
-      "0046b21d",
-      "0046b251",
-      "0046b262",
-      "0046b27d",
-      "0046b28e",
-      "0046b2a0",
-      "0046b306",
-      "0046b360",
-      "0046b36e",
-      "0046b386",
-      "0046b3b1",
-      "0046b46d",
-      "0046b57b",
-      "0046b595",
-      "0046b5e0",
-      "0046b679",
-      "0046b6c2",
-      "0046b6f1",
-      "0046b72f",
-      "0046b743",
-      "0046b751",
-      "0046b757",
-      "0046b78b",
-      "0046b7cb",
-      "0046b7ed",
-      "0046b830",
-      "0046b8aa",
-      "0046b8b0",
-      "0046b8d5",
-      "0046b955",
-      "0046b95b",
-      "0046b980",
-      "0046b9cb",
-      "0046ba05",
-      "0046ba5f",
-      "0046ba86",
-      "0046baa0",
-      "0046baca",
-      "0046badb",
-      "0046baed",
-      "0046bb17",
-      "0046bb29",
-      "0046bc68",
-      "0046bc7d",
-      "0046bcbe",
-      "0046bcea",
-      "0046bcfc",
-      "0046bd14",
-      "0046bdd2",
-      "0046bde6",
-      "0046bdf4",
-      "0046bdfa",
-      "0046be1f"
      ],
      "sha256": "9a10158029b82582d78cac93e72333408080b09085422b31d7340ec4cf2437ef"
     },
@@ -17275,14 +17278,12 @@
       "00469421",
       "0046942d",
       "0046943c",
+      "0046b419",
+      "0046b436",
+      "0046bd69",
+      "0046bd7e",
+      "0046bd84",
       "0046c24d"
-     ],
-     "excluded": [
-      "0046b438",
-      "0046b455",
-      "0046bd5c",
-      "0046bd71",
-      "0046bd77"
      ],
      "sha256": "9cee4fde8756c969d7c6ac422b623d9f700899d9620445efc68571bc421848ca"
     }
@@ -19144,6 +19145,12 @@
      "va": "00485b80",
      "size": 20,
      "local": false
+    },
+    "_movie_timer_elapsed": {
+     "va": "00485ba0",
+     "size": 25,
+     "local": false,
+     "held-boundary": "D60 named review _movie_timer_elapsed"
     },
     "_movie_io": {
      "va": "00485bd0",
@@ -66835,7 +66842,7 @@
   "004646a4": {
    "tu": "src/main/tr_damp.c",
    "public": "draw_damp_",
-   "source_sha256": "1a7bf9b43c30e6427d3cd75dea357d943a1a702d366764847e4a343ee9f55b05",
+   "source_sha256": "858062572998ca61e831a5165cbf48eb91390b596b2e86c02009464eb517fcf4",
    "base": "0057ff70",
    "size": 40,
    "alignment": 16,
@@ -66856,7 +66863,7 @@
   "00466368": {
    "tu": "src/main/tr_damp.c",
    "public": "tmove_damp_",
-   "source_sha256": "1a7bf9b43c30e6427d3cd75dea357d943a1a702d366764847e4a343ee9f55b05",
+   "source_sha256": "858062572998ca61e831a5165cbf48eb91390b596b2e86c02009464eb517fcf4",
    "base": "0057ff70",
    "size": 40,
    "alignment": 16,
@@ -66877,7 +66884,7 @@
   "00467384": {
    "tu": "src/main/tr_damp.c",
    "public": "DAMP_SniperControls_",
-   "source_sha256": "1a7bf9b43c30e6427d3cd75dea357d943a1a702d366764847e4a343ee9f55b05",
+   "source_sha256": "858062572998ca61e831a5165cbf48eb91390b596b2e86c02009464eb517fcf4",
    "base": "0057ff70",
    "size": 40,
    "alignment": 16,
@@ -66898,7 +66905,7 @@
   "00467a70": {
    "tu": "src/main/tr_damp.c",
    "public": "damp_debug_keys_",
-   "source_sha256": "1a7bf9b43c30e6427d3cd75dea357d943a1a702d366764847e4a343ee9f55b05",
+   "source_sha256": "858062572998ca61e831a5165cbf48eb91390b596b2e86c02009464eb517fcf4",
    "base": "0057ff70",
    "size": 40,
    "alignment": 16,
@@ -66919,7 +66926,7 @@
   "00467fa4": {
    "tu": "src/main/tr_damp.c",
    "public": "DAMP_StandardControls_",
-   "source_sha256": "1a7bf9b43c30e6427d3cd75dea357d943a1a702d366764847e4a343ee9f55b05",
+   "source_sha256": "858062572998ca61e831a5165cbf48eb91390b596b2e86c02009464eb517fcf4",
    "base": "0057ff70",
    "size": 40,
    "alignment": 16,
@@ -66940,7 +66947,7 @@
   "004689c8": {
    "tu": "src/main/tr_damp.c",
    "public": "DAMP_HandleLooking_",
-   "source_sha256": "1a7bf9b43c30e6427d3cd75dea357d943a1a702d366764847e4a343ee9f55b05",
+   "source_sha256": "858062572998ca61e831a5165cbf48eb91390b596b2e86c02009464eb517fcf4",
    "base": "0057ff70",
    "size": 40,
    "alignment": 16,
@@ -66961,7 +66968,7 @@
   "00468db8": {
    "tu": "src/main/tr_damp.c",
    "public": "DAMP_HandleSliding_",
-   "source_sha256": "1a7bf9b43c30e6427d3cd75dea357d943a1a702d366764847e4a343ee9f55b05",
+   "source_sha256": "858062572998ca61e831a5165cbf48eb91390b596b2e86c02009464eb517fcf4",
    "base": "0057ff70",
    "size": 40,
    "alignment": 16,
@@ -66982,7 +66989,7 @@
   "004694bc": {
    "tu": "src/main/tr_damp.c",
    "public": "DAMP_HandleJumping_",
-   "source_sha256": "1a7bf9b43c30e6427d3cd75dea357d943a1a702d366764847e4a343ee9f55b05",
+   "source_sha256": "858062572998ca61e831a5165cbf48eb91390b596b2e86c02009464eb517fcf4",
    "base": "0057ff70",
    "size": 40,
    "alignment": 16,
@@ -67003,7 +67010,7 @@
   "00469868": {
    "tu": "src/main/tr_damp.c",
    "public": "DAMP_CheckHang_",
-   "source_sha256": "1a7bf9b43c30e6427d3cd75dea357d943a1a702d366764847e4a343ee9f55b05",
+   "source_sha256": "858062572998ca61e831a5165cbf48eb91390b596b2e86c02009464eb517fcf4",
    "base": "0057ff70",
    "size": 40,
    "alignment": 16,
@@ -67024,7 +67031,7 @@
   "00469efc": {
    "tu": "src/main/tr_damp.c",
    "public": "DAMP_ApplyGravity_",
-   "source_sha256": "1a7bf9b43c30e6427d3cd75dea357d943a1a702d366764847e4a343ee9f55b05",
+   "source_sha256": "858062572998ca61e831a5165cbf48eb91390b596b2e86c02009464eb517fcf4",
    "base": "0057ff70",
    "size": 40,
    "alignment": 16,
@@ -67045,7 +67052,28 @@
   "0046a840": {
    "tu": "src/main/tr_damp.c",
    "public": "DAMP_ControlAlertDroid_",
-   "source_sha256": "1a7bf9b43c30e6427d3cd75dea357d943a1a702d366764847e4a343ee9f55b05",
+   "source_sha256": "858062572998ca61e831a5165cbf48eb91390b596b2e86c02009464eb517fcf4",
+   "base": "0057ff70",
+   "size": 40,
+   "alignment": 16,
+   "proof": "distinct PUBDEF offsets",
+   "witnesses": [
+    {
+     "reader": "00466368",
+     "site": "004663a0",
+     "offset": 0
+    },
+    {
+     "reader": "00466368",
+     "site": "00466386",
+     "offset": 4
+    }
+   ]
+  },
+  "0046ac4c": {
+   "tu": "src/main/tr_damp.c",
+   "public": "DAMP_ControlSnowBoard_",
+   "source_sha256": "858062572998ca61e831a5165cbf48eb91390b596b2e86c02009464eb517fcf4",
    "base": "0057ff70",
    "size": 40,
    "alignment": 16,

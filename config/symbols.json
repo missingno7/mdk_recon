@@ -2588,8 +2588,8 @@
   "DAMP_ControlSnowBoard": {
    "va": "0046ac4c",
    "kind": "func",
-   "status": "hypothesis",
-   "evidence": "reviewed same-object placement, src/main/tr_damp.c tmove_damp_ at 004667fe",
+   "status": "matched",
+   "evidence": "src/main/tr_damp.c DAMP_ControlSnowBoard_ full extent 4684",
    "provenance": "promote / src/main/tr_damp.c",
    "aliases": [
     "snowboard_update"
@@ -2597,40 +2597,52 @@
    "previous": {
     "va": "0046ac4c",
     "kind": "func",
-    "status": "label",
-    "evidence": "research/mac/pc_names.csv#0046ac4c DAMP_ControlSnowBoard high | research/crosswalk/names.csv#0046ac4c DAMP_ControlSnowBoard high | MAIN.SYM DAMP_ControlSnowBoard via research/crosswalk/ | shared 'CMEAT_1', 'SKILAND', 'SKITURN', 'SKI' | calls push_damp, DAMP_LoseInertia, DAMP_ApplyGravity, hurt_damp, damp_chaingunsound, tpath_get_point et al. | called by tmove_damp1 | shared immediates 0x32, 0xc9, 0x321, 0x40304000",
-    "provenance": "original",
+    "status": "hypothesis",
+    "evidence": "reviewed same-object placement, src/main/tr_damp.c tmove_damp_ at 004667fe",
+    "provenance": "promote / src/main/tr_damp.c",
     "aliases": [
      "snowboard_update"
     ],
     "previous": {
      "va": "0046ac4c",
      "kind": "func",
-     "status": "original-candidate",
-     "evidence": "MAIN.SYM DAMP_ControlSnowBoard via research/crosswalk/ | shared 'CMEAT_1', 'SKILAND', 'SKITURN', 'SKI' | calls push_damp, DAMP_LoseInertia, DAMP_ApplyGravity, hurt_damp, damp_chaingunsound, tpath_get_point et al. | called by tmove_damp1 | shared immediates 0x32, 0xc9, 0x321, 0x40304000",
-     "provenance": "research/crosswalk high",
+     "status": "label",
+     "evidence": "research/mac/pc_names.csv#0046ac4c DAMP_ControlSnowBoard high | research/crosswalk/names.csv#0046ac4c DAMP_ControlSnowBoard high | MAIN.SYM DAMP_ControlSnowBoard via research/crosswalk/ | shared 'CMEAT_1', 'SKILAND', 'SKITURN', 'SKI' | calls push_damp, DAMP_LoseInertia, DAMP_ApplyGravity, hurt_damp, damp_chaingunsound, tpath_get_point et al. | called by tmove_damp1 | shared immediates 0x32, 0xc9, 0x321, 0x40304000",
+     "provenance": "original",
      "aliases": [
       "snowboard_update"
      ],
      "previous": {
       "va": "0046ac4c",
       "kind": "func",
-      "status": "label",
-      "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:618 | docs/gameplay.md:666 | game/scripts/snowboard.gd:1)",
-      "provenance": "research/labels",
-      "aliases": []
-     }
+      "status": "original-candidate",
+      "evidence": "MAIN.SYM DAMP_ControlSnowBoard via research/crosswalk/ | shared 'CMEAT_1', 'SKILAND', 'SKITURN', 'SKI' | calls push_damp, DAMP_LoseInertia, DAMP_ApplyGravity, hurt_damp, damp_chaingunsound, tpath_get_point et al. | called by tmove_damp1 | shared immediates 0x32, 0xc9, 0x321, 0x40304000",
+      "provenance": "research/crosswalk high",
+      "aliases": [
+       "snowboard_update"
+      ],
+      "previous": {
+       "va": "0046ac4c",
+       "kind": "func",
+       "status": "label",
+       "evidence": "working label proposal; reconstructed-label from godot_notes (docs/gameplay.md:618 | docs/gameplay.md:666 | game/scripts/snowboard.gd:1)",
+       "provenance": "research/labels",
+       "aliases": []
+      }
+     },
+     "name_class": "original"
     },
-    "name_class": "original"
+    "name_class": "original",
+    "tu": "src/main/tr_damp.c",
+    "witness": {
+     "public": "tmove_damp_",
+     "site": 4614142,
+     "target": 4631628,
+     "same_object": true
+    }
    },
    "name_class": "original",
-   "tu": "src/main/tr_damp.c",
-   "witness": {
-    "public": "tmove_damp_",
-    "site": 4614142,
-    "target": 4631628,
-    "same_object": true
-   }
+   "tu": "src/main/tr_damp.c"
   },
   "DAMP_DrawBombTarget": {
    "aliases": [],
@@ -38656,6 +38668,17 @@
      "same_object": true
     }
    }
+  },
+  "movie_timer_elapsed": {
+   "aliases": [],
+   "kind": "func",
+   "va": "00485ba0",
+   "external": "_movie_timer_elapsed",
+   "abi_evidence": "MSVC 4.2 COFF decoration _movie_timer_elapsed in src/movie/mve_setup.c",
+   "status": "matched",
+   "tu": "src/movie/mve_setup.c",
+   "provenance": "promote / src/movie/mve_setup.c",
+   "evidence": "src/movie/mve_setup.c _movie_timer_elapsed full extent 25"
   },
   "movie_timer_started": {
    "aliases": [],

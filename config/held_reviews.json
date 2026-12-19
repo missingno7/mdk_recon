@@ -63,5 +63,18 @@
    "public": "MVE_frGet",
    "evidence": "opcode switch with cases 0, 1, 5, 7, 15 and 17, returns the frame and size"
   }
+ },
+ "named": {
+  "00485ba0": {
+   "decision": "D60",
+   "end": "00485bb9",
+   "public": "_movie_timer_elapsed",
+   "tu": "src/movie/mve_setup.c",
+   "neighbours": [
+    "00485b80",
+    "00485bd0"
+   ],
+   "evidence": "bytes and references equal the image when compiled from mve_setup.c (msvc42); every other function of the unit is STRICT at consecutive addresses of the same segment; MSVC 16-byte alignment and movie_timer_noop at 00485bc0 where the object puts them (research/final1/d60)"
+  }
  }
 }
