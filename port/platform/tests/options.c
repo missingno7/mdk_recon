@@ -53,6 +53,13 @@ static void test_video_options(void)
 {
     VideoOptions saved = video;
     assert(video.enhanced && video.full_size && video.linear && !video.depth);
+    assert(video.fill);
+    mdk_video_option("view", "original");
+    assert(!video.fill);
+    mdk_video_option("view", "unknown");
+    assert(video.fill);
+    mdk_video_option("view", "fill");
+    assert(video.fill);
     assert(video.width == 1280 && video.height == 960 && video.scale == 100);
     assert(video.ui_filter == UI_SHARP);
     mdk_video_option("ui_filter", "linear");

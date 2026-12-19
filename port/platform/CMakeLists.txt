@@ -4,7 +4,7 @@ if(UNIX)
     target_link_libraries(mdk-platform PRIVATE m)
 endif()
 
-target_sources(mdk-platform PRIVATE window.c wintime.c wininput.c winkeys.c
+target_sources(mdk-platform PRIVATE layout.c layout.h window.c wintime.c wininput.c winkeys.c
     surfaces.c movie.c movie_audio.c ddraw.c winvideo.c palette.c winsound.c
     d3d_init.c d3d_device.c d3d_execute.c d3d_overlay.c texture.c gfxtback.c optd3d.c)
 

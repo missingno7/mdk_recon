@@ -1,5 +1,6 @@
 #include "gl.h"
 #include "gl_api.h"
+#include "layout.h"
 #include "native2d.h"
 #include <stdio.h>
 #include <string.h>
@@ -7,13 +8,14 @@
 GLFunctions gl;
 bool gl_enabled;
 static SDL_GLContext context;
-static GLuint background, overlay;
+static GLuint background, overlay, retained;
 static Uint16 *frame;
 static Uint16 snapshot[640 * 480], unmarked[640 * 480], staging[640 * 480];
 static Uint32 changes[640 * 480];
-static bool drawing, cpu_access, clear_depth, scene_drawn;
+static bool drawing, cpu_access, frame_locked, clear_depth, scene_drawn;
 static bool cpu_background, have_target;
-static int view_left, view_top;
+static bool scene_started, in_view, have_view;
+static SDL_Rect thumbnail;
 static int max_size, samples;
 static bool profile;
 static Uint64 layer_ns, frame_ns, scenes, overlays, frame_overlays;
@@ -24,12 +26,39 @@ typedef struct {
 } Target;
 static Target target;
 
-static SDL_Rect viewport(SDL_Window *window)
+static SDL_Rect output_rect(SDL_Window *window)
 {
     int w, h;
     SDL_GetWindowSizeInPixels(window, &w, &h);
-    int width = SDL_min(w, h * 4 / 3), height = SDL_min(h, w * 3 / 4);
-    return (SDL_Rect){(w - width) / 2, (h - height) / 2, width, height};
+    return video.fill ? (SDL_Rect){0, 0, w, h} : page_placement(w, h).pixels;
+}
+
+/* The shader receives page pixels, already offset by video_left/top.
+ * Scale around the fixed page centre so shake survives the projection. */
+static void project(Placement p)
+{
+    SDL_Rect r = p.pixels;
+    gl_projection((640.0f / p.width) * r.w / target.w,
+                  (480.0f / p.height) * r.h / target.h,
+                  (2 * r.x + r.w - target.w) / (float)target.w,
+                  (2 * r.y + r.h - target.h) / (float)target.h);
+}
+
+static void select_placement(bool view)
+{
+    Placement p = view ? view_placement(target.w, target.h) : page_placement(target.w, target.h);
+    /* Compatibility targets already have the page aspect, including any
+     * rounding from render_scale. Use every pixel as before. */
+    if (!video.fill)
+        p.pixels = (SDL_Rect){0, 0, target.w, target.h};
+    project(p);
+    SDL_Rect clip = placed_rect(p, video_left, video_top, 600, 360);
+    gl.Scissor(clip.x, clip.y, clip.w, clip.h);
+    if (view || cpu_background || !have_target || !video.fill) {
+        have_view = view;
+        thumbnail = placed_rect(p, video_left + 44, video_top, 512, 360);
+    }
+    in_view = view;
 }
 
 static GLuint attachment(GLenum point, GLenum format, int w, int h, int msaa)
@@ -80,9 +109,10 @@ static bool resize_target(SDL_Rect rect)
 {
     int w = SDL_max(1, (rect.w * video.scale + 50) / 100);
     int h = SDL_max(1, (rect.h * video.scale + 50) / 100);
-    if (w > max_size) {
-        h = SDL_max(1, (int)((Sint64)h * max_size / w));
-        w = max_size;
+    int longer = SDL_max(w, h);
+    if (longer > max_size) {
+        h = SDL_max(1, (int)((Sint64)h * max_size / longer));
+        w = SDL_max(1, (int)((Sint64)w * max_size / longer));
     }
     if (target.w == w && target.h == h)
         return true;
@@ -129,7 +159,7 @@ static bool initialize(SDL_Window *window, int vsync)
     gl.ClearColor(0, 0, 0, 1);
     background = screen_texture();
     overlay = screen_texture();
-    if (!resize_target(viewport(window)))
+    if (!resize_target(output_rect(window)))
         return SDL_SetError("cannot allocate GL scene framebuffer");
     if (!SDL_GL_SetSwapInterval(vsync) && vsync == -1)
         SDL_GL_SetSwapInterval(1);
@@ -167,19 +197,56 @@ void gl_close(void)
         fprintf(stderr, "mdk: %llu scenes, %llu overlays, CPU layer %.3f ms/scene\n",
                 (unsigned long long)scenes, (unsigned long long)overlays, layer_ns / 1e6 / scenes);
     draw2d_reset();
-    have_target = cpu_background = scene_drawn = false;
+    have_target = have_view = cpu_background = scene_drawn = scene_started = false;
+    retained = 0;
     if (context)
         SDL_GL_DestroyContext(context);
     context = NULL;
     SDL_zero(target);
-    gl_enabled = drawing = cpu_access = profile = false;
+    gl_enabled = drawing = cpu_access = frame_locked = profile = false;
+}
+
+static void read_target(void);
+
+/* Keep the resolved view under an incremental page (pause) and across
+ * resizes. Redraws must never accumulate labels or cursors. */
+static void retain_view(void)
+{
+    if (!have_target || !have_view || retained)
+        return;
+    SDL_Rect r = view_placement(target.w, target.h).pixels;
+    if (!r.w || !r.h)
+        return;
+    read_target();
+    retained = screen_texture();
+    gl.CopyTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, r.x, r.y, r.w, r.h, 0);
+    gl.BindFramebuffer(GL_FRAMEBUFFER, 0);
+}
+
+static void release_view(void)
+{
+    if (retained) {
+        gl.DeleteTextures(1, &retained);
+        retained = 0;
+    }
+}
+
+static void draw_retained(int w, int h)
+{
+    SDL_Rect r = view_placement(w, h).pixels;
+    gl.Viewport(r.x, r.y, r.w, r.h);
+    gl_projection(1, -1, 0, 0); /* framebuffer copy starts at the bottom */
+    gl_draw_screen(retained, CPU_IMAGE);
 }
 
 void gl_repaint(void)
 {
+    /* A full repaint replaces the picture, as the original's clear does. */
+    release_view();
+    have_view = false;
     if (drawing)
         gl_flush();
-    drawing = cpu_access = false;
+    drawing = cpu_access = scene_started = false;
     cpu_background = true;
 }
 
@@ -230,12 +297,34 @@ void gl_cpu_access(Uint16 *pixels)
     }
 }
 
-/* With a scene, its view covers the middle. The view's edge texels take the
- * colours just outside it, so filtering shows no line of old view pixels. */
-static void draw_background(bool scene)
+/* The profiler queues text while it still holds the surface for bar writes.
+ * The snapshot must span the lock, including the last column. */
+void gl_frame_lock(bool locked)
+{
+    frame_locked = locked;
+}
+
+/* Linear filtering crosses the scissor by half a texel. Extend a CPU
+ * landscape or sky outwards. On the old page the scene covers the middle,
+ * so extend the surround inwards instead. Never edit the game's surface. */
+static void draw_background(bool scene, bool extend_view)
 {
     const Uint16 *pixels = frame;
-    if (scene) {
+    if (extend_view) {
+        int left = video_left, top = video_top, right = left + 599, bottom = top + 359;
+        memcpy(staging, frame, sizeof staging);
+        for (int y = top; y <= bottom; ++y) {
+            if (left > 0)
+                staging[y * 640 + left - 1] = staging[y * 640 + left];
+            if (right < 639)
+                staging[y * 640 + right + 1] = staging[y * 640 + right];
+        }
+        if (top > 0)
+            memcpy(staging + (top - 1) * 640, staging + top * 640, 640 * sizeof *staging);
+        if (bottom < 479)
+            memcpy(staging + (bottom + 1) * 640, staging + bottom * 640, 640 * sizeof *staging);
+        pixels = staging;
+    } else if (scene) {
         int left = video_left, top = video_top, right = left + 599, bottom = top + 359;
         memcpy(staging, frame, sizeof staging);
         for (int x = left; x <= right; ++x) {
@@ -254,7 +343,7 @@ static void draw_background(bool scene)
     }
     gl.BindTexture(GL_TEXTURE_2D, background);
     gl.TexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 640, 480, GL_RGB, GL_UNSIGNED_SHORT_5_6_5, pixels);
-    gl_draw_screen(background);
+    gl_draw_screen(background, CPU_IMAGE);
 }
 
 /* Exact 565 comparisons, with transparent black for unchanged pixels.
@@ -287,7 +376,7 @@ static void draw_changes(void)
         gl.Disable(GL_SCISSOR_TEST);
         gl.BindTexture(GL_TEXTURE_2D, overlay);
         gl.TexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 640, 480, GL_BGRA, GL_UNSIGNED_BYTE, changes);
-        gl_draw_screen(overlay);
+        gl_draw_screen(overlay, CPU_IMAGE);
         gl.Enable(GL_SCISSOR_TEST);
         ++frame_overlays;
     }
@@ -297,38 +386,57 @@ static void draw_changes(void)
 
 void gl_begin_scene(void)
 {
+    scene_started = true;
     clear_depth = true;
+}
+
+static void start_target(bool view, bool scene)
+{
+    /* Pause draws an incremental page without the menu's explicit clear. */
+    if (view)
+        release_view();
+    else if (!cpu_background)
+        retain_view();
+    resize_target(output_rect(mdk_window()));
+    gl.BindFramebuffer(GL_FRAMEBUFFER, target.scene);
+    gl.Disable(GL_SCISSOR_TEST);
+    Uint64 start = profile ? SDL_GetTicksNS() : 0;
+    bool repaint = cpu_background || !have_target || retained;
+    if (video.fill && (view || repaint))
+        gl.Clear(GL_COLOR_BUFFER_BIT);
+    if (retained)
+        draw_retained(target.w, target.h);
+    gl.Viewport(0, 0, target.w, target.h);
+    select_placement(view);
+    if (!retained && repaint) {
+        /* Only the scope backing has artwork beyond the view scissor. */
+        bool clip = view && !GAME_STATE.scope_view;
+        if (clip)
+            gl.Enable(GL_SCISSOR_TEST);
+        draw_background(scene && !view, clip && video.linear);
+    }
+    have_target = true;
+    cpu_background = false;
+    if (profile)
+        frame_ns += SDL_GetTicksNS() - start;
+    gl.Enable(GL_SCISSOR_TEST);
+    drawing = clear_depth = true;
 }
 
 void gl_prepare_draw(bool scene)
 {
     scene_drawn |= scene;
-    if (!drawing) {
-        resize_target(viewport(mdk_window()));
-        gl.BindFramebuffer(GL_FRAMEBUFFER, target.scene);
-        gl.Viewport(0, 0, target.w, target.h);
-        gl.Disable(GL_SCISSOR_TEST);
-        Uint64 start = profile ? SDL_GetTicksNS() : 0;
-        view_left = video_left;
-        view_top = video_top;
-        if (cpu_background || !have_target)
-            draw_background(scene);
-        have_target = true;
-        cpu_background = false;
-        if (profile)
-            frame_ns += SDL_GetTicksNS() - start;
-        int left = (video_left * target.w + 320) / 640;
-        int bottom = ((120 - video_top) * target.h + 240) / 480;
-        int right = ((video_left + 600) * target.w + 320) / 640;
-        int top = ((480 - video_top) * target.h + 240) / 480;
-        gl.Scissor(left, bottom, right - left, top - bottom);
-        gl.Enable(GL_SCISSOR_TEST);
-        drawing = clear_depth = true;
-    }
-    if (cpu_access || (scene && clear_depth))
+    scene_started |= scene;
+    bool view = gameplay_view(scene_started, drawing ? in_view : cpu_background);
+    if (!drawing)
+        start_target(view, scene);
+    bool composite = cpu_access && !frame_locked;
+    if (composite || (scene && clear_depth) || view != in_view)
         gl_flush();
-    if (cpu_access)
+    if (composite)
         draw_changes();
+    if (view != in_view)
+        select_placement(view);
     if (!scene)
         return;
     if (clear_depth && video.depth) {
@@ -365,12 +473,11 @@ int native2d_thumbnail(unsigned short *pixels)
     gl.GenFramebuffers(1, &thumb);
     gl.BindFramebuffer(GL_FRAMEBUFFER, thumb);
     GLuint color = attachment(GL_COLOR_ATTACHMENT0, GL_RGBA8, 64, 45, 0);
+    /* A shaken view can run off the target. Leave any unsampled rows black. */
+    gl.Clear(GL_COLOR_BUFFER_BIT);
     gl.BindFramebuffer(GL_READ_FRAMEBUFFER, target.resolve ? target.resolve : target.scene);
-    int left = ((view_left + 44) * target.w + 320) / 640;
-    int right = ((view_left + 556) * target.w + 320) / 640;
-    int bottom = ((120 - view_top) * target.h + 240) / 480;
-    int top = ((480 - view_top) * target.h + 240) / 480;
-    gl.BlitFramebuffer(left, top, right, bottom, 0, 0, 64, 45, GL_COLOR_BUFFER_BIT, GL_LINEAR);
+    SDL_Rect r = thumbnail;
+    gl.BlitFramebuffer(r.x, r.y + r.h, r.x + r.w, r.y, 0, 0, 64, 45, GL_COLOR_BUFFER_BIT, GL_LINEAR);
     gl.BindFramebuffer(GL_READ_FRAMEBUFFER, thumb);
     gl.ReadPixels(0, 0, 64, 45, GL_RGB, GL_UNSIGNED_SHORT_5_6_5, pixels);
     gl.BindFramebuffer(GL_FRAMEBUFFER, drawing ? target.scene : 0);
@@ -383,7 +490,7 @@ int native2d_thumbnail(unsigned short *pixels)
 
 void gl_compose(void)
 {
-    SDL_Rect r = viewport(mdk_window());
+    SDL_Rect r = output_rect(mdk_window());
     if (drawing || (!cpu_background && have_target)) {
         read_target();
         gl.BindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
@@ -395,8 +502,15 @@ void gl_compose(void)
         gl.Disable(GL_SCISSOR_TEST);
         gl.BindFramebuffer(GL_FRAMEBUFFER, 0);
         gl.Clear(GL_COLOR_BUFFER_BIT);
+        if (retained && GAME_STATE.menu_mode != SubModeNone) {
+            draw_retained(r.w, r.h);
+            return;
+        }
+        if (video.fill)
+            r = page_placement(r.w, r.h).pixels;
         gl.Viewport(r.x, r.y, r.w, r.h);
-        draw_background(false);
+        gl_projection(1, 1, 0, 0);
+        draw_background(false, false);
     }
 }
 
@@ -411,7 +525,7 @@ void gl_present(void)
         layer_ns += frame_ns;
     }
     frame_overlays = frame_ns = 0;
-    drawing = cpu_access = scene_drawn = false;
+    drawing = cpu_access = scene_drawn = scene_started = false;
 }
 
 SDL_Surface *gl_capture(void)

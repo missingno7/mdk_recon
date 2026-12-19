@@ -30,6 +30,7 @@
     X(TexParameteri, PFNGLTEXPARAMETERIPROC) \
     X(TexParameterf, PFNGLTEXPARAMETERFPROC) \
     X(TexImage2D, PFNGLTEXIMAGE2DPROC) \
+    X(CopyTexImage2D, PFNGLCOPYTEXIMAGE2DPROC) \
     X(TexSubImage2D, PFNGLTEXSUBIMAGE2DPROC) \
     X(GenerateMipmap, PFNGLGENERATEMIPMAPPROC) \
     X(ReadPixels, PFNGLREADPIXELSPROC) \
@@ -57,6 +58,7 @@
     X(UseProgram, PFNGLUSEPROGRAMPROC) \
     X(GetUniformLocation, PFNGLGETUNIFORMLOCATIONPROC) \
     X(Uniform1i, PFNGLUNIFORM1IPROC) \
+    X(Uniform4f, PFNGLUNIFORM4FPROC) \
     X(GenVertexArrays, PFNGLGENVERTEXARRAYSPROC) \
     X(BindVertexArray, PFNGLBINDVERTEXARRAYPROC) \
     X(GenBuffers, PFNGLGENBUFFERSPROC) \
@@ -75,11 +77,12 @@ typedef struct {
 extern GLFunctions gl;
 bool gl_scene_init(void);
 void gl_flush(void);
-void gl_draw_screen(GLuint texture);
+void gl_projection(float sx, float sy, float dx, float dy);
 void gl_prepare_draw(bool scene);
 
 /* The first three modes are also used by the scene and CPU layer shaders. */
 enum DrawMode { FLAT, MATERIAL, CPU_IMAGE, INDEXED, MONO, PALETTE_COLOR, TINT };
+void gl_draw_screen(GLuint texture, enum DrawMode kind);
 void gl_quad(enum DrawMode mode, GLuint texture, SDL_FRect rect, SDL_FRect source, SDL_FColor color);
 void gl_fade_line(int shade1, int shade2, int x1, int y1, int x2, int y2);
 void draw2d_reset(void);

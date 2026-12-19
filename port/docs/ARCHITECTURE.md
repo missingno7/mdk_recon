@@ -56,14 +56,43 @@ for camera depth and `Vertex.x` and `Vertex.y` for screen position. The last wor
 overlaps the clip flags. The shader multiplies normalized screen coordinates by camera z and sets
 clip w to z. This gives perspective-correct UV and colour interpolation with a 0.05 near plane.
 
-`gl.c` sizes an offscreen framebuffer to the largest 4:3 area in the drawable times the render
-scale. The scissor follows the 600 by 360 view at the current video offset, including shake.
-Presentation resolves MSAA at the target size before scaling into the window. Captures read the
-back buffer before swap and reverse its rows. CPU-only frames go straight to the letterboxed
-viewport. 3D material slots own an image for the active renderer. Changes to the material palette
+3D material slots own an image for the active renderer. Changes to the material palette
 evict those images.
 The GL upload uses the full indexed source when requested. It propagates neighbouring RGB into
 transparent texels before generating mipmaps and discards filtered samples with alpha below 0.5.
+
+### Page and view placement
+
+`platform/layout.c` fits two rectangles into the same target. `page_placement` centres the
+640 by 480 page at 4:3. `view_placement` centres the 600 by 360 camera area at 5:3. Both
+use (320, 240) as the logical centre. The target covers the drawable times `render_scale`
+in fill mode. With `view=original` it covers just the fitted page and the projection stays
+at identity. The software renderer keeps its SDL logical presentation.
+
+The game supplies view-local positions. Both 3D and 2D submission add the current video
+offset to get page pixels. `gl.c` selects the placement before reserving vertices. The
+vertex shader scales and translates the page projection before multiplying by camera depth.
+For a page pixel (x, y), the view maps (x − 20, y − 60) from its top left. The difference
+between the current offset and (20, 60) therefore moves the picture and HUD together.
+`placed_rect` maps the same edges into GL coordinates for the scissor and save crop.
+New views clear to black. The menu mouse uses the inverse page mapping in SDL window units,
+including on high-density displays.
+
+`gameplay_view` uses the game mode and the current frame's scene history. Traversal and
+the tunnel use the view from scene start through the final overlay. During active freefall
+the CPU landscape starts the view before the city sprite and the first mesh. Freefall's
+intro clock is separate and its globe, city and model all stay on the page. A menu submode
+always selects the page, even for its 3D tests. Other page draws include loading, briefing,
+statistics and pause. A placement change flushes the preceding batch. A repaint or present
+resets scene history. No command needs a sprite ID or a caller address to choose a placement.
+
+Pause draws its page over the frozen frame without clearing. For it the backend keeps a GPU
+copy of the last resolved gameplay view and draws it in the view placement under each page.
+A full repaint (the abort and options menus clear the screen) releases the copy, so those
+menus show black as in the original. The copy survives resizing and is released on return to
+play. Presentation
+resolves MSAA at target size before the final blit. Captures read the drawable before swap
+and reverse its rows. CPU-only pictures and movies go straight to the page viewport.
 
 ### Ordered 2D drawing
 
@@ -74,8 +103,8 @@ after font setup and rejoin the common highlight code. The profile graph keeps i
 
 `gl_scene.c` reserves triangle vertices in the same list for both kinds of draw. Each 2D quad
 identifies its image and source rectangle in texels. `place` adds the current view offset to
-floating-point positions. The common projection maps the 640 by 480 virtual screen to the 4:3
-target. The view scissor clips sprites. Scaled blits also intersect the camera rectangle and
+floating-point positions. The current placement applies to all vertices in a batch.
+The view scissor clips sprites. Scaled blits also intersect the camera rectangle and
 adjust their source coordinates. Only contiguous draws with matching shader mode, texture,
 depth and blending state can merge. 2D bypasses depth and preserves the 3D depth buffer.
 A sprite between two meshes stays between them, even across a flush.
@@ -100,17 +129,21 @@ derivatives. Linear and nearest sampling are available through `ui_filter`.
 Only the original renderer creates an SDL software scene. Enhanced mode retains the RGB565
 surface for movie and bitmap presentation, freefall intro backgrounds and landscape, wrapped
 sky rows, tunnel blits, scope backing and clears. The first draw uploads the CPU background
-if it has been touched. CPU-only presentations can bypass the scene target. A CPU access
+if it has been touched. Sky, landscape, tunnel and scope backing follow the gameplay projection.
+Linear filtering extends the last landscape or sky texel across the scissor. The scope
+backing can occupy the margins beyond it. A CPU access
 between draws still snapshots and marks the frame outside the palette. The next draw or
-presentation flushes queued commands and blends only changed pixels. Converted calls never
+presentation flushes queued commands and blends only changed pixels. In fill mode a frame
+lock keeps the snapshot open across the profiler's interleaved glyphs and bar writes. Converted calls never
 request that access. `MDK_RENDER_STATS=1` reports these overlays and CPU time spent preparing
 and submitting CPU layers per presented 3D scene. It excludes GPU execution and ordinary
 drawing commands.
 
 The offscreen image survives swap. A save request flushes pending draws, resolves MSAA if
-needed, crops the central 512 by 360 of the current view, flips it and scales it to 64 by 45
+needed, crops the central 512 by 360 of the last view, flips it and scales it to 64 by 45
 by framebuffer blit. The port reads those samples in RGB565 for the existing save-palette
-search. The original path and CPU-only frames retain the surface reader.
+search. The target records the crop at draw time because the game enters the save menu
+before requesting the image. The original path and CPU-only frames retain the surface reader.
 
 Tunnel surfaces and the movie decoder use in-memory buffers. Audio mixing uses an SDL stream.
 Completion callbacks run on the game thread. The launcher reads its `name=value` settings from
@@ -139,3 +172,6 @@ use an absolute game data path and leave the dummy video driver unset. For examp
 `../test_play.exe DATA --frames 2200 --screenshot level.bmp --window 1920x1440` captures the
 first level. Use `--advance --frames 2550` for the close wall. This holds Up from frame 1700
 and Fire from frame 1870. The test accepts video options as `--name value` with underscores.
+For layout checks, `--sniper`, `--abort` or `--pause` sends Space, Escape or P at frame 2100.
+Capture at 2250, 2130 or 2101 respectively. `--timeout` sets the town timer to one tick at
+2100 to exercise the game's own shake and message together at 2109.

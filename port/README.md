@@ -43,8 +43,12 @@ directory to isolate a test profile. Keep it outside the game data.
 
 The enhanced renderer uses OpenGL 3.3 core through SDL3. It renders 3D at the drawable resolution
 with perspective-correct textures and colours. Sprites, the HUD and text share that resolution.
-Movies and some backgrounds still use the 640 by 480 CPU frame. Both renderers center the 4:3
-picture and leave black bars where needed.
+Movies and some backgrounds still use the 640 by 480 CPU frame. Enhanced gameplay fits the
+600 by 360 view to the window at 5:3. At 2560 by 1440 this gives a 2400 by 1440 picture with
+80 pixels on either side. Narrower windows have bars above and below. Menus and movies keep
+their centred 4:3 page. Pause shows the frozen view; the quit and options menus clear to black as in the original.
+The scope fills the same 5:3 view. Its decorative surround extends into any available margins.
+Use `--view original` for the complete 4:3 page, including the original letterbox and scope rim.
 If OpenGL cannot start, the port prints a diagnostic and selects the original SDL software renderer.
 
 Alt+Enter switches between a window and fullscreen. In menus the game's pointer follows the
@@ -59,10 +63,11 @@ are equivalent. Invalid values produce a warning and restore that option's defau
 | Name | Default | Values and effect |
 |---|---|---|
 | `renderer` | `enhanced` | `enhanced` or `original` |
+| `view` | `fill` | Enhanced only. `fill` fits gameplay at 5:3. `original` keeps the entire 640 by 480 page at 4:3 |
 | `window` | `1280x960` | Initial window width and height in SDL window coordinates, e.g. `1920x1080` |
 | `fullscreen` | `off` | `desktop` uses the current display mode, `off` opens a resizable window |
 | `vsync` | `on` | `off`, `on` or `adaptive` with ordinary sync as fallback |
-| `render_scale` | `100` | Integer percent of the 4:3 drawable area on each axis, 1–400, subject to GPU limits |
+| `render_scale` | `100` | Integer percent on each axis of the drawable (`fill`) or 4:3 page (`original`), 1–400, subject to GPU limits |
 | `msaa` | `0` | 0, 2, 4 or 8 samples, limited by the GPU |
 | `texture_filter` | `linear` | `linear` uses trilinear filtering on 3D and linear scaling on CPU images. `nearest` uses point sampling |
 | `ui_filter` | `sharp` | `sharp` uses sharp bilinear scaling for indexed 2D images and text. `linear` smooths the full image and `nearest` uses the closest texel |
@@ -70,11 +75,12 @@ are equivalent. Invalid values produce a warning and restore that option's defau
 | `texture_size` | `full` | `full` uses the source dimensions. `game` follows the game's Direct3D size limit |
 | `depth` | `off` | `off` preserves draw order. `on` also tests depth and can change overlapping effects |
 
-The last seven options apply to enhanced rendering. The original renderer keeps the filtering and
-texture size from the in-game Direct3D options.
+The last seven options and `view` apply to enhanced rendering. The original renderer always shows
+the 4:3 page and keeps the filtering and texture size from the in-game Direct3D options.
 
 ```powershell
 .\build\native\mdk.exe --window 1920x1080 --msaa 4 --render-scale 125
+.\build\native\mdk.exe --view original
 .\build\native\mdk.exe --fullscreen desktop --vsync adaptive
 .\build\native\mdk.exe --renderer original
 ```

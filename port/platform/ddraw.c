@@ -69,11 +69,15 @@ void lockFrame(unsigned short **pixels, int *pitch)
 {
     *pixels = screen_pixels() + video_top * 640 + video_left;
     *pitch = 1280;
+    if (gl_enabled && video.fill)
+        gl_frame_lock(true);
 }
 
 void unlockFrame(void)
 {
     /* The CPU surface stays mapped for the lifetime of the window. */
+    if (gl_enabled && video.fill)
+        gl_frame_lock(false);
 }
 
 void present_screen(void)

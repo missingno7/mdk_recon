@@ -11,7 +11,8 @@
 #include <string.h>
 
 static int briefing, freefall, traversal;
-static int advance;
+static int advance, timeout;
+static SDL_Scancode action;
 
 static void play(void)
 {
@@ -26,6 +27,9 @@ static void play(void)
     traversal |= GAME_STATE.game_state == ModeTraversal;
 
     SDL_Event event = {0};
+    /* Expiring the town timer triggers the ordinary shake and message. */
+    if (timeout && frame == 2100 && GAME_STATE.game_state == ModeTraversal)
+        GAME_STATE.town_ticks = 1;
     if (advance && (frame == 1700 || frame == 1870)) {
         event.type = SDL_EVENT_KEY_DOWN;
         event.key.scancode = frame == 1700 ? SDL_SCANCODE_UP : SDL_SCANCODE_LCTRL;
@@ -42,6 +46,8 @@ static void play(void)
     } else {
         if (frame == 360)
             held = SDL_SCANCODE_RETURN;
+        else if (frame == 2100 && action)
+            held = action;
         else if (GAME_STATE.game_state == ModeStats && frame % 30 == 0)
             held = SDL_SCANCODE_ESCAPE;
         else
@@ -67,6 +73,15 @@ int main(int argc, char **argv)
     for (int i = 2; i < argc; ++i) {
         if (!strcmp(argv[i], "--advance")) {
             advance = 1;
+            continue;
+        }
+        if (!strcmp(argv[i], "--timeout")) {
+            timeout = 1;
+            continue;
+        }
+        if (!strcmp(argv[i], "--sniper") || !strcmp(argv[i], "--abort") || !strcmp(argv[i], "--pause")) {
+            action = !strcmp(argv[i], "--sniper") ? SDL_SCANCODE_SPACE :
+                     !strcmp(argv[i], "--abort") ? SDL_SCANCODE_ESCAPE : SDL_SCANCODE_P;
             continue;
         }
         if (strncmp(argv[i], "--", 2) || i + 1 == argc)

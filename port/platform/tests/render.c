@@ -1,9 +1,12 @@
 #include "platform/render.h"
+#include "platform/layout.h"
+#include "fall_3d.h"
 #undef NDEBUG
 #include <assert.h>
 #include <string.h>
 
 Camera camera;
+FALL3D fall;
 GlassColours glass_rgba_or_stream_alpha;
 struct MaterialLists materials;
 
@@ -18,8 +21,54 @@ void debug_error(const char *error)
     assert(0);
 }
 
+static void test_layout(void)
+{
+    const struct { int w, h; SDL_Rect page, view; } cases[] = {
+        {2560, 1440, {320, 0, 1920, 1440}, {80, 0, 2400, 1440}},
+        {1920, 1440, {0, 0, 1920, 1440}, {0, 144, 1920, 1152}},
+        {1280, 960, {0, 0, 1280, 960}, {0, 96, 1280, 768}},
+        {3440, 1440, {760, 0, 1920, 1440}, {520, 0, 2400, 1440}}
+    };
+    for (size_t i = 0; i < SDL_arraysize(cases); ++i) {
+        Placement page = page_placement(cases[i].w, cases[i].h);
+        Placement view = view_placement(cases[i].w, cases[i].h);
+        SDL_Rect area = placed_rect(view, 20, 60, 600, 360);
+        assert(SDL_RectsEqual(&page.pixels, &cases[i].page));
+        assert(SDL_RectsEqual(&area, &cases[i].view));
+    }
+    Placement view = view_placement(2560, 1440);
+    SDL_Rect shake = placed_rect(view, 24, 56, 600, 360);
+    assert(shake.x == 96 && shake.y == 16 && shake.w == 2400 && shake.h == 1440);
+    SDL_Rect crop = placed_rect(view, 64, 60, 512, 360);
+    assert(crop.x == 256 && crop.y == 0 && crop.w == 2048 && crop.h == 1440);
+    SDL_Rect original = placed_rect(page_placement(1920, 1440), 20, 60, 600, 360);
+    assert(original.x == 60 && original.y == 180 && original.w == 1800 && original.h == 1080);
+
+    StateStruct saved = GAME_STATE;
+    GAME_STATE.game_state = ModeTraversal;
+    GAME_STATE.menu_mode = SubModeNone;
+    assert(!gameplay_view(false, true) && gameplay_view(true, false));
+    video.fill = false;
+    assert(!gameplay_view(true, true));
+    video.fill = true;
+    GAME_STATE.game_state = ModeStream;
+    assert(gameplay_view(true, true));
+    GAME_STATE.menu_mode = SubModeAbort;
+    assert(!gameplay_view(true, true));
+    GAME_STATE.menu_mode = SubModeNone;
+    GAME_STATE.game_state = ModeStats;
+    assert(!gameplay_view(true, true));
+    GAME_STATE.game_state = ModeFreefall;
+    assert(!gameplay_view(true, true));
+    fall.time = 1;
+    assert(gameplay_view(false, true) && !gameplay_view(false, false));
+    fall.time = 0;
+    GAME_STATE = saved;
+}
+
 void test_render(void)
 {
+    test_layout();
     byte palette[768] = {0};
     byte pixels[16] = {2,2,2,2, 2,2,2,2, 2,2,2,2, 2,2,2,2};
     matdef mat = {.xsize=4, .ysize=4, .bitmap=pixels, .opts=1};

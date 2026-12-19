@@ -1,4 +1,6 @@
 #include "backend.h"
+#include "layout.h"
+#include "gl.h"
 #include "state.h"
 #include "mouse.h"
 #include <math.h>
@@ -38,15 +40,24 @@ void mouse_event(const SDL_Event *event)
     }
 }
 
-/* The 640x480 screen is centred at the largest 4:3 size in the window. */
-static float screen_scale(float *left, float *top)
+/* Menu input always follows the page, including over a retained view.
+ * Convert drawable pixels back to SDL window coordinates for the mouse. */
+static SDL_FRect screen_scale(void)
 {
     int w, h;
     SDL_GetWindowSize(game_window, &w, &h);
+    if (gl_enabled && video.fill) {
+        int dw, dh;
+        SDL_GetWindowSizeInPixels(game_window, &dw, &dh);
+        SDL_Rect r = page_placement(dw, dh).pixels;
+        if (w && h && r.w && r.h) {
+            float sx = (float)w / dw, sy = (float)h / dh;
+            return (SDL_FRect){r.x * sx, (dh - r.y - r.h) * sy,
+                               r.w * sx / 640, r.h * sy / 480};
+        }
+    }
     float scale = SDL_max(SDL_min(w / 640.0f, h / 480.0f), 0.001f);
-    *left = (w - 640 * scale) / 2;
-    *top = (h - 480 * scale) / 2;
-    return scale;
+    return (SDL_FRect){(w - 640 * scale) / 2, (h - 480 * scale) / 2, scale, scale};
 }
 
 /* Menus draw their own pointer. There the system cursor stays free, so the
@@ -64,9 +75,9 @@ static void update_capture(void)
     relative = want;
     SDL_SetWindowRelativeMouseMode(game_window, want);
     if (!want && window_active) {
-        float left, top, scale = screen_scale(&left, &top);
-        SDL_WarpMouseInWindow(game_window, left + (mouse.pointer_x + video_left + 0.5f) * scale,
-                              top + (mouse.pointer_y + video_top + 0.5f) * scale);
+        SDL_FRect p = screen_scale();
+        SDL_WarpMouseInWindow(game_window, p.x + (mouse.pointer_x + video_left + 0.5f) * p.w,
+                              p.y + (mouse.pointer_y + video_top + 0.5f) * p.h);
     }
     cursor_dx = cursor_dy = 0;
     cursor_moved = false;
@@ -78,9 +89,9 @@ void sample_mouse(int *buttons, int *dx, int *dy, int *wheel)
     update_capture();
     if (in_menu() && cursor_moved && game_window) {
         /* The menu pointer follows the system cursor. */
-        float left, top, scale = screen_scale(&left, &top);
-        cursor_dx = (int)SDL_floorf((cursor_x - left) / scale) - video_left - mouse.pointer_x;
-        cursor_dy = (int)SDL_floorf((cursor_y - top) / scale) - video_top - mouse.pointer_y;
+        SDL_FRect p = screen_scale();
+        cursor_dx = (int)SDL_floorf((cursor_x - p.x) / p.w) - video_left - mouse.pointer_x;
+        cursor_dy = (int)SDL_floorf((cursor_y - p.y) / p.h) - video_top - mouse.pointer_y;
     }
     cursor_moved = false;
     *buttons = cursor_buttons;

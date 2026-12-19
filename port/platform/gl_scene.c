@@ -19,7 +19,7 @@ typedef struct {
 static SceneVertex vertices[12288];
 static Draw draws[2048];
 static int vertex_count, draw_count;
-static GLint mode;
+static GLint mode, placement;
 static float anisotropy;
 
 /* The game has already divided by camera z. Reconstruct clip space so
@@ -29,10 +29,12 @@ static const char vertex_shader[] =
     "layout(location=0) in vec3 point;\n"
     "layout(location=1) in vec2 uv;\n"
     "layout(location=2) in vec4 color;\n"
+    "uniform vec4 placement;\n"
     "out vec2 texcoord;\n"
     "out vec4 diffuse;\n"
     "void main() {\n"
     "    vec2 screen = point.xy / vec2(320, -240) + vec2(-1, 1);\n"
+    "    screen = screen * placement.xy + placement.zw;\n"
     "    float w = point.z == 0.0 ? 1.0 : point.z;\n"
     "    float z = point.z == 0.0 ? 1.0 : w - 0.1;\n"
     "    gl_Position = vec4(screen * w, z, w);\n"
@@ -130,6 +132,7 @@ bool gl_scene_init(void)
     }
     gl.UseProgram(program);
     mode = gl.GetUniformLocation(program, "mode");
+    placement = gl.GetUniformLocation(program, "placement");
     gl.Uniform1i(gl.GetUniformLocation(program, "palette"), 1);
     gl.Uniform1i(gl.GetUniformLocation(program, "uiFilter"), video.ui_filter);
     GLuint vao, vbo;
@@ -155,7 +158,12 @@ bool gl_scene_init(void)
     return true;
 }
 
-void gl_draw_screen(GLuint texture)
+void gl_projection(float sx, float sy, float dx, float dy)
+{
+    gl.Uniform4f(placement, sx, sy, dx, dy);
+}
+
+void gl_draw_screen(GLuint texture, enum DrawMode kind)
 {
     static const SceneVertex quad[] = {
         {0, 0, 1, {0,0}, {1,1,1,1}}, {0, 480, 1, {0,1}, {1,1,1,1}},
@@ -165,7 +173,7 @@ void gl_draw_screen(GLuint texture)
     gl.Enable(GL_BLEND);
     gl.BlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
     gl.BindTexture(GL_TEXTURE_2D, texture);
-    gl.Uniform1i(mode, CPU_IMAGE);
+    gl.Uniform1i(mode, kind);
     gl.BufferData(GL_ARRAY_BUFFER, sizeof quad, quad, GL_STREAM_DRAW);
     gl.DrawArrays(GL_TRIANGLE_STRIP, 0, 4);
 }
@@ -206,8 +214,8 @@ static SceneVertex *reserve(int count, enum DrawMode kind, GLuint texture,
     return out;
 }
 
-/* Keep view placement here for all native 2D vertices. The same projection as
- * the scene maps the resulting virtual coordinates into the 4:3 target. */
+/* Convert view-local positions to page pixels, as for 3D submission.
+ * The active projection then places both kinds of vertices together. */
 static SceneVertex place(float x, float y, float u, float v, SDL_FColor color)
 {
     return (SceneVertex){x + video_left, y + video_top, 1, {u, v}, color};

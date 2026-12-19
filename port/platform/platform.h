@@ -11,7 +11,7 @@ enum UiFilter { UI_SHARP, UI_LINEAR, UI_NEAREST };
 
 typedef struct {
     enum UiFilter ui_filter;
-    bool enhanced, linear, depth, full_size, fullscreen;
+    bool enhanced, fill, linear, depth, full_size, fullscreen;
     int scale, samples, anisotropy, vsync, width, height;
 } VideoOptions;
 

@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define VIDEO_DEFAULTS { .enhanced = true, .linear = true, .full_size = true, .scale = 100, \
+#define VIDEO_DEFAULTS { .enhanced = true, .fill = true, .linear = true, .full_size = true, .scale = 100, \
                          .anisotropy = 8, .vsync = 1, .width = 1280, .height = 960 }
 static const VideoOptions defaults = VIDEO_DEFAULTS;
 VideoOptions video = VIDEO_DEFAULTS;
@@ -51,6 +51,7 @@ void mdk_video_option(const char *name, const char *value)
             bool *setting, fallback;
         } choices[] = {
             {"renderer", "enhanced", "original", &video.enhanced, defaults.enhanced},
+            {"view", "fill", "original", &video.fill, defaults.fill},
             {"texture_filter", "linear", "nearest", &video.linear, defaults.linear},
             {"texture_size", "full", "game", &video.full_size, defaults.full_size},
             {"depth", "on", "off", &video.depth, defaults.depth},
