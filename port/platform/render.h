@@ -7,19 +7,8 @@
 #include "camera.h"
 #include "state.h"
 
-/* sprite_draw edits the slot directly. Share the imported declaration on
- * Windows until the game headers shed the DirectDraw descriptors. */
-#ifdef _WIN32
+/* sprite_draw edits the slot directly: share the game's declaration. */
 #include "render_texture.h"
-#else
-typedef struct { int32_t x, y; } POINT;
-typedef struct TextureSlot {
-    int width, height, options, stride;
-    const byte *pixels, *palette;
-    float inv_width, inv_height;
-    int used_in_scene;
-} TextureSlot;
-#endif
 
 extern int scene_count, max_texture_size;
 extern unsigned renderer_options, device_caps;

@@ -58,6 +58,14 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
     target_compile_options(mdk-headers INTERFACE "-ffile-prefix-map=${MDK_SRC_DIR}/="
         "-ffile-prefix-map=${CMAKE_CURRENT_SOURCE_DIR}/=port/")
 endif()
+if(NOT WIN32)
+    # The shared headers spell Win32 calling conventions; give them meaning elsewhere.
+    target_compile_options(mdk-headers INTERFACE -include "${CMAKE_CURRENT_SOURCE_DIR}/include/posix_abi.h")
+    find_library(MDK_LIBM m)
+    if(MDK_LIBM)
+        target_link_libraries(mdk-headers INTERFACE ${MDK_LIBM})
+    endif()
+endif()
 
 # The shared game. The DirectX, window, input and sound backends live in mdk-platform.
 add_library(mdk-game STATIC
@@ -173,6 +181,16 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
     target_compile_options(mdk-game PRIVATE -fno-strict-aliasing -fwrapv
         -Wno-unused-parameter -Wno-unused-but-set-variable -Wno-unused-function
         -Wno-sign-compare -Wno-missing-field-initializers)
+    # Newer compilers and C libraries also flag the original's unchecked reads, fixed-size
+    # message buffers and a 32-byte key name table without terminators.
+    include(CheckCCompilerFlag)
+    foreach(flag -Wno-unused-result -Wno-format-overflow -Wno-unterminated-string-initialization)
+        string(MAKE_C_IDENTIFIER "MDK_HAS${flag}" var)
+        check_c_compiler_flag("${flag}" ${var})
+        if(${var})
+            target_compile_options(mdk-game PRIVATE ${flag})
+        endif()
+    endforeach()
 endif()
 if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
     # GCC diagnoses a deliberate zero-byte PC memset and fixed-width model names.

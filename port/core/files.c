@@ -13,12 +13,25 @@
 #define MDK_SEP '/'
 #endif
 
+#ifndef _WIN32
+/* The game compares names with the Watcom/MSVC spellings (posix_abi.h). */
+int stricmp(const char *a, const char *b)
+{
+    return strcasecmp(a, b);
+}
+
+int _stricmp(const char *a, const char *b)
+{
+    return strcasecmp(a, b);
+}
+#endif
+
 static char root[1024];
 
 static int is_file(const char *path)
 {
     struct stat st;
-    return stat(path, &st) == 0 && (st.st_mode & S_IFMT) == S_IFREG;
+    return stat(path, &st) == 0 && S_ISREG(st.st_mode);
 }
 
 /* Append one path component COMP (LEN bytes) to PATH. On case-sensitive systems, take the directory entry that
@@ -89,7 +102,7 @@ int mdk_files_set_root(const char *dir, char *err, size_t err_size)
     for (i = 0; i < sizeof required / sizeof *required; i++) {
         int found = mdk_files_resolve(required[i], path, sizeof path);
         if (!found && i > 0)
-            found = stat(path, &st) == 0 && (st.st_mode & S_IFMT) == S_IFDIR;
+            found = stat(path, &st) == 0 && S_ISDIR(st.st_mode);
         if (!found) {
             snprintf(err, err_size, "%s is not an MDK folder: %s is missing", dir, required[i]);
             strcpy(root, saved);

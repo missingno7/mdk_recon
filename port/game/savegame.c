@@ -112,7 +112,11 @@ int checkSave(void)
         count = remaining;
         if (count > 256)
             count = 256;
-        fread(block, 1, count, saveFile);
+        if (fread(block, 1, count, saveFile) != (size_t)count) {
+            fclose(saveFile);
+            saveFile = NULL;
+            return 0;
+        }
         for (i = 0; i < count; ++i)
             sum += block[i];
         remaining -= count;
@@ -621,13 +625,13 @@ Packet *SAVE_GetPacket(unsigned tag)
 
 int SAVE_DemoPlayback(char *fn)
 {
-    char path[256], message[256];
+    char path[256], message[320];
     if (demo.playing || demo.recording)
         return 0;
     demo.recorded_units120 = demo.playback_units120 = 0;
-    sprintf(path, "demo/%s", fn);
+    snprintf(path, sizeof path, "demo/%s", fn);
     if (!openDemoSave(path)) {
-        sprintf(message, "Cannot open demo file %s", path);
+        snprintf(message, sizeof message, "Cannot open demo file %s", path);
         show_error(message);
         return 0;
     }
@@ -635,7 +639,7 @@ int SAVE_DemoPlayback(char *fn)
     zap_framerate(&g_timing);
     if (!SAVE_ReadPacket(PK_DEMO, NULL) || !SAVE_ReadPacket(PK_KEYS, demo.data) ||
         !SAVE_ReadPacket(PK_RATE, &g_timing.units120)) {
-        sprintf(message, "SAVE CORRUPT: demo file %s does not have the correct header", path);
+        snprintf(message, sizeof message, "SAVE CORRUPT: demo file %s does not have the correct header", path);
         show_error(message);
         SAVE_StopDemoPlayback();
         return 0;

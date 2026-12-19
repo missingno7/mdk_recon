@@ -1,7 +1,6 @@
 #include "backend.h"
 #include "gl.h"
 #include <string.h>
-#ifdef _WIN32
 #include "ddraw_pc.h"
 /* The original performance page asks about dedicated DirectDraw memory. */
 DrawCaps dd_hardware_caps = {.dwSize = sizeof(DrawCaps)};
@@ -10,7 +9,6 @@ HRESULT WINAPI DirectDrawEnumerateA_thunk(DrawEnumerateProc visit, void *context
     visit(NULL, "SDL3 renderer", "SDL3", context);
     return 0;
 }
-#endif
 
 /* SDL geometry and the game's CPU blitters share one RGB565 surface.
  * Flush queued draws before handing the pixels back to the CPU. */
