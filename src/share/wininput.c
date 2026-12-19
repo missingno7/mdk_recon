@@ -27,16 +27,16 @@ typedef struct {
     unsigned rmin, rmax, umin, umax, vmin, vmax;
     unsigned caps, max_axes, axes, max_buttons;
     char registry_key[32], oem_vxd[260];
-} JoyCaps;
+} JoyCaps; /* JOYCAPSA */
 
 typedef struct {
     DWORD size, flags, x, y, z, r, u, v, buttons, button, pov, reserved[2];
-} JoyInfo;
+} JoyInfo; /* JOYINFOEX */
 
 typedef struct {
     LONG x, y, wheel;
     unsigned char buttons[4];
-} MouseState;
+} MouseState; /* DIMOUSESTATE */
 
 WINIMPORT UINT __stdcall joyGetNumDevs(void);
 WINIMPORT UINT __stdcall joyGetDevCapsA(UINT, JoyCaps *, UINT);
@@ -46,7 +46,6 @@ LONG __stdcall DirectInputCreateA(HINSTANCE, DWORD, DirectInput **, void *);
 extern const GUID GUID_SysMouse, GUID_SysKeyboard;
 extern const DataFormat c_dfDIMouse, c_dfDIKeyboard;
 extern char diagnostic_buffer[];
-extern int force_software;
 
 static DirectInput *direct_input = 0;
 DirectInputDevice *di_mouse = 0;
@@ -81,6 +80,7 @@ void init_joystick(void)
 
     joy_buttons = caps.buttons;
     joy_axes = caps.axes;
+    /* The centre divides a signed sum. The half range uses an arithmetic shift. */
     joy_center[0] = ((int)caps.xmin + (int)caps.xmax) / 2;
     joy_scale[0] = ((int)caps.xmax - (int)caps.xmin) >> 1;
     joy_center[1] = ((int)caps.ymin + (int)caps.ymax) / 2;
@@ -97,7 +97,7 @@ void init_joystick(void)
         if (joy_scale[i])
             joy_scale[i] = 1.0 / joy_scale[i];
 }
-
+/* Each enabled axis uses the current poll mask, info, value and axes. */
 #define SAMPLE_AXIS(bit, field, i)                         \
     if (mask & (bit)) {                                    \
         value = ((int)info.field - joy_center[i]) * joy_scale[i]; \

@@ -54,7 +54,7 @@ static void teleport_to_marker(int marker)
         if (id == marker) break;
     }
     if (i == count) return;
-    FIELD(ledge_state) = 0;
+    damp_loc.platlocked = 0;
     damp_loc.alienplat = 0;
     force_teleport(&arena_list[arena], x, y, z, angle);
 }

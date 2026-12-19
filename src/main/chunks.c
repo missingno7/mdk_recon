@@ -76,17 +76,17 @@ static chunk *processing_chunk = 0;
 static byte *bubble[2];
 static int bubdim[2][3];
 static chunk unusedchunks;
-
-/* Frame origins for the built-in animations and the per-material cache. */
+#define BLIT_CACHE_SIZE 8
+#define BLIT_MAX_FRAMES 32
 static TexUV slime_uvs[5][32];
-static TexUV blituv[8][32];
+static TexUV blituv[BLIT_CACHE_SIZE][BLIT_MAX_FRAMES];
 static TexUV bubuvs[2][8];
 static TexUV trail_texcoords[16];
 
 static matdef slimemat[5];
 static matdef bubmats[2];
 static matdef trailmat;
-static matdef blit_mat[8];
+static matdef blit_mat[BLIT_CACHE_SIZE];
 static int blit_mat_count;
 
 matdef *CHUNK_FindBitmap(char *name, byte **ptr, int *dims)
@@ -593,7 +593,7 @@ void CHUNK_CreateFaceNormal(Point3D *verts, Triangle *tri, Point3D *n)
 }
 
 extern Damp damp_loc;
-
+/* Sort by priority, then remaining life. Both arguments can be evaluated more than once. */
 #define BEFORE(a,b) ((a)->priority < (b)->priority || \
     ((a)->priority == (b)->priority && (a)->life < (b)->life))
 

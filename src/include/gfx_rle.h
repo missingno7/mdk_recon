@@ -8,6 +8,8 @@ extern unsigned short palette_remap[256];
 enum { SCREEN_WIDTH = 600, SCREEN_HEIGHT = 360 };
 
 #pragma pack(1)
+enum { RUN_REPEAT = 0x80, RUN_LINE_END = 0xfe, RUN_END = 0xff };
+
 typedef struct {
     unsigned short width, height;
     short hotspot_x, hotspot_y;

@@ -217,6 +217,7 @@ void *MemAlloc(unsigned long size, char *file, unsigned short line)
     if (!options)
         return malloc(size);
 
+    /* Failed allocations still count toward the heap statistics. */
     ++heap.totalCount;
     if (++heap.currentCount > heap.maxCount)
         heap.maxCount = heap.currentCount;
@@ -265,6 +266,7 @@ void *MemAllocLevel(unsigned long size, char *file, unsigned short line)
     if (!options)
         return malloc(size);
 
+    /* Failed allocations still count toward the heap statistics. */
     ++heap.totalCount;
     if (++heap.currentCount > heap.maxCount)
         heap.maxCount = heap.currentCount;
@@ -368,6 +370,7 @@ typedef struct {
 
 int MemCompare(const void *a, const void *b)
 {
+    /* The original assumes the address difference fits in an int. */
     return ((const MemRecord *)a)->address - ((const MemRecord *)b)->address;
 }
 
@@ -393,13 +396,14 @@ void MemDump(char *filename)
         records[n].magic = p->magic;
         records[n].file = p->file;
         records[n].line = p->line;
+        /* Dumps skip the guard even when bounds checking is off. */
         records[n].address = (Address)((char *)(p + 1) + GUARD);
         n++;
     }
     qsort(records, n, sizeof(MemRecord), MemCompare);
     f = fopen(filename, "wt");
     if (!f)
-        return;
+        return; /* The original leaks records on this path. */
     for (i = 0; i < n; i++) {
         char *type = KIND(records[i].magic);
         fprintf(f, ADDRESS_PADDED " : %7d : %s:%d : %s\n", records[i].address,

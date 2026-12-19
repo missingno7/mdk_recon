@@ -35,7 +35,7 @@ typedef struct {
     int pause_enabled, cpu_type;
     char *travname;
     int debug_enabled, intro_active, language, backdraw, sound_only, check_disc;
-    int check_speed, stereo_enabled, stereo, initial_health, unknown_c2;
+    int check_speed, stereo_enabled, stereo, initial_health, unknown_c2; /* Cleared with the record. No individual reader found. */
 } StateStruct;
 #pragma pack()
 /* Keep the PC linkage name for the base of the state. */

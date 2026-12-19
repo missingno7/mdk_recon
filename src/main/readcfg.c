@@ -135,6 +135,7 @@ ConfigStruct defaults = {
 #define KEY_COUNT ((int)(sizeof(configuration_keys) / sizeof(ConfigKey)))
 #define VALUE configuration_keys[i].value
 #define NAME configuration_keys[i].name
+/* VALUE points into config at the same offset as its counterpart in defaults. */
 #define DEFAULT_VALUE ((char *)&defaults + ((char *)VALUE - (char *)&config))
 
 void default_keys(void)

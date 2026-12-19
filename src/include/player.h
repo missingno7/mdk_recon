@@ -15,7 +15,8 @@ typedef struct {
     int pickupsvisible;
     Pickup pickups[5];
     int npickups, activepickup;
-    char bullets_loaded, bullets_selected;
+    char bullets_loaded;
+    signed char bullets_selected; /* Wraps through -1 when cycling backwards. */
     unsigned char nbullets_loaded;
     float load_time;
     int bullets[6], deaths, air_strike, savedflags;  /* bullets[0] counts super chaingun ticks. */

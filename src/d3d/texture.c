@@ -41,8 +41,8 @@ extern RenderDDraw *direct_draw2;
 extern const RenderGuid IID_IDirect3DTexture;
 extern char diagnostic_buffer[];
 
-/* Unused DWORD, also in the D3D demo; nothing reads it. Its purpose is unknown. The
- * name is a placeholder: Watcom's BSS order depends on it, and this one holds the slot. */
+/* texture_memory_total also occupies a word in the D3D demo. Its purpose is unknown.
+ * Only texture_mem_after is read, to check whether the upload consumed video memory. */
 DWORD texture_memory_total, texture_mem_after;
 
 int texture_log2(int value);
@@ -195,7 +195,7 @@ int texture_surface_changes_memory(SurfaceDesc *desc)
 /* The original ORs the default into the saved size bits. Preserve the resulting menu index. */
 void setup_texture_limits(void)
 {
-    if (texture_formats & 1) {
+    if (texture_formats & FORMAT_PALETTE8) {
         max_texture_size = 256;
         texture_memory_limit = 65536;
         renderer_options |= 0x80000000UL;
@@ -276,8 +276,7 @@ void init_texture_pool(void)
         texture_slots[i + 1].prev = &texture_slots[i];
     }
     texture_slots[511].next = NULL;
-    /* The free and waiting list sentinels expose the same first pointer as TextureSlot.next. */
-    texture_slots[0].prev = (TextureSlot *)&texture_free;
+    texture_slots[0].prev = &texture_free_list;
     texture_free = texture_slots;
     texture_resident.next = texture_resident.prev = &texture_resident;
     texture_free_list.prev = NULL;
@@ -305,10 +304,10 @@ TextureSlot *alloc_texture_slot(void)
     if (slot) {
         texture_free = slot->next;
         if (texture_free)
-            texture_free->prev = (TextureSlot *)&texture_free;
+            texture_free->prev = &texture_free_list;
         memset(slot, 0, sizeof(*slot));
         slot->next = texture_waiting;
-        slot->prev = (TextureSlot *)&texture_waiting;
+        slot->prev = &texture_waiting_list;
         if (slot->next)
             slot->next->prev = slot;
         slot->prev->next = slot;
@@ -334,7 +333,7 @@ void free_texture_slot(TextureSlot *slot)
         texture_free = slot;
         if (slot->next)
             slot->next->prev = slot;
-        slot->prev = (TextureSlot *)&texture_free;
+        slot->prev = &texture_free_list;
     }
 }
 
@@ -374,18 +373,18 @@ int setup_texture_desc(TextureSlot *slot)
     slot->inv_height = 1.0 / slot->height;
     slot->desc.flags |= DDSD_TEXTURE_DESC;
     slot->desc.pixel_format.size = sizeof(slot->desc.pixel_format);
-    if ((slot->options & 1) && (renderer_options & 4)) {
-        if (texture_formats & 8)
+    if ((slot->options & 1) && (renderer_options & OPT_TEXTURE_ALPHA)) {
+        if (texture_formats & FORMAT_ARGB1555)
             slot->desc.pixel_format = texture_argb1555;
         else
             slot->desc.pixel_format = texture_argb4444;
-    } else if (texture_formats & 1) {
+    } else if (texture_formats & FORMAT_PALETTE8) {
         slot->desc.pixel_format = texture_rgb8;
-    } else if (texture_formats & 2) {
+    } else if (texture_formats & FORMAT_RGB565) {
         slot->desc.pixel_format = texture_format_565;
-    } else if (texture_formats & 4) {
+    } else if (texture_formats & FORMAT_RGB555) {
         slot->desc.pixel_format = texture_format_555;
-    } else if (texture_formats & 8) {
+    } else if (texture_formats & FORMAT_ARGB1555) {
         slot->desc.pixel_format = texture_argb1555;
     }
     else
@@ -413,7 +412,7 @@ void evict_texture(TextureSlot *slot)
     texture_waiting = slot;
     if (slot->next)
         slot->next->prev = slot;
-    slot->prev = (TextureSlot *)&texture_waiting;
+    slot->prev = &texture_waiting_list;
     slot->used_in_scene = 0;
 }
 
@@ -445,18 +444,18 @@ int load_texture_surface(TextureSlot *slot)
     result = staging->methods->Lock(staging, NULL, &locked, 1, NULL);
     if (result)
         goto failed;
-    if ((slot->options & 1) && (renderer_options & 4)) {
-        if (texture_formats & 8)
+    if ((slot->options & 1) && (renderer_options & OPT_TEXTURE_ALPHA)) {
+        if (texture_formats & FORMAT_ARGB1555)
             upload_argb1555(locked.pixels, locked.pitch, slot, 1);
         else
             upload_argb4444(locked.pixels, locked.pitch, slot, 1);
-    } else if (texture_formats & 1) {
+    } else if (texture_formats & FORMAT_PALETTE8) {
         copy_indexed(locked.pixels, locked.pitch, slot);
-    } else if (texture_formats & 2) {
+    } else if (texture_formats & FORMAT_RGB565) {
         upload_565(locked.pixels, locked.pitch, slot);
-    } else if (texture_formats & 4) {
+    } else if (texture_formats & FORMAT_RGB555) {
         upload_555(locked.pixels, locked.pitch, slot);
-    } else if (texture_formats & 8) {
+    } else if (texture_formats & FORMAT_ARGB1555) {
         upload_argb1555(locked.pixels, locked.pitch, slot, 0);
     }
     staging->methods->Unlock(staging, locked.pixels);
@@ -472,7 +471,7 @@ int load_texture_surface(TextureSlot *slot)
         result = direct_draw->methods->CreateSurface(direct_draw, &slot->desc, &slot->surface, NULL);
         if (result)
             goto retry;
-        if (texture_formats & 1) {
+        if (texture_formats & FORMAT_PALETTE8) {
             convert_palette_rgb32(entries, 0, 256, texture_palette);
             /* The retry releases the texture and surface, but the original can overwrite the palette
              * pointer on the next attempt. */
@@ -484,13 +483,13 @@ int load_texture_surface(TextureSlot *slot)
             if (result)
                 goto failed;
         }
-        if ((slot->options & 1) && !(renderer_options & 4)) {
-            if (texture_formats & 1) {
+        if ((slot->options & 1) && !(renderer_options & OPT_TEXTURE_ALPHA)) {
+            if (texture_formats & FORMAT_PALETTE8) {
                 color_key[0] = color_key[1] = 0;
             } else {
                 PaletteColor black = { 0, 0, 0, 0 };
 
-                if (texture_formats & 2)
+                if (texture_formats & FORMAT_RGB565)
                     palette_565(&key, 0, 1, (const byte *)&black);
                 else
                     palette_555(&key, 0, 1, (const byte *)&black);
@@ -510,7 +509,7 @@ int load_texture_surface(TextureSlot *slot)
         if (result || !slot->handle)
             goto retry;
         query_free_texture_memory(NULL, &texture_mem_after);
-        if (!texture_mem_after || (renderer_options & 8) ||
+        if (!texture_mem_after || (renderer_options & OPT_D3D_ERRORS) ||
             texture_mem_after != previous_memory)
             break;
 

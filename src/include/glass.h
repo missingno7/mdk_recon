@@ -5,7 +5,7 @@
 
 #pragma pack(1)
 typedef struct { byte b, g, r, a; } RenderColor;
-typedef struct { byte blue, green, red, alpha; } TestColor;
+typedef RenderColor TestColor;
 typedef struct { byte r, g, b, flags; } Colour;
 typedef struct { byte rgbBlue, rgbGreen, rgbRed, rgbReserved; } RGBQUAD;
 typedef union StreamColour {

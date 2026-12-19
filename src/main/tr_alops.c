@@ -38,7 +38,6 @@ int opcompare(int type, float a, float b, float c)
 }
 
 #include <stdlib.h>
-int rndint(int limit);
 float DISTANCE2(Point3D *a, Point3D *b);
 
 #define RESET_MOVE(a) do { \
@@ -441,7 +440,6 @@ trace:
     }
 }
 
-int strmatch(char *s1, char *s2);
 
 Object *ALIEN_FindPart(alien_data *me, char *name)
 {
@@ -848,7 +846,6 @@ extern alien_data *free_alien;
 
 void free_enemy_clone(badguy *enemy);
 void put_free_alien(alien_data *a);
-void debug_error(const char *);
 
 void free_all_debris(void)
 {

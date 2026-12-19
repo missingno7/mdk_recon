@@ -26,7 +26,7 @@ typedef struct matdef {
     float NonPerspectiveFactor;
     byte *bitmap;
     char name[12];
-    void *texture;
+    struct TextureSlot *texture;
 } matdef;
 
 typedef struct Object {

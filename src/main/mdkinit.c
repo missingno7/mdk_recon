@@ -21,9 +21,7 @@ extern void GenerateMessage(char *messid, int messagetype, float time);
 #define TIMEOUT_A 0x20000000UL
 #define TIMEOUT_ALTERNATE 0x80000000UL
 
-extern void loading_update_one(int current, int total);
 
-extern void CopyProgress(long, long);
 
 
 void MDK_StartGame(int level)

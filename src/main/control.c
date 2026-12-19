@@ -66,7 +66,7 @@ static void do_ctl_init(void)
 void frame_hook(void)
 {
 }
-
+/* Both devices update movectl, sidectl, want_side, joyturbo and joysniprq here. */
 #define READ_BUTTONS(bits) do { \
     int mask = (bits); \
     if (mask & BUTTON_FIRE) control.fire = 1; \
@@ -333,7 +333,7 @@ void input_read_axes(void)
                         if (axis == 'D') mturn = -mturn;
                         if (fabs(mturn) < .2) mturn = 0;
                     }
-                } else goto mouse_side;
+                } else goto mouse_side; /* The side button turns the steering axis into strafe. */
                 break;
             case 'B': case 'E':
                 if (mouse.delta[i]) {

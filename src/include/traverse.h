@@ -159,7 +159,7 @@ struct Fan {
 };
 
 struct arena_struct {
-    char name[10], dummy[2];
+    char name[10], name_tail[2]; /* No separate use of the last two bytes is known. */
     int nverts, ntris, nnodes, nmats;
     char *matnames;
     matdef **matlkup;

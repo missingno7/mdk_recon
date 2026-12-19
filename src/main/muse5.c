@@ -46,7 +46,6 @@ extern void CHUNK_ProcessChunkList(arena_struct *);
 extern void save_stereo_camera(void), restore_stereo_camera(void), set_eye(int), draw_hud(void);
 
 #include "palette.h"
-extern void move_video_view(long, long, long, long);
 
 int camera_state, camera_smooth;
 
@@ -308,17 +307,17 @@ void muse_calc_camera(void)
     VIEW.vpn.y = -costa * cosza;
     VIEW.vpn.z = sinza;
     VIEW.vrp = pos;
-    if (FIELD(cutscene) != 93) last_pos = pos;
+    if (damp_loc.muse_action != 93) last_pos = pos;
     VIEW.vup.x = sinta * sinza;
     VIEW.vup.y = costa * sinza;
     VIEW.vup.z = cosza;
 
-    if (FIELD(scope_view)) {
-        camera.scale[0] = 1.0 / (FIELD(zoom) * 0.5f);
-        camera.scale[1] = 1.0 / (FIELD(zoom) * 280 * (1.0f / 384) * 0.5);
+    if (GAME_STATE.scope_view) {
+        camera.scale[0] = 1.0 / (camera.state.width * 0.5f);
+        camera.scale[1] = 1.0 / (camera.state.width * 280 * (1.0f / 384) * 0.5);
     } else {
-        camera.scale[0] = 1.0 / (FIELD(zoom) * 0.5f);
-        camera.scale[1] = 1.0 / (FIELD(zoom) * 360 * (1.0f / 600) * 0.5);
+        camera.scale[0] = 1.0 / (camera.state.width * 0.5f);
+        camera.scale[1] = 1.0 / (camera.state.width * 360 * (1.0f / 600) * 0.5);
     }
     camera.scale[2] = -1;
     CROSS(u, VIEW.vup, VIEW.vpn);
@@ -464,10 +463,6 @@ void muse_action(void)
 }
 
 #define MAX_OBJECTS 192
-#define ADVANCE_OBJECT() { \
-    if (count < MAX_OBJECTS - 1) count++; \
-    else if (debug_enabled) FatalError("Overflowed MaxObjects in draw_arena"); \
-}
 
 /* 00478be8 */
 void muse_draw_arena(arena_struct *arena)

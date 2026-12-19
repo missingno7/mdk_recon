@@ -7,9 +7,7 @@
 typedef struct Movie FLIC;
 typedef void (*FLICFN)(FLIC *, byte *);
 
-/* Decoder view of the opaque client fields in movie.h.
- * PC offsets differ from PS1 flic by 0x84 after filename.
- * Keep the existing PC names for filelength, dest, bytesperline and pal. */
+/* The longer PC filename shifts later fields by 0x84 relative to PS1 flic. */
 #pragma pack(1)
 struct Movie {
     FILE *fp;

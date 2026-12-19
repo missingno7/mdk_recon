@@ -68,29 +68,29 @@ void optkey_action(void)
         if (FIELD(escape_key)) {
             capturing = 0;
         } else if ((key = read_key()) != 0) {
-            if (key_row == 0) binding = &BINDING(left);
-            else if (key_row == 1) binding = &BINDING(right);
-            else if (key_row == 2) binding = &BINDING(up);
-            else if (key_row == 3) binding = &BINDING(down);
-            else if (key_row == 4) binding = &BINDING(jump);
-            else if (key_row == 5) binding = &BINDING(sidel);
-            else if (key_row == 6) binding = &BINDING(side);
-            else if (key_row == 7) binding = &BINDING(sider);
-            else if (key_row == 8) binding = &BINDING(sniper);
-            else if (key_row == 9) binding = &BINDING(fire);
-            else if (key_row == 10) binding = &BINDING(turbo);
-            else if (key_row == 11) binding = &BINDING(sturbo);
-            else if (key_row == 12) binding = &BINDING(lookup);
-            else if (key_row == 13) binding = &BINDING(lookdown);
-            else if (key_row == 14) binding = &BINDING(zoomin);
-            else if (key_row == 15) binding = &BINDING(zoomout);
-            else if (key_row == 16) binding = &BINDING(itemnext);
-            else if (key_row == 17) binding = &BINDING(itemprev);
-            else if (key_row == 18) binding = &BINDING(itemuse);
+            /* Screen order differs from the binding record. Number keys are fixed. */
+            if (key_row == 0) binding = &config.key.left;
+            else if (key_row == 1) binding = &config.key.right;
+            else if (key_row == 2) binding = &config.key.up;
+            else if (key_row == 3) binding = &config.key.down;
+            else if (key_row == 4) binding = &config.key.jump;
+            else if (key_row == 5) binding = &config.key.sidel;
+            else if (key_row == 6) binding = &config.key.side;
+            else if (key_row == 7) binding = &config.key.sider;
+            else if (key_row == 8) binding = &config.key.sniper;
+            else if (key_row == 9) binding = &config.key.fire;
+            else if (key_row == 10) binding = &config.key.turbo;
+            else if (key_row == 11) binding = &config.key.sturbo;
+            else if (key_row == 12) binding = &config.key.lookup;
+            else if (key_row == 13) binding = &config.key.lookdown;
+            else if (key_row == 14) binding = &config.key.zoomin;
+            else if (key_row == 15) binding = &config.key.zoomout;
+            else if (key_row == 16) binding = &config.key.itemnext;
+            else if (key_row == 17) binding = &config.key.itemprev;
+            else if (key_row == 18) binding = &config.key.itemuse;
             else binding = 0;
             if (binding && key != *binding) {
-                int *changed = &config.modified;
-                *changed = 1;
+                config.modified = 1;
                 *binding = key;
             }
             capturing = 0;
@@ -135,25 +135,25 @@ void optkey_action(void)
         }
     }
     start_frame();
-    map_item(0, "KM_LEFT", BINDING(left));
-    map_item(1, "KM_RIGHT", BINDING(right));
-    map_item(2, "KM_UP", BINDING(up));
-    map_item(3, "KM_DOWN", BINDING(down));
-    map_item(4, "KM_JUMP", BINDING(jump));
-    map_item(5, "KM_SIDEL", BINDING(sidel));
-    map_item(6, "KM_SIDE", BINDING(side));
-    map_item(7, "KM_SIDER", BINDING(sider));
-    map_item(8, "KM_SNIPE", BINDING(sniper));
-    map_item(9, "KM_FIRE", BINDING(fire));
-    map_item(10, "KM_TURBO", BINDING(turbo));
-    map_item(11, "KM_STURB", BINDING(sturbo));
-    map_item(12, "KM_LKUP", BINDING(lookup));
-    map_item(13, "KM_LKDWN", BINDING(lookdown));
-    map_item(14, "KM_ZOOMI", BINDING(zoomin));
-    map_item(15, "KM_ZOOMO", BINDING(zoomout));
-    map_item(16, "KM_INEXT", BINDING(itemnext));
-    map_item(17, "KM_IPREV", BINDING(itemprev));
-    map_item(18, "KM_IUSE", BINDING(itemuse));
+    map_item(0, "KM_LEFT", config.key.left);
+    map_item(1, "KM_RIGHT", config.key.right);
+    map_item(2, "KM_UP", config.key.up);
+    map_item(3, "KM_DOWN", config.key.down);
+    map_item(4, "KM_JUMP", config.key.jump);
+    map_item(5, "KM_SIDEL", config.key.sidel);
+    map_item(6, "KM_SIDE", config.key.side);
+    map_item(7, "KM_SIDER", config.key.sider);
+    map_item(8, "KM_SNIPE", config.key.sniper);
+    map_item(9, "KM_FIRE", config.key.fire);
+    map_item(10, "KM_TURBO", config.key.turbo);
+    map_item(11, "KM_STURB", config.key.sturbo);
+    map_item(12, "KM_LKUP", config.key.lookup);
+    map_item(13, "KM_LKDWN", config.key.lookdown);
+    map_item(14, "KM_ZOOMI", config.key.zoomin);
+    map_item(15, "KM_ZOOMO", config.key.zoomout);
+    map_item(16, "KM_INEXT", config.key.itemnext);
+    map_item(17, "KM_IPREV", config.key.itemprev);
+    map_item(18, "KM_IUSE", config.key.itemuse);
     gf_text_smallcen(key_row == KEY_BINDINGS, 16, gf_text_find("KM_RESET"));
     gf_text_smallcen(key_row == KEY_ROW_QUIT, 32, gf_text_find("KM_QUIT"));
     if (capturing)

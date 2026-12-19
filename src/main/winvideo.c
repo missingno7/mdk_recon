@@ -8,7 +8,7 @@ extern Surface *primary_surface, *back_surface, *render_target;
 #include "fields.h"
 #include "state.h"
 #include "inasm_pc.h"
-/* Two screen positions, each an x, y pair. */
+/* Each position assumes its top coordinate immediately follows its left coordinate. */
 typedef struct { int x, y; } ScreenPos;
 #define VIDEO_POS (*(ScreenPos *)&video_left)
 #define PREVIOUS_VIDEO_POS (*(ScreenPos *)&previous_video_left)
@@ -136,7 +136,7 @@ void clearVideo(void)
     fx.size = sizeof(fx);
     fx.fill_color = 0;
     render_target->lpVtbl->Blt(render_target, 0, 0, 0, DDBLT_WAIT | DDBLT_COLORFILL, &fx);
-    if (FIELD(double_buffered)) {
+    if (GAME_STATE.double_buffer) {
         primary_surface->lpVtbl->Flip(primary_surface, 0, DDFLIP_WAIT);
         fx.size = sizeof(fx);
         fx.fill_color = 0;

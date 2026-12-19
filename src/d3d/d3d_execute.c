@@ -77,14 +77,14 @@ void d3d_reset_batch(struct Batch *batch)
     EMIT_STATE(current_batch, RS_TEXTURE_PERSPECTIVE, 1);
     EMIT_STATE(current_batch, RS_DITHER, 0);
     EMIT_STATE(current_batch, RS_ANTIALIAS, 0);
-    if ((renderer_options & OPTION_FILTER) & device_caps) {
+    if ((renderer_options & OPT_BILINEAR) & device_caps) {
         EMIT_STATE(current_batch, RS_TEXTURE_MAG, FILTER_LINEAR);
         EMIT_STATE(current_batch, RS_TEXTURE_MIN, FILTER_LINEAR);
     } else {
         EMIT_STATE(current_batch, RS_TEXTURE_MAG, FILTER_NEAREST);
         EMIT_STATE(current_batch, RS_TEXTURE_MIN, FILTER_NEAREST);
     }
-    if (device_caps & OPTION_SUBPIXEL) {
+    if (device_caps & OPT_SUBPIXEL) {
         EMIT_STATE(current_batch, RS_SUBPIXEL, 1);
         EMIT_STATE(current_batch, RS_SUBPIXEL_X, 1);
     } else {
@@ -242,7 +242,7 @@ void d3d_set_material(int material, TextureSlot **texture, unsigned long *diffus
         if (material <= MATERIAL_GLASS_FIRST && material >= MATERIAL_GLASS_LAST) {
             int color = MATERIAL_GLASS_FIRST - material;
             unsigned shade;
-            if (renderer_options & OPTION_STIPPLE)
+            if (renderer_options & OPT_STIPPLED_ALPHA)
                 *diffuse = DIM_COLOR_WITH_ALPHA(glass_rgba_or_stream_alpha.diffuse[color]);
             else
                 *diffuse = COLOR_WITH_ALPHA(glass_rgba_or_stream_alpha.diffuse[color]);
@@ -251,7 +251,7 @@ void d3d_set_material(int material, TextureSlot **texture, unsigned long *diffus
         } else if (material < MATERIAL_SKIP) {
             unsigned shade;
             material = MATERIAL_TINT_FIRST - material;
-            if (renderer_options & OPTION_STIPPLE)
+            if (renderer_options & OPT_STIPPLED_ALPHA)
                 *diffuse = DIM_COLOR_WITH_ALPHA(glass_rgba_or_stream_alpha.diffuse[material]);
             else
                 *diffuse = COLOR_WITH_ALPHA(glass_rgba_or_stream_alpha.diffuse[material]);
@@ -267,7 +267,7 @@ void d3d_set_material(int material, TextureSlot **texture, unsigned long *diffus
                                     palette_rgb[material].rgbBlue);
             state = 0;
         }
-        if (!texture && ((renderer_options & device_caps) & OPTION_GOURAUD))
+        if (!texture && ((renderer_options & device_caps) & OPT_SMOOTH_STREAM))
             state |= STATE_GOURAUD;
     } else {
         *diffuse = 0xffffffffUL;
@@ -282,7 +282,7 @@ void d3d_set_material(int material, TextureSlot **texture, unsigned long *diffus
             execute_texture_handle = (*texture)->handle;
         }
         if ((*texture)->options & 1) {
-            if (renderer_options & OPTION_TEXTURE_ALPHA)
+            if (renderer_options & OPT_TEXTURE_ALPHA)
                 state |= alpha_shade_mode | STATE_ALPHA | STATE_MODULATE_ALPHA;
             else
                 state |= STATE_ALPHA;
@@ -317,7 +317,7 @@ void d3d_set_material(int material, TextureSlot **texture, unsigned long *diffus
     if (changed & STATE_ALPHA) {
         EMIT_RENDER_STATE_HEADER(state_header);
         if (execute_render_state & STATE_ALPHA) {
-            if (renderer_options & OPTION_STIPPLE) {
+            if (renderer_options & OPT_STIPPLED_ALPHA) {
                 ++state_header->count;
                 EMIT_STATE(current_batch, RS_STIPPLED_ALPHA, 0);
                 EMIT_STATE(current_batch, RS_STIPPLE, 0);
@@ -325,7 +325,7 @@ void d3d_set_material(int material, TextureSlot **texture, unsigned long *diffus
                 EMIT_STATE(current_batch, RS_ALPHA_BLEND, 0);
             }
         } else {
-            if (renderer_options & OPTION_STIPPLE) {
+            if (renderer_options & OPT_STIPPLED_ALPHA) {
                 ++state_header->count;
                 EMIT_STATE(current_batch, RS_STIPPLED_ALPHA, 1);
                 EMIT_STATE(current_batch, RS_STIPPLE, 1);

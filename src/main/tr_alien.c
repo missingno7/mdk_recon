@@ -161,7 +161,7 @@ void animate_alien(alien_data *alien)
 
     if (alien->soundno && *alien->soundno != 0
         && alien->frameno < (sound_frame = alien->soundfr)
-        && anim->speed * alien->framespd * FIELD(g_frame_dt) + alien->frameno >= sound_frame) {
+        && anim->speed * alien->framespd * g_timing.g_frame_dt + alien->frameno >= sound_frame) {
         ssam *sample = SOUND_Lookup(alien->soundno);
         SOUND_Start3DDup(0, sample, 0x1000e, &alien->pos, 0, 0, 32767, 1.0f, 50.0f);
         alien->soundno = 0;
@@ -809,23 +809,23 @@ void tpath_alien(alien_data *alien)
             targetspd = alien->pathSpeed.middle;
 
         if (alien->pathspd > targetspd) {
-            alien->pathspd -= (alien->pathSpeed.fast - alien->pathSpeed.slow) * FIELD(g_frame_dt) * 0.5;
+            alien->pathspd -= (alien->pathSpeed.fast - alien->pathSpeed.slow) * g_timing.g_frame_dt * 0.5;
             if (alien->pathspd < targetspd)
                 alien->pathspd = targetspd;
         } else {
-            alien->pathspd += (alien->pathSpeed.fast - alien->pathSpeed.slow) * FIELD(g_frame_dt) * 0.5;
+            alien->pathspd += (alien->pathSpeed.fast - alien->pathSpeed.slow) * g_timing.g_frame_dt * 0.5;
             if (alien->pathspd > targetspd)
                 alien->pathspd = targetspd;
         }
     }
 
-    inc = FIELD(g_frame_dt_ticks) * alien->pathspd;
+    inc = g_timing.dt_ticks * alien->pathspd;
     if (inc >= 0.0) {
         if (alien->pathpause >= 0 && alien->pathidx <= alien->pathpause
             && alien->pathidx + inc >= alien->pathpause)
             alien->pathidx = alien->pathpause;
         else
-            alien->pathidx += FIELD(g_frame_dt_ticks) * alien->pathspd;
+            alien->pathidx += g_timing.dt_ticks * alien->pathspd;
 
         {
             int a = path->keys[path->nkeys - 1].time;
@@ -886,7 +886,7 @@ void tpath_alien(alien_data *alien)
     if (!(alien->flags & 0x10000)) {
         xdiff = alien->pos.x - xdiff;
         ydiff = alien->pos.y - ydiff;
-        if (fabs(xdiff) + fabs(ydiff) > (float)(FIELD(g_frame_dt) * 0.5)) {
+        if (fabs(xdiff) + fabs(ydiff) > (float)(g_timing.g_frame_dt * 0.5)) {
             newvpn = atand2pos(ydiff, xdiff);
             if (alien->pathangle != 0) {
                 newvpn += alien->pathangle;
@@ -1406,7 +1406,7 @@ void destroy_alien_quiet_ds(alien_data *alien)
         alien->flags &= ~2UL;
     }
 }
-
+/* Each length-prefixed name is followed by a four-byte offset (PC unsigned long). */
 byte *cmdtab_get_init(void)
 {
     return command_table + 16;

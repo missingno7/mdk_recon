@@ -153,7 +153,7 @@ void draw_bview(int index)
     if (!b->state || b->timer <= 0) return;
     xform_set_scr(index+2);
     {
-        arena_struct *saved = FIELD(damp_arena); FIELD(damp_arena) = 0;
+        arena_struct *saved = damp_loc.arena; damp_loc.arena = 0;
         if (damp_loc.arenashow && !damp_loc.mat_loading) draw_arena(damp_loc.arenashow);
         draw_arena(saved);
         FIELD(damp_arena) = saved;
@@ -173,7 +173,7 @@ void do_bullet_camera(int index, int *sky, int *sky2, int x1,
         colour = -1;
         if (!pass) {
             calc_bullet_camera(index);
-            if (FIELD(stereo)) {
+            if (GAME_STATE.stereo) {
                 if (!stereo_eye) set_eye(-1);
                 else set_eye(1);
             }

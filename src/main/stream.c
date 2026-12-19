@@ -646,13 +646,9 @@ void STREAM_RenderFrame(void)
     STREAM_Draw();
     end_batch(&main_batch);
     end_scene();
-    HandleMessages(FIELD(drawscreen));
+    HandleMessages(GAME_STATE.drawscreen);
     draw_hud();
 }
-
-/* Each tunnel layer has three rows of four floats. */
-#define STREAM_LAYER_MATRIX(layer) \
-    ((float *)((byte *)&stream.mats + ((layer) & (STREAM_LAYERS - 1)) * 3 * sizeof(float[4])))
 
 /* 0043596c */
 void STREAM_HandleLightBlob(alien_data *alien)
@@ -665,7 +661,7 @@ void STREAM_HandleLightBlob(alien_data *alien)
     }
 
     alien->origin.y = (alien->flooroff - (int)alien->flooroff) * 10.0;
-    transformPoint(STREAM_LAYER_MATRIX((int)alien->flooroff), &alien->origin, &alien->pos);
+    transformPoint(stream.mats[(int)alien->flooroff & (STREAM_LAYERS - 1)], &alien->origin, &alien->pos);
     alien->origin.y = 0.0f;
     alien->rmat[3] = alien->pos.x;
     alien->rmat[7] = alien->pos.y;
@@ -684,7 +680,7 @@ void STREAM_HandleGunter(alien_data *alien)
     animate_alien(alien);
     STREAM_GetLookMatInStream(alien->rmat, alien->flooroff, alien->flooroff + 1.0);
     alien->origin.y = (alien->flooroff - (int)alien->flooroff) * 10.0;
-    transformPoint(STREAM_LAYER_MATRIX((int)alien->flooroff), &alien->origin, &alien->pos);
+    transformPoint(stream.mats[(int)alien->flooroff & (STREAM_LAYERS - 1)], &alien->origin, &alien->pos);
     alien->origin.y = 0.0f;
     alien->rmat[3] = alien->pos.x;
     alien->rmat[7] = alien->pos.y;
@@ -705,7 +701,7 @@ void STREAM_HandlePower150(alien_data *alien)
     animate_alien(alien);
     STREAM_GetLookMatInStream(alien->rmat, alien->flooroff, alien->flooroff + 1.0);
     alien->origin.y = (alien->flooroff - (int)alien->flooroff) * 10.0;
-    transformPoint(STREAM_LAYER_MATRIX((int)alien->flooroff), &alien->origin, &alien->pos);
+    transformPoint(stream.mats[(int)alien->flooroff & (STREAM_LAYERS - 1)], &alien->origin, &alien->pos);
     alien->origin.y = 0.0f;
 
     /* Preserve all 32 bits of each translation coordinate. */
@@ -724,7 +720,6 @@ void STREAM_HandlePower150(alien_data *alien)
     }
 }
 
-#undef STREAM_LAYER_MATRIX
 
 /* 00435c4c */
 void STREAM_HandlePlayer(void)
@@ -1093,7 +1088,7 @@ void STREAM_Draw(void)
     current_colour = colours[0];
     previous_colour = colours[1];
     n = 0;
-    for (i = 0; i < STREAM_POINTS; i++) {
+    for (i = 0; i < STREAM_POINTS; ++i) {
         project_point(VIEW.orth_mat[0], &stream.points[ring][i], &previous[i]);
         previous_colour[i] = -1349;
     }

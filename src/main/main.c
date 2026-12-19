@@ -43,17 +43,12 @@ char diagnostic_buffer[256];
 byte *gameInitialized;
 unsigned short fp_mode;
 
-void nextDemo(void);
 void pause_message_clear(void);
 void pause_message(void);
-void setup_stub(void);
 
-void frame_hook(void);
-void cycle_brightness(void);
 void present_indexed_frame(const byte *);
 void optload_action(void);
 void optmenu_action(void);
-void options_action(void);
 void optsave_action(void);
 void abortconfirm_action(void);
 void optsound_action(void);
@@ -64,14 +59,6 @@ void optmouse_action(void);
 void optperf_action(void);
 void opthelp_action(void);
 void update_d3d_options(void);
-void traversal_action(void);
-int FALL3D_Action(void);
-void FALL3D_Init(void);
-void STREAM_init(void);
-int STREAM_action(void);
-void intro_frame(void);
-int stats_action(void);
-void finish_action(void);
 
 void event_loop(void)
 {
@@ -348,7 +335,7 @@ void report_debug_errors(void);
 void ClearScratch(void);
 int verify_cd(void);
 
-/* UNRESOLVED: Oracle patch at 00402945 replaces the verify_cd call (Q1). */
+/* The GOG build replaces the verify_cd call opcode at 00402945 (D58). */
 int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR command, int show)
 {
     char path[100];

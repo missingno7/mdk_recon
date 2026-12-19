@@ -16,7 +16,7 @@
 #define CYRIX_CCR3 0xc3
 #define CYRIX_DIR0 0xfe
 #define CYRIX_DIR1 0xff
-
+/* Leaf 0 returns the maximum leaf and 12 vendor bytes plus space for a terminator. Leaf 1 gives EAX, EBX, EDX, ECX. */
 typedef union {
     struct {
         unsigned max_leaf;

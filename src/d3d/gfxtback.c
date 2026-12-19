@@ -227,7 +227,7 @@ void sky_draw(POINT *origin, const POINT *size)
         memset(&black, 0, sizeof(black));
         black.size = sizeof(black);
         black.fill = 0;
-        if (origin) {
+        if (origin) { /* Always points to dest_origin in this path. */
             black_rect.left = origin->x;
             black_rect.top = origin->y;
             black_rect.right = origin->x + size->x;

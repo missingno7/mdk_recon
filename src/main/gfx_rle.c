@@ -34,7 +34,6 @@ void gfx_finit(void)
 
 /* A run is literal (00..7f), repeated (80..fd), end of line (fe)
  * or end of sprite (ff). Palette entry zero is transparent. */
-enum { RUN_REPEAT = 0x80, RUN_LINE_END = 0xfe, RUN_END = 0xff };
 
 void rle_blit(int x, int y, const RleSize *size, const byte *runs)
 {

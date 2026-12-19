@@ -4,7 +4,6 @@
 #include "materials.h"
 #include "drawtri.h"
 
-enum { RUN_REPEAT = 0x80, RUN_LINE_END = 0xfe, RUN_END = 0xff };
 
 #pragma pack(1)
 typedef struct {
@@ -14,11 +13,9 @@ typedef struct {
 #pragma pack()
 #include "render_texture.h"
 
-#define OPT_KURT_TEXTURE 0x10000
 #define SPRITE_MIN_TEXTURE_SIZE 128
 
 static matdef sprite_material;
-#define SPRITE_TEXTURE ((TextureSlot *)sprite_material.texture)
 static byte sprite_pixels[SCREEN_WIDTH * SCREEN_HEIGHT];
 static matdef *sprite_materials[] = { &sprite_material };
 
@@ -118,10 +115,15 @@ void draw_damp_anim(int x, int y, const RleSprite *sprite,
     }
 }
 
+#ifdef MDK_NATIVE
+#define HOTSPOT_X(sprite) ((sprite)->hotspot_x)
+#define HOTSPOT_Y(sprite) ((sprite)->hotspot_y)
+#else
 /* The on-disk header is four packed 16-bit fields. Read the sign-bearing
  * halves as the upper halves of the overlapping words used by the PC code. */
 #define HOTSPOT_X(sprite) (*(const long *)(&(sprite)->height) >> 16)
 #define HOTSPOT_Y(sprite) (*(const long *)(&(sprite)->hotspot_x) >> 16)
+#endif
 
 /* Mac name is draw_anim. */
 void draw_anim(int x, int y, const RleSprite *sprite)
@@ -241,18 +243,18 @@ void damp_sprite_draw_d3d(int x, int y, const RleSprite *sprite,
         struct Vertex v[4];
 
         if (bounds.right > SPRITE_MIN_TEXTURE_SIZE)
-            SPRITE_TEXTURE->width = bounds.right;
+            sprite_material.texture->width = bounds.right;
         else
-            SPRITE_TEXTURE->width = SPRITE_MIN_TEXTURE_SIZE;
+            sprite_material.texture->width = SPRITE_MIN_TEXTURE_SIZE;
         if (bounds.bottom > SPRITE_MIN_TEXTURE_SIZE)
-            SPRITE_TEXTURE->height = bounds.bottom;
+            sprite_material.texture->height = bounds.bottom;
         else
-            SPRITE_TEXTURE->height = SPRITE_MIN_TEXTURE_SIZE;
-        SPRITE_TEXTURE->stride = SCREEN_WIDTH;
-        SPRITE_TEXTURE->pixels = sprite_pixels;
-        if (SPRITE_TEXTURE->used_in_scene)
-            evict_texture(SPRITE_TEXTURE);
-        load_texture_surface(SPRITE_TEXTURE);
+            sprite_material.texture->height = SPRITE_MIN_TEXTURE_SIZE;
+        sprite_material.texture->stride = SCREEN_WIDTH;
+        sprite_material.texture->pixels = sprite_pixels;
+        if (sprite_material.texture->used_in_scene)
+            evict_texture(sprite_material.texture);
+        load_texture_surface(sprite_material.texture);
 
         v[0].x = v[3].x = bounds.left;
         v[1].x = v[2].x = bounds.right + bounds.left;

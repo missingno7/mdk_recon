@@ -2,7 +2,7 @@
  * The PC unit path is inferred from the translation-unit map. */
 #include "archive.h"
 
-int strmatch(char *s1, char *s2)
+int strmatch(const char *s1, const char *s2)
 {
     char c1, c2;
 
@@ -20,7 +20,7 @@ int strmatch(char *s1, char *s2)
 }
 
 /* PS1 STRMATCH.CPP calls this strnmatch. */
-int match_name(char *s1, char *s2, int n)
+int match_name(const char *s1, const char *s2, int n)
 {
     char c1, c2;
 
@@ -38,7 +38,7 @@ int match_name(char *s1, char *s2, int n)
     return 1;
 }
 
-int strmatchul(char *s1, char *s2)
+int strmatchul(const char *s1, const char *s2)
 {
     char c1, c2;
 
@@ -56,7 +56,7 @@ int strmatchul(char *s1, char *s2)
     }
 }
 
-int NameMatches(char *s1, char *s2, int n)
+int NameMatches(const char *s1, const char *s2, int n)
 {
     char c1, c2;
 

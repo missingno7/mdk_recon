@@ -9,7 +9,7 @@ void debug_error(const char *);
 void QuitGame(int);
 void show_error(const char *);
 char *gf_text_find(const char *);
-int strmatch(char *, char *);
+int strmatch(const char *, const char *);
 int rndint(int);
 
 /* Some units use both a separate symbol and a member with the same spelling. */

@@ -1,5 +1,5 @@
-#ifndef MDK_INPUT_H
-#define MDK_INPUT_H
+#ifndef MDK_PLATFORM_INPUT_H
+#define MDK_PLATFORM_INPUT_H
 
 #include "window.h"
 

@@ -14,7 +14,7 @@ static unsigned char *perf_pixels;
 static float perf_elapsed, perf_time;
 static float perf_angle = 0;
 
-#define CLIP(v,lo,hi) if ((v) < (lo)) (v) = (lo); else if ((v) > (hi)) (v) = (hi)
+#define CLIP(v,lo,hi) do { if ((v) < (lo)) (v) = (lo); else if ((v) > (hi)) (v) = (hi); } while (0)
 
 /* Startup speed test for 486-class CPUs. The D3D build sorts triangles without submitting them. */
 /* Declaration order affects stack offsets for these equal-sized locals. */
@@ -151,7 +151,7 @@ float measure_speed(void)
     perf_texture.ysize = 256;
     perf_texture.opts = 0;
     perf_texture.bitmap = perf_pixels;
-    perf_texture.distance.signature = 0x5a0e1bca;
+    perf_texture.distance.MinNonPerspDist = 1.0e16f;
     perf_texture.mmask.xmask = 255;
     perf_texture.ymask = 0xffffff00;
     perf_texture.mmask2.ymask = 0xff00;

@@ -12,8 +12,8 @@ void binfile_get_bmsz(char *, int *, int *, int *, byte **);
 void readBinAlloc(const char *, byte **, Allocate);
 void read_bin_file_hd_mem(const char *, byte **, Allocate);
 FILE *OpenDirect(char *, char *);
-int NameMatches(char *, char *, int);
-int strmatchul(char *, char *);
+int NameMatches(const char *, const char *, int);
+int strmatchul(const char *, const char *);
 void password_shift(int, char *, char *);
 
 #endif

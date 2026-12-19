@@ -43,7 +43,7 @@ static void gosub_error(alien_data *a)
 void give_order(alien_data *a, int cmd, CmdParms *p, int who, char *name, int num)
 {
     alien_data *sub, *next;
-    int count = 0;
+    int count = 0; /* Orders 6 and 10 pass float bits in num. */
     if (who == 9) {
         if (!a->buddy) return;
         give_order2(a, cmd, p, &count, a->buddy);
@@ -201,7 +201,7 @@ void anim_resolve(byte **ref)
     *ref = anim_find_localban(name);
 }
 
-/* 00440bc8..0045a184: alien command interpreter, candidate reconstruction. */
+/* Script offsets count bytes from command_table. A four-byte operand may be unaligned. */
 void special_130(alien_data *);
 extern float target_yaw;
 extern Point3D target_position;
@@ -744,7 +744,7 @@ void tcmd_alien(alien_data *alien)
                 }
                 READ_NAME(whoname)
                 sample = SOUND_Lookup(whoname);
-                if (FIELD(debug_enabled) && !sample) {
+                if (GAME_STATE.debug_enabled && !sample) {
                     char message[200];
                     sprintf(message, "%s #%d sfx not found: %s", (char *)alien->model, ID(alien), whoname);
                     debug_error(message);
@@ -848,9 +848,9 @@ void tcmd_alien(alien_data *alien)
             alien->pauseloc = xcmdptr;
             return;
         case 13: GET_STATE()
-            if (FIELD(script_trigger) && FIELD(cheat_mode)) {
+            if (keys.f4 && GAME_STATE.cheat_mode) {
                 SET_STATE()
-                FIELD(script_trigger) = 0;
+                keys.f4 = 0;
             } else ELSE_STATE()
             break;
         case 27: GET_STATE()

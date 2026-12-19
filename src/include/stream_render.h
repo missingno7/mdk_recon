@@ -116,9 +116,6 @@ extern Point3D stream_camera_up;
 
 #include "glass.h"
 
-void stream_submit_colour_triangle(Point3D2D *, Point3D2D *, Point3D2D *, int,
-                                   byte *, byte *, byte *);
-void stream_submit_colour_polygon(Point3D2D *, StreamColour *, int, int);
 void xform_pt3D2D(Point3D2D *pt);
 
 void STREAM_DrawClippedTri(Point3D2D *, Point3D2D *, Point3D2D *, int, int, int);
@@ -139,15 +136,12 @@ extern ColourTree bones_palette_tree;
 void COL_GeneratePaletteTree(ColourTree *, byte *);
 void COL_GenerateTransparencyLUT(ColourTree *, byte *, int, byte *);
 void set_stereo_distance(int);
-void FlushMessageQueue(void);
-void clearVideo(void), clear_frame_color(void), end_frame(void);
+void clearVideo(void), clear_frame_color(void);
 void SOUND_SetSphereSpace(void);
 void HUD_ReadBitmaps(char **names);
 void STREAM_CreateBackground(void);
 void zap_framerate(Timing *);
-void timer_frame(void);
 void write_palette(int, int, byte *);
-void setPalette(byte *);
 void save_stereo_camera(void), restore_stereo_camera(void);
 void set_eye(int);
 badguy *make_enemy_clone(badguy *enemy);

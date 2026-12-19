@@ -266,7 +266,7 @@ void sound_load_ovarena(char *first, char *second)
         left1 = stream_sound_table[index1].size;
     else
         left1 = 0;
-    track2 = stream_buffer + left1;
+    track2 = stream_buffer + left1; /* Assumes the first track fits before checking the combined size. */
     if (index2 >= 0)
         left2 = stream_sound_table[index2].size;
     else

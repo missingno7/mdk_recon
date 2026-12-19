@@ -17,7 +17,7 @@ void opthelp_init(void)
 {
     if (GAME_STATE.game_state && !GAME_STATE.menu_mode)
         SOUND_Pause();
-    previous_mode = GAME_STATE.menu_mode;
+    previous_mode = GAME_STATE.menu_mode; /* Sign-extend the saved submode byte. */
     GAME_STATE.menu_mode = SubModeHelp;
     clearVideo();
 }
@@ -55,7 +55,7 @@ void help_item(int row, char *key)
 /* 00425f60 */
 void opthelp_action(void)
 {
-    int row, i;
+    int i;
     char key[12];
     if (keys.escape_key || options_click() || options_up() || options_down() ||
         options_left() || options_right()) {
@@ -63,11 +63,10 @@ void opthelp_action(void)
         return;
     }
     start_frame();
-    i = 1;
     gf_text_bigcen(0, 31, gf_text_find("HELP_TOP"));
-    for (row = 0; i <= HELP_VISIBLE_LINES; ++row) {
-        sprintf(key, "HELP_%2.2d", i++);
-        help_item(row, key);
+    for (i = 1; i <= HELP_VISIBLE_LINES; ++i) {
+        sprintf(key, "HELP_%2.2d", i);
+        help_item(i - 1, key);
     }
     gf_text_smallcen(0, 354, gf_text_find("HELP_BOT"));
     draw_pointer(mouse.pointer_x, mouse.pointer_y);

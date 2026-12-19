@@ -19,8 +19,8 @@ extern int stereo_eye;
 #define HUD_DIGITS 7
 #define TIMER_X (600 - (hudhudims[HUD_DIAL][0] + 16))
 #define TIMER_Y (360 - (hudhudims[HUD_DIAL][1] + 10))
-#define WIDTH hudhudims[HUD_DIAL][0]
-#define HEIGHT hudhudims[HUD_DIAL][1]
+#define DIAL_WIDTH hudhudims[HUD_DIAL][0]
+#define DIAL_HEIGHT hudhudims[HUD_DIAL][1]
 
 static int hudhudims[21][3];
 static unsigned char *hudhudgfx[21];
@@ -118,10 +118,10 @@ void draw_hud(void)
                 pos[1] = bulldots[i][1];
                 BLIT(i + 14);
             }
-            if (i == (signed char)player.bullets_selected)
+            if (i == player.bullets_selected)
                 draw_number(n, 64, 315);
         }
-        i = (signed char)player.bullets_selected;
+        i = player.bullets_selected;
         {
             int y;
             pos[0] = bulllines[i][0];
@@ -179,8 +179,8 @@ void draw_updatetimer(float ang1, float ang2)
 
 #define SLOPE(i,angle) { \
     if ((angle) >= PI * .4999 && (angle) <= PI * .5001) dx[i] = 0; \
-    else if ((angle) < PI * .00001) dx[i] = WIDTH << 16; \
-    else if ((angle) > PI * .99999) dx[i] = -WIDTH << 16; \
+    else if ((angle) < PI * .00001) dx[i] = DIAL_WIDTH << 16; \
+    else if ((angle) > PI * .99999) dx[i] = -DIAL_WIDTH << 16; \
     else dx[i] = 65536.0 / tan(angle); \
 }
 
@@ -194,29 +194,29 @@ static void draw_updatetimer2(float ang1, float ang2)
     int i;
     unsigned char *dstptr;
     srcptr = hudhudgfx[HUD_DIAL_FULL] + (hudhudims[HUD_DIAL_FULL][1] >> 1) * hudhudims[HUD_DIAL_FULL][0];
-    dstptr = hudhudgfx[HUD_DIAL] + (HEIGHT >> 1) * WIDTH;
-    x[0] = x[1] = (WIDTH >> 1) << 16;
+    dstptr = hudhudgfx[HUD_DIAL] + (DIAL_HEIGHT >> 1) * DIAL_WIDTH;
+    x[0] = x[1] = (DIAL_WIDTH >> 1) << 16;
     if (ang1 <= PI && ang2 <= PI) {
         /* Above the centre we advance by one row towards the top. */
-        dy = WIDTH;
+        dy = DIAL_WIDTH;
         dy = -dy;
     } else {
         swap = ang1;
         ang1 = TAU - ang2;
         ang2 = TAU - swap;
-        dy = WIDTH;
+        dy = DIAL_WIDTH;
     }
     SLOPE(0, ang1);
     SLOPE(1, ang2);
-    for (i = 1; i < HEIGHT; i += 2) {
+    for (i = 1; i < DIAL_HEIGHT; i += 2) {
         unsigned char *s, *d;
         int len;
         x[0] += dx[0];
         x[1] += dx[1];
         if (x[0] < 0) x[0] = 0;
-        else if (x[0] >= (WIDTH << 16)) break;
+        else if (x[0] >= (DIAL_WIDTH << 16)) break;
         if (x[1] < 0) break;
-        else if (x[1] >= (WIDTH << 16)) x[1] = (WIDTH << 16) - 1;
+        else if (x[1] >= (DIAL_WIDTH << 16)) x[1] = (DIAL_WIDTH << 16) - 1;
         s = srcptr + (x[0] >> 16);
         d = dstptr + (x[0] >> 16);
         len = (x[1] >> 16) - (x[0] >> 16) + 1;

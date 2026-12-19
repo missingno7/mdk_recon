@@ -104,7 +104,7 @@ void optperf_init(void)
     FIELD(menu_mode) = SubModePerf;
     options_stop_sound();
     test_done = 0;
-    test_pixels = MemAllocMsg(65536, "wibble", "..\\mdksrc\\" __FILE__, __LINE__);
+    test_pixels = MemAllocMsg(65536, "wibble", SOURCE, __LINE__);
     p = test_pixels; /* 256 x 256 indexed texture. */
     for (y = 0; y < 256; ++y)
         for (x = 0; x < 256; ++x)
@@ -115,7 +115,7 @@ void optperf_init(void)
     test_texture.ysize = 256;
     test_texture.opts = 0;
     test_texture.bitmap = test_pixels;
-    test_texture.distance.signature = 0x5a0e1bca;
+    test_texture.distance.MinNonPerspDist = 1.0e16f;
     test_texture.mmask.xmask = 255;
     test_texture.ymask = 0xffffff00;
     test_texture.mmask2.ymask = 0xff00;
@@ -157,7 +157,7 @@ void optperf_finit(void)
     FIELD(menu_mode) = SubModeOptions;
     if (!FIELD(game_state))
         options_start_sound();
-    mem_free(test_pixels, "..\\mdksrc\\" __FILE__, __LINE__);
+    mem_free(test_pixels, SOURCE, __LINE__);
 }
 
 /* Begin one batch with the synthetic benchmark texture.
@@ -188,7 +188,7 @@ void draw_diagnostic_lines(char *, int *, int *);
 extern char game_version[];
 int __stdcall primary_adapter(DrawGUID *, char *, char *, void *);
 
-#define CLIP(v,lo,hi) if ((v) < (lo)) (v) = (lo); else if ((v) > (hi)) (v) = (hi)
+#define CLIP(v,lo,hi) do { if ((v) < (lo)) (v) = (lo); else if ((v) > (hi)) (v) = (hi); } while (0)
 
 void optperf_draw(void)
 {

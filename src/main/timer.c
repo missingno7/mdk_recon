@@ -9,7 +9,6 @@ extern unsigned short palette_remap[];
 
 int SAVE_ReadPacket(unsigned, void *);
 void SAVE_WritePacket(unsigned, const void *);
-void debug_error(const char *);
 unsigned time_ms(void);
 void lockFrame(unsigned short **, int *);
 void unlockFrame(void);

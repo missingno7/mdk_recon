@@ -5,4 +5,6 @@
 #include "world.h"
 #include "player.h"
 
+enum PickupType { DUMMY = 1, INTER, TWIST, THUMP, BOMB, GATT, KEY, SEAL, SBONE };
+
 #endif

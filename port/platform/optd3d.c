@@ -100,13 +100,6 @@ static void draw_d3d_option(int row, int selected, int value, int unavailable)
     gf_text_smallleft(0, 350, 64 + 20 * (row + 2), text);
 }
 
-#define OPT_BILINEAR      0x00001
-#define OPT_SMOOTH_STREAM 0x00002
-#define OPT_TEXTURE_ALPHA 0x00004
-#define OPT_D3D_ERRORS    0x00008
-#define OPT_KURT_TEXTURE  0x10000
-#define OPT_SCREEN_FADES  0x20000
-
 static void update_legacy_page(void)
 {
     int row;
@@ -350,17 +343,17 @@ static void test_color(TestColor *color, int intensity)
 {
     intensity &= 255;
     if (intensity < 128) {
-        color->red = 0;
-        color->blue = intensity * 2;
+        color->r = 0;
+        color->b = intensity * 2;
     } else {
-        color->blue = 0;
-        color->red = (128 - intensity) * 2;
+        color->b = 0;
+        color->r = (128 - intensity) * 2;
     }
     if (intensity >= 64 && intensity < 192)
-        color->green = (intensity - 64) * 2;
+        color->g = (intensity - 64) * 2;
     else
-        color->green = 0;
-    color->alpha = 128;
+        color->g = 0;
+    color->a = 128;
 }
 
 void STREAM_DrawClippedTri(Point3D2D *, Point3D2D *, Point3D2D *, int, int, int);
@@ -471,10 +464,10 @@ static void render_d3d_test(void)
     }
 
     if (d3d_test_stage == 7 || d3d_test_stage == 6) {
-        glass_rgba_or_stream_alpha.test[0].green = 0;
-        glass_rgba_or_stream_alpha.test[0].blue = 0;
-        glass_rgba_or_stream_alpha.test[0].red = 255;
-        glass_rgba_or_stream_alpha.test[0].alpha = 128;
+        glass_rgba_or_stream_alpha.test[0].g = 0;
+        glass_rgba_or_stream_alpha.test[0].b = 0;
+        glass_rgba_or_stream_alpha.test[0].r = 255;
+        glass_rgba_or_stream_alpha.test[0].a = 128;
         for (row = 128; row != 320; ++row) {
             projected[0].sx = 100;
             projected[1].sx = 500;

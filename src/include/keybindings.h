@@ -3,6 +3,4 @@
 
 #include "config.h"
 
-#define BINDING(name) (config.key.name)
-
 #endif

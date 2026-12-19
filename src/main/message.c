@@ -14,6 +14,7 @@ int GenerateMessage(char *messid, int messagetype, float time)
 {
     MQ *m;
     if (messagetype & PRIORITY) {
+        /* A failed lookup below still leaves the read index backed up. */
         msg.mq_read_idx = (msg.mq_read_idx - 1) & 3;
         m = &msg.queue[msg.mq_read_idx];
     } else {
@@ -24,6 +25,7 @@ int GenerateMessage(char *messid, int messagetype, float time)
         return 0;
     m->type = messagetype;
     m->time = time;
+    /* Four pending messages would make the queue look empty. */
     if (!(messagetype & PRIORITY))
         msg.mq_write_idx = (msg.mq_write_idx + 1) & 3;
     return 1;
@@ -105,7 +107,7 @@ void HandleMessages(int draw)
         msg.zoomtime = 0;
         msg.nlines = 0;
         i = 0;
-        /* The resource text encodes a line break as two characters. */
+        /* Resource lines must fit in 35 bytes plus a terminator. A backslash and n separate lines. */
         while ((c = *nextmsg->msg++) != 0) {
             if (c == '\\' && *nextmsg->msg == 'n') {
                 ++nextmsg->msg;

@@ -168,16 +168,12 @@ enum {
     ENUM_CONTINUE = 1,
     SURFACE_HEIGHT = 0x2, SURFACE_RESERVED_0400 = 0x400, SURFACE_PIXEL_FORMAT = 0x1000,
     PIXEL_ALPHA = 0x1, PIXEL_PALETTE8 = 0x20, PIXEL_RGB = 0x40,
-    FORMAT_PALETTE8 = 1, FORMAT_RGB565 = 2, FORMAT_RGB555 = 4,
-    FORMAT_ARGB1555 = 8, FORMAT_ARGB4444 = 16,
     TEXTURE_POW2 = 2, TEXTURE_TRANSPARENCY = 8, TEXTURE_SQUARE = 0x20,
-    BLEND_MODULATE_ALPHA = 8,
-    OPT_BILINEAR = 1, OPT_SMOOTH_STREAM = 2, OPT_TEXTURE_ALPHA = 4,
-    OPT_STIPPLED_ALPHA = 0x10, OPT_BLENDED_ALPHA = 0x20, OPT_SUBPIXEL = 0x40,
-    OPT_SCREEN_FADES = 0x20000
+    BLEND_MODULATE_ALPHA = 8
 };
 
 extern int scene_count, force_hel;
+/* Each D3D unit declares the COM methods it calls. The device pointer is shared. */
 extern Direct3D *direct3d;
 extern D3DDevice *d3d_device;
 extern EnumeratedDevice *selected_device;
@@ -191,6 +187,7 @@ int create_device(void);
 int release_device(void);
 const char *d3d_error_string(unsigned long);
 
+/* d3d_init inlines the scene calls made by begin_scene and end_scene elsewhere. */
 #define BEGIN_SCENE() do {                            \
     ++scene_count;                                   \
     d3d_device->lpVtbl->BeginScene(d3d_device);       \

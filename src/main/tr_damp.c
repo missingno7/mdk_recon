@@ -1137,7 +1137,7 @@ void damp_debug_keys(void)
         eventPosition.z += DT;
         if (eventPosition.z > 200.0) eventPosition.z = 200;
     }
-    if (FIELD(hotkeys_enabled) && GAME_STATE.detail_codes && keys.values[14]) {
+    if (GAME_STATE.pause_enabled && GAME_STATE.detail_codes && keys.values[14]) {
         damp_loc.gravity = !damp_loc.gravity;
         damp_loc.enable_control = damp_loc.gravity;
         if (!damp_loc.gravity && !FIELD(damp_snipergo)) {
@@ -1154,11 +1154,11 @@ void damp_debug_keys(void)
         }
     }
     if (GAME_STATE.cheat_mode && keys.values[24])
-        FIELD(damp_enemies) = !FIELD(damp_enemies);
+        damp_loc.enemies = !FIELD(damp_enemies);
     if (GAME_STATE.cheat_mode && keys.values[16]) {
-        if (++FIELD(sky_mode) > 1) FIELD(sky_mode) = -1;
+        if (++GAME_STATE.backdraw > 1) FIELD(sky_mode) = -1;
     }
-    if (FIELD(hotkeys_enabled) && GAME_STATE.detail_codes && keys.values[19]) {
+    if (GAME_STATE.pause_enabled && GAME_STATE.detail_codes && keys.values[19]) {
         damp_loc.pos.z += SECONDS * 66.66667;
         damp_loc.zvel = 0;
     } else if (FIELD(hotkeys_enabled) && GAME_STATE.detail_codes && keys.values[22]) {
@@ -1197,9 +1197,9 @@ void damp_debug_keys(void)
         char text[100];
 
         if (keys.values[41])
-            FIELD(forcepcorrect) = !FIELD(forcepcorrect);
+            config.forcepcorrect = !FIELD(forcepcorrect);
         if (GAME_STATE.cheat_mode && keys.values[38]) {
-            FIELD(view_active) = !FIELD(view_active);
+            damp_loc.view_active = !FIELD(view_active);
             view_reset = !view_reset;
         }
         if (GAME_STATE.cheat_mode && keys.values[39])
@@ -1332,11 +1332,11 @@ void DAMP_StandardControls(void)
         if (damp_loc.wmib)
             activate_wmib();
         else if (player.npickups) {
-            if (player.pickups[player.activepickup].type != 6 &&
+            if (player.pickups[player.activepickup].type != GATT &&
                 (!damp_loc.activepowerup ||
-                 player.pickups[player.activepickup].type == 1 ||
-                 player.pickups[player.activepickup].type == 8 ||
-                 player.pickups[player.activepickup].type == 9)) {
+                 player.pickups[player.activepickup].type == DUMMY ||
+                 player.pickups[player.activepickup].type == SEAL ||
+                 player.pickups[player.activepickup].type == SBONE)) {
                 if (!damp_loc.zvel && (damp_loc.collis.flags & 1)) {
                     next_damp_anim = 805;
                     next_damp_animpri = 8;
@@ -1738,7 +1738,7 @@ void DAMP_HandleJumping(Point3D *delta)
             }
         } else {
             if (damp_loc.hold > 0) {
-                damp_loc.zvel -= damp_loc.hold * 20.0 * 0.16666666666666666;
+                damp_loc.zvel -= damp_loc.hold * 20.0 / 6.0;
                 damp_loc.hold = 0;
             }
             damp_loc.jump_lock = 0;

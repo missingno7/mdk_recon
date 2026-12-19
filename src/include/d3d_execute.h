@@ -75,22 +75,6 @@ struct Batch {
     int vertex_count, line_count, point_count, locked;
 };
 
-typedef struct Texture Texture;
-typedef struct {
-    Texture *next, *prev;
-} TextureLink;
-struct Texture {
-    TextureLink link;
-    byte unknown_08[8];
-    unsigned flags;
-    byte unknown_14[12];
-    float scale_u, scale_v;
-    byte unknown_28[108];
-    unsigned long handle;
-    byte unknown_98[12];
-    unsigned int last_frame;
-};
-
 #pragma pack()
 #include "glass.h"
 
@@ -127,7 +111,4 @@ enum {
     STATE_TEXTURE = 1, STATE_ALPHA = 2, STATE_BACKDROP = 4,
     STATE_GOURAUD = 8, STATE_MODULATE_ALPHA = 16
 };
-enum { OPTION_FILTER = 1, OPTION_GOURAUD = 2, OPTION_TEXTURE_ALPHA = 4,
-       OPTION_STIPPLE = 16, OPTION_SUBPIXEL = 64 };
-
 #endif

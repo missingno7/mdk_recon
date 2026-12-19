@@ -500,7 +500,7 @@ void stats_draw_bar(int y, int x, int height, int maxwidth, int n, int maxn, cha
             gf_fillrect(STATS_BAR_COLOUR, x, y, x + drawlen - 1, y + height - 1);
     }
 }
-
+enum { ROW_X, ROW_Y, ROW_WIDTH, ROW_ZOOM };
 #define ROW_VALUE(column) \
     ((score_rows_2[i][column] - score_rows[i][column]) * posfrac + score_rows[i][column])
 
@@ -513,10 +513,10 @@ void draw_stats_item(int i, float posfrac, int skip, int speed)
     char mess[16];
     int x, y, wid;
 
-    textzoom = ROW_VALUE(3) / 256.0;
-    x = (int)ROW_VALUE(0);
-    y = (int)ROW_VALUE(1);
-    wid = (int)ROW_VALUE(2);
+    textzoom = ROW_VALUE(ROW_ZOOM) / 256.0;
+    x = (int)ROW_VALUE(ROW_X);
+    y = (int)ROW_VALUE(ROW_Y);
+    wid = (int)ROW_VALUE(ROW_WIDTH);
     {
         int halfwidth = (int)(gf_text_bigwidth(text[i+2]) * textzoom * 0.5);
         gf_text_bigleft_zoom(0, x - halfwidth, y, text[i+2], textzoom);
@@ -605,9 +605,9 @@ void draw_heads_item(int i, float posfrac, int skip, int speed)
     int x;
     int non;
 
-    textzoom = ROW_VALUE(3) / 256.0;
-    x = (int)ROW_VALUE(0);
-    y = (int)ROW_VALUE(1);
+    textzoom = ROW_VALUE(ROW_ZOOM) / 256.0;
+    x = (int)ROW_VALUE(ROW_X);
+    y = (int)ROW_VALUE(ROW_Y);
     text_index = i + 2;
     halfwidth = (int)(gf_text_bigwidth(text[text_index]) * textzoom * 0.5);
     gf_text_bigleft_zoom(0, x - halfwidth, y, text[text_index], textzoom);

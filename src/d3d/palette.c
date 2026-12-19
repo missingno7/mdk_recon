@@ -158,7 +158,7 @@ void palette_555(unsigned short *dest, int unused, int count, byte *source)
 void palette_444(unsigned short *dest, int unused, int count, byte *source)
 {
     int i, component;
-    int level = FIELD(brightness);
+    int level = config.brightness;
 
     if (level == 0) {
         for (i = 0; i < count; i++, source += 3)
@@ -185,7 +185,7 @@ void palette_444(unsigned short *dest, int unused, int count, byte *source)
 
 unsigned pack_rgb888(byte red, byte green, byte blue)
 {
-    int level = FIELD(brightness);
+    int level = config.brightness;
     int r, g, b, color;
 
     if (level == 0)
@@ -204,7 +204,7 @@ unsigned pack_rgb888(byte red, byte green, byte blue)
     return color;
 }
 
-/* The word-sized channel copies are inferred. */
+/* The PC code widens the input bytes to 16 bits before adjusting brightness. */
 void write_palette(int start, int count, byte *source)
 {
     PALETTEENTRY entries[256];
@@ -266,14 +266,14 @@ void flush_palette(void)
     if (dirty.count == 0)
         return;
     entry = palette_rgb + dirty.start;
-    if (FIELD(brightness) == 0) {
+    if (config.brightness == 0) {
         for (i = 0; i < dirty.count; i++, entry++) {
             entries[i].peRed = entry->rgbRed;
             entries[i].peGreen = entry->rgbGreen;
             entries[i].peBlue = entry->rgbBlue;
         }
     } else {
-        level = FIELD(brightness) << 4;
+        level = config.brightness << 4;
         for (i = 0; i < dirty.count; i++, entry++) {
             component = entry->rgbRed + level;
             if (component > 255) component = 255;
@@ -343,8 +343,9 @@ void read_palette(byte *dest)
 
     for (i = 0; i < 256; i++) {
         *dest++ = entry->rgbRed;
-        *dest++ = (entry++)->rgbGreen;
-        *dest++ = entry[-1].rgbBlue;
+        *dest++ = entry->rgbGreen;
+        *dest++ = entry->rgbBlue;
+        entry++;
     }
 }
 

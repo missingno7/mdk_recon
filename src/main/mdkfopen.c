@@ -14,7 +14,7 @@
 
 
 
-extern int NameMatches(char *, char *, int);
+extern int NameMatches(const char *, const char *, int);
 
 
 

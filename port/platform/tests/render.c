@@ -10,7 +10,7 @@ GlassColours glass_rgba_or_stream_alpha;
 struct MaterialLists materials;
 byte *g_sky_pixels; /* defined by traverse.c in the game */
 
-int strmatch(char *a, char *b)
+int strmatch(const char *a, const char *b)
 {
     return strcmp(a, b) == 0;
 }

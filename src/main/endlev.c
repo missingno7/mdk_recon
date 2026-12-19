@@ -133,7 +133,7 @@ void ENDLEV_Init(Point3D *cpos)
     endlev.cpos = *cpos;
     SOUND_SpotEffectDup(SOUND_Lookup(levelSound));
     SOUND_SpotEffectDup(SOUND_Lookup("TORNADO"));
-    if (FIELD(damp_firing)) {
+    if (damp_loc.firing) {
         FIELD(damp_firing) = 0;
         damp_chaingunsound(0);
     }
@@ -155,7 +155,7 @@ void ENDLEV_Init(Point3D *cpos)
         endlev.EndPolys.next = NULL;
         endlev.FreePoly[endlev.maxendpolys - 1].next = NULL;
         endlev.nFreePolys = endlev.maxendpolys;
-        ENDLEV_SortPolyIn(FIELD(damp_arena));
+        ENDLEV_SortPolyIn(damp_loc.arena);
         if (USE_SECOND)
             ENDLEV_SortPolyIn(FIELD(damp_arenashow));
     }

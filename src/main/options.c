@@ -224,9 +224,9 @@ void start_level(int level)
     traversal_init(0);
 }
 
-/* Scalar views of KeyInfo.right1, debug_key1, skey1 and dkey1. */
-extern int check_speed, right_pressed_once;
-extern int debug_f_pressed, debug_s_pressed, debug_d_pressed, level_select;
+
+
+
 
 
 
@@ -248,15 +248,15 @@ void options_setquickkey(void);
 
 
 
-void FALL3D_Init(void);
-void STREAM_init(void);
+
+
 void report_error(char *);
 int SAVE_LoadSavedGame(char *name);
 
 void gfx_fadeout(int steps);
 int gf_text_bigwidth(char *s);
 void options_text_bigcenx(int active, int x, int y, char *text);
-
+/* Navigation expires the title slide immediately and restarts the other slide timers. */
 #define RESET_SLIDE() do { slide_time = 0; if (slide_index == 1) slide_time = 999; } while (0)
 
 /* 004265c0 */
@@ -368,7 +368,7 @@ void options_action(void)
             MDK_SetupGame();
             MDK_SetupLevel(0);
             do {
-                FIELD(fire_ticks) = rand();
+                FIELD(fire_ticks) = rand(); /* Seed the chain gun and sniper shot counts for the stats screen. */
             } while (FIELD(fire_ticks) < 1000);
             damp_loc.stats.num_cg_hits = rndint(FIELD(fire_ticks));
             FIELD(rounds_fired) = rndint(128);
@@ -760,7 +760,7 @@ void options_runintro(void)
 /* 004278d0 */
 void options_setquickkey(void)
 {
-    if (FIELD(function_keys)[0]) requested_level = 3;
+    if (FIELD(function_keys)[0]) requested_level = 3; /* Level numbers 3 to 8, before level_order lookup. */
     if (FIELD(function_keys)[1]) requested_level = 4;
     if (FIELD(function_keys)[2]) requested_level = 5;
     if (FIELD(function_keys)[3]) requested_level = 6;

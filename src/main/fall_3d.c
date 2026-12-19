@@ -60,9 +60,9 @@ byte haze_blend[24] = {
 Point3D fall_intro_view = { 0, 0, 0 };
 Point3D fall_world_up = { 0, 0, 1 };
 
-void FlushMessageQueue(void);
+
 void STREAMER_InitStreamers(void);
-void setup_material_textures(int);
+
 void explosion_textures_init(void);
 void read_pickup_anims(void);
 matdef *CHUNK_FindBitmap(char *, byte **, int *);
@@ -427,7 +427,7 @@ void FALL3D_FadeToWhite(float fadefrac, byte *lut, int incbackgrnd)
 
 void FALL3D_DrawIntroBackground(void)
 {
-    if (FIELD(stereo)) {
+    if (GAME_STATE.stereo) {
         if (stereo_offset < 0) {
             unsigned short *frame;
             int pitch, width, row;
@@ -477,7 +477,7 @@ void FALL3D_DrawIntroGlobe(float frac)
     blit.scale_x = blit.scale_y = (int)(frac * 256.0f + 64.0f);
     blit.draw = blit_skull_row;
     blit.image = fall.introgfx[1];
-    if (FIELD(stereo))
+    if (GAME_STATE.stereo)
         blit.x = (int)((frac * -0.1 + 0.8) * stereo_offset + 300.0);
     blit_scaled_to_frame(&blit);
 }
@@ -494,7 +494,7 @@ void FALL3D_DrawIntroCity(float frac)
     blit.draw = blit_skull_row;
     blit.image = fall.introgfx[0];
     blit.scale_y = (int)(frac * 42.0f + 100.0f);
-    if (FIELD(stereo))
+    if (GAME_STATE.stereo)
         blit.x = (int)((frac * -0.1 + 0.6) * stereo_offset + 300.0);
     blit_scaled_to_frame(&blit);
 }
@@ -551,7 +551,7 @@ static void FALL3D_Intro(void)
     }
     FALL3D_CreateCamera(&fall_intro_view);
     for (eye = 0; eye < 2; ++eye) {
-        if (FIELD(stereo)) {
+        if (GAME_STATE.stereo) {
             if (!eye) {
                 save_stereo_camera();
                 set_eye(-1);
@@ -981,11 +981,11 @@ alien_data *FALL3D_HandleMissile(alien_data *me)
         fall.kurt->anim = fall.hit_anim;
         fall.kurt->flags &= ~8;
         if (player.health > 0) {
-            if (FIELD(skill) == 0)
+            if (config.skill == 0)
                 player.health -= 4;
             else {
                 player.health -= 4 + rndint(8);
-                if (FIELD(skill) == 2)
+                if (config.skill == 2)
                     player.health -= 4 + rndint(8);
             }
             fall.fade = 3;

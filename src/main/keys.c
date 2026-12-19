@@ -61,6 +61,8 @@ static unsigned long previous[4] = {0};
 #define KEY_WORD(n) ((n) >> 5)
 static int letter_word[36] = { LETTER_CODES(KEY_WORD) };
 static unsigned long letter_mask[36] = { LETTER_CODES(BIT) };
+#define ALNUM_WORD_0 0xc3ff0ffcUL
+#define ALNUM_WORD_1 0x7f07fUL
 
 #pragma pack(1)
 static struct KeyHistory {
@@ -237,7 +239,7 @@ void update_keys(void)
             SAVE_StopDemoPlayback();
             stopDemo();
             memset(key_bits, 0, sizeof(*key_bits));
-            mouse_key_read();
+            mouse_key_read(); /* Poll again with demo playback off. This re-enters update_keys once. */
             return;
         }
         if (!SAVE_ReadPacket(PK_KEYS, demo.data)) {
@@ -317,6 +319,7 @@ void update_keys(void)
                              ((pressed[2] | key_bits->pressed[2]) & BIT(NUMLOCK))) ? 1 : 0;
     keys.values[KEY_ANY] = (key_bits->pressed[0] | key_bits->pressed[1] | key_bits->pressed[2] | key_bits->pressed[3]) ? 1 : 0;
 
+    /* Modifier values retain the scan-code masks. Test for nonzero. */
     keys.values[KEY_SHIFT_DOWN] = DOWN(SHIFT) | DOWN(RSHIFT);
     keys.values[KEY_CTRL_DOWN] = DOWN(CTRL) | DOWN(RCTRL);
     keys.values[KEY_ALT_DOWN] = DOWN(ALT) | DOWN(RALT);
@@ -324,40 +327,40 @@ void update_keys(void)
     keys.values[KEY_CTRL] = HIT(CTRL) | HIT(RCTRL);
     keys.values[KEY_ALT] = HIT(ALT) | HIT(RALT);
 
-    keyinput.sidestepleft = key_held(BINDING(sidel));
-    keyinput.sidestepright = key_held(BINDING(sider));
-    keyinput.left = key_held(BINDING(left));
-    keyinput.right = key_held(BINDING(right));
-    keyinput.up = key_held(BINDING(up));
-    keyinput.down = key_held(BINDING(down));
-    keyinput.jump = key_held(BINDING(jump));
-    keyinput.side = key_held(BINDING(side));
-    keyinput.fire = key_held(BINDING(fire));
-    keyinput.sniper = key_pressed(BINDING(sniper));
-    keyinput.turbo = key_held(BINDING(turbo));
-    keyinput.sturbo = key_pressed(BINDING(sturbo));
-    keyinput.lookup = key_held(BINDING(lookup));
-    keyinput.lookdown = key_held(BINDING(lookdown));
-    keyinput.zoomin = key_held(BINDING(zoomin));
-    keyinput.zoomin1 = key_pressed(BINDING(zoomin));
-    keyinput.zoomout = key_held(BINDING(zoomout));
-    keyinput.zoomout1 = key_pressed(BINDING(zoomout));
-    keyinput.item1 = key_pressed(BINDING(number[0]));
-    keyinput.item2 = key_pressed(BINDING(number[1]));
-    keyinput.item3 = key_pressed(BINDING(number[2]));
-    keyinput.item4 = key_pressed(BINDING(number[3]));
-    keyinput.item5 = key_pressed(BINDING(number[4]));
-    keyinput.item6 = key_pressed(BINDING(number[5]));
-    keyinput.item7 = key_pressed(BINDING(number[6]));
-    keyinput.item8 = key_pressed(BINDING(number[7]));
-    keyinput.item9 = key_pressed(BINDING(number[8]));
-    keyinput.item0 = key_pressed(BINDING(number[9]));
-    keyinput.itemnext = key_pressed(BINDING(itemnext));
-    keyinput.itemprev = key_pressed(BINDING(itemprev));
-    keyinput.itemuse = key_pressed(BINDING(itemuse));
+    keyinput.sidestepleft = key_held(config.key.sidel);
+    keyinput.sidestepright = key_held(config.key.sider);
+    keyinput.left = key_held(config.key.left);
+    keyinput.right = key_held(config.key.right);
+    keyinput.up = key_held(config.key.up);
+    keyinput.down = key_held(config.key.down);
+    keyinput.jump = key_held(config.key.jump);
+    keyinput.side = key_held(config.key.side);
+    keyinput.fire = key_held(config.key.fire);
+    keyinput.sniper = key_pressed(config.key.sniper);
+    keyinput.turbo = key_held(config.key.turbo);
+    keyinput.sturbo = key_pressed(config.key.sturbo);
+    keyinput.lookup = key_held(config.key.lookup);
+    keyinput.lookdown = key_held(config.key.lookdown);
+    keyinput.zoomin = key_held(config.key.zoomin);
+    keyinput.zoomin1 = key_pressed(config.key.zoomin);
+    keyinput.zoomout = key_held(config.key.zoomout);
+    keyinput.zoomout1 = key_pressed(config.key.zoomout);
+    keyinput.item1 = key_pressed(config.key.number[0]);
+    keyinput.item2 = key_pressed(config.key.number[1]);
+    keyinput.item3 = key_pressed(config.key.number[2]);
+    keyinput.item4 = key_pressed(config.key.number[3]);
+    keyinput.item5 = key_pressed(config.key.number[4]);
+    keyinput.item6 = key_pressed(config.key.number[5]);
+    keyinput.item7 = key_pressed(config.key.number[6]);
+    keyinput.item8 = key_pressed(config.key.number[7]);
+    keyinput.item9 = key_pressed(config.key.number[8]);
+    keyinput.item0 = key_pressed(config.key.number[9]);
+    keyinput.itemnext = key_pressed(config.key.itemnext);
+    keyinput.itemprev = key_pressed(config.key.itemprev);
+    keyinput.itemuse = key_pressed(config.key.itemuse);
 
     /* Letters and digits have a fixed scan order for simultaneous hits. */
-    if ((pressed[1] & 0x7f07fUL) | (pressed[0] & 0xc3ff0ffcUL)) {
+    if ((pressed[1] & ALNUM_WORD_1) | (pressed[0] & ALNUM_WORD_0)) {
         changed = 1;
         for (i = 0; i < 36; i++) {
             if (pressed[letter_word[i]] & letter_mask[i]) {
