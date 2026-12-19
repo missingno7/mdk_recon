@@ -3,6 +3,14 @@
 Live numbers come only from `python tools/verify.py` and `python tools/progress.py`; this file summarises.
 Decisions: `docs/decisions.md`. Open questions: `docs/questions.md`. Provenance: `docs/references.md`.
 
+## 2026-12-19 — completion and cleanup campaign
+
+1,166 of 1,170 game C functions STRICT (489,425 / 495,006 B, 98.9 %), 1,091 closed, 75 pending-binding; assembly
+97/97; D39 277 discharges; certificates 21 OBJECT / 3 SEGMENT / 1 of 4 sections; WinMain in the separate
+STRICT_RESTORED class (D58). Open: DAMP_ControlSnowBoard_ (exact with -on, D61 proposed), movie_timer_elapsed (D60
+proposed), MemError_ (storage rule), WinMain (distributed-file patch). Cleanup: D59, 675 audit findings, tidy.py,
+docs/engine. Full report: research/final1/REPORT.md.
+
 ## 2026-12-12 — bootstrap (milestone 1 in progress)
 
 Done
