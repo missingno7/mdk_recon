@@ -1,6 +1,5 @@
 /* Storage for playbuild only. Addresses below refer to MDKD3D. */
 #include "geometry.h"
-#include "message.h"
 #include "../src/movie/mve_internal.h"
 #include "../src/movie/mve_player.h"
 
@@ -11,12 +10,6 @@ float inasm_fistp_temp;
 /* The other x87 slot is outside main despite its use by event_loop. */
 unsigned fp_control;
 
-/* The indexed msg-1 fixup prevents a local proof in message.c. */
-MESSAGES msg;
-/* One PUBLIC in optdispl cannot independently bind its own readers. */
-int display_row;
-/* The help screen saves this alone, with no second D39 anchor. */
-int previous_mode;
 /* The stream texture is the only known PUBLIC between state_scale and timer. */
 matdef stream_light;
 

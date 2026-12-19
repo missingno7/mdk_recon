@@ -4,6 +4,7 @@
 #include "message.h"
 
 extern int stereo_eye;
+MESSAGES msg;
 
 #define ZOOM_TIME 0.5
 #define ZOOM_IN 1

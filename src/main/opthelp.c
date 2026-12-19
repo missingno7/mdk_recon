@@ -10,7 +10,7 @@
 #define HELP_BODY_LEFT 4
 #define HELP_VISIBLE_LINES 18
 
-extern int previous_mode;
+int previous_mode;
 
 /* 00425e70 */
 void opthelp_init(void)

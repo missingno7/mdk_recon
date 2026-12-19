@@ -4,7 +4,7 @@
 #include "video.h"
 #include "mdkmem.h"
 #include "mouse.h"
-extern int display_row; /* The display-row storage is supplied by the linked game data. */
+int display_row;
 
 
 

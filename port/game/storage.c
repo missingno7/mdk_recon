@@ -129,11 +129,6 @@ float jump_speeds_2[16] = {
     25, 26, 27, 20, 15, 13, 9, 6.6f, 4, .2f, -3, -6.3f, -10, -14, -17, -20
 };
 
-#include "message.h"
-
-MESSAGES msg;
-int display_row;
-int previous_mode;
 matdef stream_light;
 
 float slide_slope_x;

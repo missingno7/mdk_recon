@@ -1279,3 +1279,25 @@ uncalled, third-party, recorded `ret` end, the inventory neighbours movie_memory
 and references equal the image; every other function of the unit is STRICT at consecutive addresses of the same
 compiled segment; MSVC's 16-byte alignment and the one-byte movie_timer_noop at 00485bc0 sit where the object puts them.
 
+## D62 (owner approved 2026-12-19) MemError_ with message.c's storage; one negative-addend site; D32 boundary cells
+
+Integrated from research/memerr2 (sources.patch, tools.patch, publish.py). MemError_ (00424540, D51 boundary) STRICT
+and closed; 1,169 of 1,170 game C functions are STRICT.
+- message.c defines `MESSAGES msg` (144 bytes at 0057ec90). Base and extent come only from the eleven +0 references
+  (e.g. 00425829) and the PS1/Mac MESSAGES layout (two 36-byte lines, six words, four 12-byte queues); never from the
+  negative site.
+- D17/D39 admit exactly one negative addend: HandleMessages_'s store at 00425806 to msg-1, after IMUL 36*nlines at
+  004257fb and INC EAX at 00425802 (Watcom folds the -1 of `++i - 1` into the displacement). object_data.py checks the
+  site, the local definition, the FLAT LOC9 fixups, the eleven zero addends and the INC; a negative field can only veto.
+  test_gate refuses another site, -2, another symbol, a missing INC and a base inferred from the negative field.
+- D32: message.c's OBJECT_STRICT certificate keeps its _TEXT (1,184 B) and CONST (24 B) contributions verbatim and adds
+  the 144 unbacked bytes with the eleven anchors and seven binding peers, two of them the neighbouring cells
+  optdispl.c `display_row` and opthelp.c `previous_mode` (now defined there), so optdispl_init_, optdispl_action_,
+  opthelp_init_ and opthelp_finit_ stay closed.
+- mem.c keeps one unread word after the heap, `unknown_after_heap` (placeholder name): MDK95, MDK3DFX and the DOS demo
+  carry the same 4-byte step after the allocator before different successors; its purpose is unknown.
+- tr_pick.c keeps six unused view typedefs of the actor record locally: without them Watcom 11 compiles
+  DAMP_SelectPickup_ differently in a few builds of a hundred (stale heap read, D42); in a shared header they change
+  tcmd_alien_ instead. Stable in 120 builds.
+Every certificate, closure and D39 record kept; tools/baseline.py diff: 72 gains, 0 losses.
+

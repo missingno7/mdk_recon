@@ -1,6 +1,27 @@
 /* Inferred path: main/tr_pick.c. */
 #include <string.h>
 #include "pickup.h"
+/* Former views of the actor record that tr_pick.c used before the record got typed members. Nothing uses them,
+ * but without these declarations Watcom 11 compiles DAMP_SelectPickup_ differently in a few builds out of a hundred:
+ * the compiler reads stale heap memory there (D42, research/q11) and declarations shift its allocations. In a shared
+ * header they change tcmd_alien_ instead, so they live here. */
+#pragma pack(1)
+typedef struct {
+    Point3D pos, origin, vel;
+    float speed, maxspeed, accel, decel, ainertia, ginertia;
+    float vpn, last_vpn, tilt, scale, flooroff;
+} AlienMotion;
+typedef struct {
+    float tform[12], rmat[12], frameno, framespd;
+    short iframeno;
+} AlienTransform;
+#pragma pack()
+#pragma pack(1)
+typedef struct { unsigned short atype; byte alive, target_kind; } AlienKind;
+typedef struct { int minsx, minsy, maxsx, maxsy; float minz, maxz; } ScreenBounds;
+typedef struct { Point3D lastpos, moved; BoundBox bbox; } AlienContact;
+typedef struct { Point3D *cowTarget; float cowTime; int pickupType; } PickupState;
+#pragma pack()
 #include "stats.h"
 
 #include "tr_sounds.h"

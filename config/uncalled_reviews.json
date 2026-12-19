@@ -31,6 +31,13 @@
    "unit": "returns the FILE at 0057ec38 that load_overlay_init writes at 004232cf",
    "siblings": "MDK95 41a840 and MDK3DFX 41b6a0 read their own copy written by the next initializer"
   },
+  "00424540": {
+   "end": "00424550",
+   "tu": "src/main/mem.c",
+   "public": "MemError_",
+   "unit": "passes its message to debug_error; mem.c's diagnostics at 00494ba0 follow",
+   "siblings": "DOS demo 2b320 before MemBreak and MemCheckBounds at 2b344 and 2b364"
+  },
   "0046ec70": {
    "end": "0046ec98",
    "tu": "src/share/winsound.c",

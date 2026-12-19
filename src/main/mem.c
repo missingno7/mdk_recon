@@ -30,7 +30,11 @@ static struct {
     Packet root;
 } heap;
 #pragma pack()
-/* UNRESOLVED: boundary needs review */
+/* MDK95 and 3DFX both leave one word after the heap, before different tables.
+   Its purpose and original name are unknown; nothing in this unit reads it. */
+static unsigned long unknown_after_heap;
+
+/* No caller in the image: the boundary is reviewed (D51), the name is ours. */
 void MemError(int code, char *msg)
 {
     debug_error(msg);

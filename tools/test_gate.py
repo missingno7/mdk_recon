@@ -937,7 +937,7 @@ class Proof(unittest.TestCase):
     def test_d51_uncalled_reviews(self):
         review = load_json(funcmap.UNCALLED_REVIEWS)
         names = {va for va,f in self.funcs.items() if f.get("held_evidence","").startswith("D51")}
-        self.assertEqual(names,{0x4082f0,0x420040,0x4217a0,0x4232b0,0x46ec70,0x479160})
+        self.assertEqual(names,{0x4082f0,0x420040,0x4217a0,0x4232b0,0x424540,0x46ec70,0x479160})
         self.assertEqual(names,{int(va,16) for va in review["entries"]})
         self.assertTrue(all(not self.funcs[va]["eligible"] and not self.funcs[va]["callers"] for va in names))
         clean = lambda: {k:{n:v for n,v in f.items() if n not in ("held_evidence","review_tu","review_public")}
@@ -1511,6 +1511,98 @@ class BSSProof(unittest.TestCase):
         fields = object_data.bss_fields(objects,strict,cls.ctx[2])[tu]
         object_data.bss_agreement(cls.img,mod,records["_BSS"],fields)
         return mod,records["_BSS"],fields,strict
+
+    def test_message_store(self):
+        tu = "src/main/message.c"
+        mod,_ = gate.compile_checked(gate.tu_path(tu),tu,self.state["tus"][tu]["profile"])
+        at = {"GenerateMessage_":0x425400,"HandleMessages_":0x425474,"FlushMessageQueue_":0x42587c}
+        si, = [i for n,i,x,l in mod.publics if n=="HandleMessages_"]
+        d, = [i for n,i,x,l in mod.publics if n=="_msg"]
+        def trial(m,owner=tu):
+            return compare.Comparison(m,self.img,self.ctx[1],{},at,owner)
+        c = trial(mod)
+        self.assertEqual(c.indexed,{(si,0x406):(d,-1)})
+        self.assertEqual(c.data_bases[d],0x57ec90)
+        self.assertTrue(c.data_proven(d))
+        bases = {si:0x425400,d:0x57ec90}
+        bases.update({i:0x494f14 for i,s in enumerate(mod.segments) if s and s.name=="CONST"})
+        objcert.relocate(mod,bases,self.ctx[2],self.img,tu)
+        self.assertFalse(trial(mod,"src/main/mem.c").data_proven(d))
+        for case in ("site","minus two","other PUBLIC","missing INC","only negative","missing zero","extent"):
+            m = copy.deepcopy(mod)
+            f, = [x for x in m.fixups if x.seg==si and x.off==0x406]
+            if case=="site":
+                f.off += 1
+            elif case=="minus two":
+                m.segments[si].data[f.off] = 0xfe
+            elif case=="other PUBLIC":
+                m.publics = [("_other" if n=="_msg" else n,i,x,l) for n,i,x,l in m.publics]
+                m.externs[f.target[1]] = "_other"
+            elif case=="missing INC":
+                m.segments[si].data[0x402] = 0x90
+            elif case=="only negative":
+                m.fixups = [x for x in m.fixups if x==f or x.target!=f.target]
+                self.assertNotIn(d,trial(m).data_bases)
+            elif case=="missing zero":
+                m.fixups = [x for x in m.fixups if x.off!=0x429]
+            else:
+                m.segments[d].size += 4
+            with self.subTest(case=case):
+                self.assertFalse(trial(m).data_proven(d))
+                self.assertFalse(object_data.message_store(self.img,tu,m,d))
+        rows = {r["va"]:(tu,r) for r in compare.Comparison(mod,*self.ctx,at,tu).reports()}
+        refs = object_data.bss_fields({tu:(mod,None)},rows,self.ctx[2])[tu]
+        rec = c.obligations[d]
+        object_data.bss_agreement(self.img,mod,rec,refs,tu)
+        signed, = [q for q in refs if q["site"]==0x425806]
+        self.assertEqual((signed["offset"],signed["anchor"]),(-1,False))
+        for change in (dict(external=True),dict(reader=0x425400),dict(symbol="_other"),dict(offset=-2)):
+            with self.assertRaises(ValueError):
+                object_data.bss_agreement(self.img,mod,rec,[dict(q,**change) if q is signed else q for q in refs],tu)
+        with self.assertRaises(ValueError):
+            object_data.bss_agreement(self.img,mod,rec,[signed],tu)
+        with self.assertRaises(ValueError):
+            object_data.bss_witness(refs)
+
+    def test_message_binding_peers(self):
+        state = copy.deepcopy(self.state)
+        strict,objects = gate.Claims(),{}
+        for n in ("mem","memblock","message","optdispl","opthelp","options"):
+            tu = f"src/main/{n}.c"
+            entry = state["tus"][tu]
+            at = {"MemError_":0x424540} if n=="mem" else {}
+            rows,_ = gate.rebuild(gate.tu_path(tu),tu,entry["profile"],self.ctx,at,objects=objects)
+            gate.protect(entry["functions"],gate.accepted(rows),rows)
+            entry["data"] = object_data.obligations(rows,gate.accepted(rows))
+            strict.rows.update({r["va"]:(tu,r) for r in rows if r["status"]=="STRICT"})
+        strict.update(strict.rows)
+        strict.pending = {v for v,(_,r) in strict.rows.items() if r["closure"]=="pending-binding"}
+        groups = objcert.membership(self.ctx[1],strict)
+        def proof():
+            return objcert.message_bindings(self.img,state,strict,objects,groups,self.ctx[2])
+        for name in ("_msg","_display_row","_previous_mode"):
+            with patch.dict(self.ctx[2].status,{name:"hypothesis"}),self.assertRaises(ValueError):
+                proof()
+        for n in ("optdispl","opthelp"):
+            tu = f"src/main/{n}.c"
+            m = objects[tu][0]
+            rec = state["tus"][tu]["data"]["_BSS"]
+            with patch.dict(rec,size=8),self.assertRaises(ValueError):
+                proof()
+            # Remove the initializer's only field. No consumer may witness itself.
+            with patch.object(m,"fixups",[f for f in m.fixups if f.off!=(0xc4 if n=="optdispl" else 0x2c)]), \
+                    self.assertRaises(ValueError):
+                proof()
+        strict.rows[0x425474][1]["dependencies"].append(dict(name="other",source="hypothesis"))
+        prior = set(strict.pending)
+        peers = proof()
+        self.assertEqual(len(peers),7)
+        self.assertEqual(prior-strict.pending,{0x425400,0x42587c,0x425940,0x425b08,0x425e70,0x425eac})
+        self.assertIn(0x425474,strict.pending)
+        for reader,item in peers.items():
+            v,p = int(reader,16),int(item["site"],16)
+            self.assertFalse(v<=p<v+strict.rows[v][1]["size"])
+            self.assertGreaterEqual(item["offset"],0)
 
     def test_d39_layout(self):
         rec = self.record

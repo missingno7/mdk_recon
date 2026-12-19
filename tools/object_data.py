@@ -28,8 +28,52 @@ INDEXED = {
     0x431dbb: (0x431b00, "_text", 0x57f3a0, 4, 8, 0x4328cd),
 }
 
+MESSAGE = "src/main/message.c"
+MSG_STORE = 0x425806
+MSG_STARTS = {0x4254dd,0x42557e,0x4255e0,0x42563d,0x42566b,0x425681,
+              0x42570a,0x425767,0x425829,0x425842,0x42585a}
+
+
+def message_store(img, tu, mod, d):
+    """One local Watcom INC/store. Establish msg from ordinary operands first."""
+    seg = mod.segments[d]
+    if (tu!=MESSAGE or img.name!="mdkd3d" or mod.dialect!="intel"
+            or seg.name!="_BSS" or seg.size!=144
+            or [(n,x,l) for n,i,x,l in mod.publics if i==d]!=[("_msg",0,False)]):
+        return False
+    owners = [i for n,i,x,_ in mod.publics if n=="HandleMessages_" and x==0x74]
+    if len(owners)!=1:
+        return False
+    si, = owners
+    text = mod.segments[si]
+    if (text.name!="_TEXT" or text.size!=1184
+            or text.data[0x3fb:0x406].hex()!="6b0d4c0000002440889c01"
+            or img.read_va(0x4257fb,11).hex()!="6b0ddcec57002440889c01"):
+        return False
+    # 36*nlines, INC EAX, MOV [ECX+EAX+msg-1],BL. No column bound implied.
+    relocs = Counter(v for v,t in img.relocs() if t==3)
+    for p in (*sorted(MSG_STARTS),MSG_STORE):
+        k = p-0x425400
+        fields = [f for f in mod.fixups if f.seg==si and f.off==k]
+        if len(fields)!=1:
+            return False
+        f, = fields
+        add = -1 if p==MSG_STORE else 0
+        if (f.self_rel or f.loc!=9 or f.target[0]!=6 or f.disp or mod.target_name(f)!="_msg"
+                or not f.frame or f.frame[0]!=1 or mod.groups[f.frame[1]][0]!="FLAT"
+                or not all(text.covered[k:k+4]) or int.from_bytes(text.data[k:k+4],"little",signed=True)!=add
+                or relocs[p]!=1 or img.u32_va(p)!=0x57ec90+add):
+            return False
+    return True
+
 
 def indexed(c, f, d, offset, va, site):
+    if site==MSG_STORE:
+        if (va==0x425474 and c.placed.get("HandleMessages_")==va and offset==0xffffffff
+                and f.off==site-0x425400 and c.m.target_name(f)=="_msg"
+                and message_store(c.img,c.tu,c.m,d)):
+            return -1
+        return None
     if site not in INDEXED or c.img.name!="mdkd3d":
         return None
     reader,name,base,stride,count,anchor = INDEXED[site]
@@ -212,7 +256,7 @@ def infer(c, anchors, retry=None):
             if b-a<4:
                 errors[d] = f"duplicate incoming sites {a:08x}, {b:08x}"
         for si,pos,off,n in fields:
-            if off<0 and not any(i is None and p==INDEXED[pos][-1] and o==0
+            if off<0 and not any(i is None and p==(0x425829 if pos==MSG_STORE else INDEXED[pos][-1]) and o==0
                                  for i,p,o,_ in fields):
                 errors[d] = f"missing independent indexed base for {pos:08x}"
         if excluded[d] and (any(si==d for si,_,_,_ in fields) or
@@ -415,6 +459,9 @@ def bss_fields(objects, rows, db):
             if site in INDEXED and off==2**32-INDEXED[site][3]:
                 # D15 already checked the induction. This is a constraint only.
                 off -= 2**32
+            if (site==MSG_STORE and tu==owner==MESSAGE and va==0x425474
+                    and row["name"]=="HandleMessages_" and name=="_msg" and off==0xffffffff):
+                off = -1
             supported = (not f.self_rel and f.loc in (9,13) and f.off+4<=lo+row["size"]
                          and f.frame and f.frame[0]==1 and m.groups[f.frame[1]][0]=="FLAT")
             fields[owner].append(dict(reader=va,site=site,offset=off,external=tu!=owner,
@@ -422,7 +469,7 @@ def bss_fields(objects, rows, db):
     return fields
 
 
-def bss_agreement(img, mod, record, fields):
+def bss_agreement(img, mod, record, fields, tu=None):
     """Every field constrains the base, even a reader we will later withhold."""
     base = int(record["va"],16)
     sites = {int(p,16) for p in record["sites"]}
@@ -434,7 +481,15 @@ def bss_agreement(img, mod, record, fields):
                 not f["external"] and p not in sites):
             raise ValueError(f"unproven HIGHLOW at {p:08x}")
         last = p
-        if not (0<=x<record["size"] or
+        if p==MSG_STORE:
+            ids = [i for n,i,_,_ in mod.publics if n=="_msg"]
+            if (f["external"] or f["reader"]!=0x425474 or f["symbol"]!="_msg" or f["start"]!=0
+                    or x!=-1 or base!=0x57ec90 or record["size"]!=144 or len(ids)!=1
+                    or not message_store(img,tu,mod,ids[0])
+                    or {q["site"] for q in fields if not q["external"] and q["reader"]==0x425474
+                        and q["offset"]==q["start"]==0 and q["symbol"]=="_msg"}!=MSG_STARTS):
+                raise ValueError("unproven message store")
+        elif not (0<=x<record["size"] or
                 (p in INDEXED and not f["external"] and x==-INDEXED[p][3])):
             raise ValueError(f"out-of-range offset at {p:08x}")
         if img.u32_va(p)!=base+x:
@@ -587,7 +642,7 @@ def d39(img, db, state, objects, strict, groups):
         try:
             others = [r for r in used if r[2]!=tu+"/_BSS"]
             bss_shape(img,m,rec,others)
-            bss_agreement(img,m,rec,fields[tu])
+            bss_agreement(img,m,rec,fields[tu],tu)
             part["span"] = sound_span(img,tu,rec,fields[tu],strict.rows,strict.runtime)
         except ValueError as exc:
             part["errors"].append(str(exc))

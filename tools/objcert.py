@@ -27,7 +27,8 @@ REVIEWED = {
     "src/main/draw_scan.c": [("_TEXT",0x40e720,69,1)],
     "src/main/fade.c": [("_TEXT",0x4148b0,251,8)],
     "src/main/mdkfopen.c": [("_TEXT",0x4235c0,2771,0),("CONST",0x4949c4,72,1)],
-    "src/main/message.c": [("_TEXT",0x425400,1184,8),("CONST",0x494f14,24,0)],
+    "src/main/message.c": [("_TEXT",0x425400,1184,8),("CONST",0x494f14,24,0),
+                           ("_BSS",0x57ec90,144,0)],
     "src/main/pause.c": [("_TEXT",0x42d220,429,6),("_DATA",0x4913bc,16,0),("CONST",0x495894,7,1)],
     "src/asm/masked_pixel.asm": [("_TEXT",0x416260,81,0)],
     "src/asm/pixel_lookup.asm": [("_TEXT",0x45d800,187,9)],
@@ -131,6 +132,10 @@ def relocate(mod, bases, db, img, tu):
             else:
                 require(method & 3 == 0, "unsupported target method")
             add &= 0xffffffff
+            if (bases[i]+k==object_data.MSG_STORE and name=="_msg" and method==6
+                    and bases.get(d)==0x57ec90 and add==0xffffffff
+                    and object_data.message_store(img,tu,mod,d)):
+                add = -1
             require(d in bases and add < mod.segments[d].size, "unplaced local target")
             target = bases[d]+add
         site = bases[i]+k
@@ -312,9 +317,14 @@ def game_object(tu, state, objects, strict, funcs, groups, paths, padding, img, 
         else:
             require(initialized(mod,i), "uncovered or overlapping bytes")
         extent(img,va,va+seg.size,contents[i],sites[i])
+        anchors = entry.get("data",{}).get(seg.name,{}).get("sites",[])
+        if tu==object_data.MESSAGE and seg.name=="_BSS":
+            anchors = [p for p in anchors if img.u32_va(int(p,16))==va]
+            require(anchors==sorted(f"{p:08x}" for p in object_data.MSG_STARTS),
+                    "missing direct message anchors")
         parts.append(dict(segment=seg.name,va=va,size=seg.size,alignment=alignment(seg),
                           fill_before=fills[i],highlow=sites[i],sha256=sha256_bytes(contents[i]),
-                          data_anchors=entry.get("data",{}).get(seg.name,{}).get("sites",[])))
+                          data_anchors=anchors))
     return dict(contributions=parts,fixups=len(mod.fixups),functions=len(vs),
                 object_sha256=sha256_bytes(raw),**witnesses)
 
@@ -523,6 +533,78 @@ def const2(img,objects,state,heads=None):
                 link_base=base,sha256=sha256_bytes(p.read_va(base,60)))
 
 
+def message_bindings(img, state, strict, objects, groups, db):
+    """Re-prove the confirmed names at message.c's new BSS and its outgoing boundary.
+
+    No D39 witness credit. Require the exact three single-PUBLIC contributions,
+    their complete reader sets, independent peers and both bounding placements.
+    """
+    units = ["mem","memblock","message","optdispl","opthelp","options"]
+    start = list(groups).index("mem")
+    require(list(groups)[start:start+len(units)]==units and
+            all(v in strict for n in units for v in groups[n]), "incomplete message neighbors")
+    def record(tu):
+        return state["tus"][tu].get("data",{}).get("_BSS",{})
+    left,right = record("src/main/mem.c"),record("src/main/options.c")
+    require((left.get("va"),left.get("size"),right.get("va"))==("0057ec48",72,"0057ed40")
+            and object_data.check_bss_layout(img,objects["src/main/options.c"][0],0x57ed40,right["size"])==16
+            and not any(s and s.name=="_BSS" and s.size for s in objects["src/main/memblock.c"][0].segments),
+            "changed message bounds")
+    # The producer and consumer are pinned separately. A byte load in help
+    # suffices to locate the word, only the dword store establishes its width.
+    require(img.read_va(0x425962,2)==b"\x89\x15" and img.read_va(0x425b1c,2)==b"\x8b\x15"
+            and img.read_va(0x425e9b,1)==b"\xa3" and img.read_va(0x425eaf,1)==b"\xa0",
+            "changed menu operations")
+    fields = object_data.bss_fields(objects,strict.rows,db)
+    used = [(p["va"],p["va"]+p["size"],p["member"]) for p in state["runtime-library"]["placements"]
+            if p["segment"]=="_BSS"]
+    consumers,peers = {},{}
+    cursor = int(left["va"],16)+left["size"]
+    for tu,name,base,size,a,counts in (
+            (object_data.MESSAGE,"_msg",0x57ec90,144,4,{0x425400:6,0x425474:48,0x42587c:4}),
+            ("src/main/optdispl.c","_display_row",0x57ed20,4,16,{0x425940:1,0x425b08:13}),
+            ("src/main/opthelp.c","_previous_mode",0x57ed30,4,16,{0x425e70:1,0x425eac:1})):
+        m,rec,refs = objects[tu][0],record(tu),fields[tu]
+        require(db.get(name)==base and db.status.get(name)=="confirmed" and db.kinds.get(name)=="data"
+                and symbols.scoped(tu,name) not in db and
+                [(u,x,mm.segments[i].name) for u,(mm,_) in objects.items()
+                 for n,i,x,l in mm.publics if n==name and not l]==[(tu,0,"_BSS")]
+                and [(n,x,l) for n,i,x,l in m.publics if m.segments[i].name=="_BSS"]==[(name,0,False)],
+                "unconfirmed message boundary symbol "+name)
+        sites = sorted(p for p in img.reloc_sites() if base<=img.u32_va(p)<base+size
+                       or (tu==object_data.MESSAGE and p==object_data.MSG_STORE))
+        require(rec==dict(va=f"{base:08x}",section=".bss",size=size,sites=[f"{p:08x}" for p in sites])
+                and sorted(f["site"] for f in refs)==sites and len(refs)==sum(counts.values())
+                and all(not f["external"] and f["symbol"]==name and f["start"]==0 for f in refs)
+                and object_data.bss_shape(img,m,rec,used)==a, "incomplete message boundary "+name)
+        object_data.bss_agreement(img,m,rec,refs,tu)
+        fill(img,cursor,base,a)
+        extent(img,base,base+size,bytes(size))
+        cursor = base+size
+        for v,count in counts.items():
+            other = [f for f in refs if f["reader"]!=v and f["offset"]>=0]
+            require(sum(f["reader"]==v for f in refs)==count
+                    and {img.u32_va(f["site"])-f["offset"] for f in other}=={base}
+                    and strict.rows[v][0]==tu and v in strict.pending, "missing independent peer "+name)
+            deps = [d for d in strict.rows[v][1]["dependencies"] if d["source"]=="object-bss"]
+            require(deps and all(d["name"]=="segment:_BSS" and d["va"]==base for d in deps),
+                    "unexpected message boundary dependency")
+            consumers[v] = name
+            peer = min(other,key=lambda f:(f["offset"]!=0,f["site"]))
+            peers[f"{v:08x}"] = dict(symbol=name,site=f"{peer['site']:08x}",offset=peer["offset"])
+    fill(img,cursor,int(right["va"],16),16)
+    # Restore only these seven previously confirmed bindings. Other obligations
+    # still block the normal pending-binding check, before D37 or D39 runs.
+    for v,name in consumers.items():
+        row = strict.rows[v][1]
+        row["dependencies"] = [dict(d,name=name,source="D32") if d["source"]=="object-bss" else d
+                               for d in row["dependencies"]]
+        if not any(d["source"]=="hypothesis" for d in row["dependencies"]):
+            strict.pending.remove(v)
+            row["closure"] = "closed"
+    return peers
+
+
 def audit(state,funcs,strict,objects,catalog):
     img = pe.load()
     db = symbols.bindings(img,funcs,state,catalog=catalog)
@@ -532,10 +614,15 @@ def audit(state,funcs,strict,objects,catalog):
             and paths.keys()<=groups.keys(), "incomplete replay or ambiguous TU")
     padding = {(int(s["va"],16),int(s["end"],16)) for s in load_json(funcmap.SNAPSHOT)["spans"]
                if s["kind"]=="padding" and "owner" not in s}
+    if object_data.MESSAGE in objects and object_data.MESSAGE in REVIEWED:
+        peers = message_bindings(img,state,strict,objects,groups,db)
     passed,blocked,segments = {},{},{}
     for tu in sorted(objects):
         try:
             passed[tu] = game_object(tu,state,objects,strict,funcs,groups,paths,padding,img,db)
+            if tu==object_data.MESSAGE and tu in REVIEWED:
+                part, = [p for p in passed[tu]["contributions"] if p["segment"]=="_BSS"]
+                part["binding_peers"] = peers
         except Unresolved as exc:
             blocked[tu] = str(exc)
     try:

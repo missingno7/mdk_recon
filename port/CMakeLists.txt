@@ -176,6 +176,8 @@ endif()
 if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
     # GCC diagnoses a deliberate zero-byte PC memset and fixed-width model names.
     set_source_files_properties(../src/main/keys.c PROPERTIES COMPILE_OPTIONS -Wno-memset-transposed-args)
+    # mem.c keeps an unread word of the original storage layout (unknown_after_heap).
+    set_source_files_properties(../src/main/mem.c PROPERTIES COMPILE_OPTIONS -Wno-unused-variable)
     set_source_files_properties(../src/share/allocenm.c PROPERTIES COMPILE_OPTIONS -Wno-stringop-truncation)
     # Number keys 6-0 fail the npickups check before indexing the five slots.
     set_source_files_properties(../src/main/tr_pick.c PROPERTIES COMPILE_OPTIONS -Wno-array-bounds)
