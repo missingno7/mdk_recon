@@ -26,6 +26,10 @@ void mdk_video_option(const char *name, const char *value)
         valid = value[0] >= '0' && value[0] <= '9' && w > 0 && w <= 16384 && h > 0;
         video.width = valid ? (int)w : defaults.width;
         video.height = valid ? h : defaults.height;
+    } else if (!strcmp(name, "ui_filter")) {
+        valid = !strcmp(value, "sharp") || !strcmp(value, "linear") || !strcmp(value, "nearest");
+        video.ui_filter = !strcmp(value, "nearest") ? UI_NEAREST :
+                          !strcmp(value, "linear") ? UI_LINEAR : defaults.ui_filter;
     } else if (!strcmp(name, "vsync")) {
         valid = !strcmp(value, "off") || !strcmp(value, "adaptive") || !strcmp(value, "on");
         video.vsync = !strcmp(value, "off") ? 0 : !strcmp(value, "adaptive") ? -1 : defaults.vsync;

@@ -54,6 +54,15 @@ static void test_video_options(void)
     VideoOptions saved = video;
     assert(video.enhanced && video.full_size && video.linear && !video.depth);
     assert(video.width == 1280 && video.height == 960 && video.scale == 100);
+    assert(video.ui_filter == UI_SHARP);
+    mdk_video_option("ui_filter", "linear");
+    assert(video.ui_filter == UI_LINEAR);
+    mdk_video_option("ui_filter", "nearest");
+    assert(video.ui_filter == UI_NEAREST);
+    mdk_video_option("ui_filter", "sharp");
+    assert(video.ui_filter == UI_SHARP);
+    mdk_video_option("ui_filter", "unknown");
+    assert(video.ui_filter == UI_SHARP);
     mdk_video_option("renderer", "original");
     mdk_video_option("texture_filter", "nearest");
     mdk_video_option("texture_size", "game");

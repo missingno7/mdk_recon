@@ -6,6 +6,9 @@ void screen_plot(int, int, int);
 /* Mac traceback gfx_line_fade__Fiiiiii, PC entry 00416d00. */
 void gfx_line_fade(int shade1, int shade2, int x1, int y1, int x2, int y2)
 {
+#ifdef MDK_NATIVE
+    if (native2d_line(shade1, shade2, x1, y1, x2, y2)) return;
+#endif
     int width, height;
     int straight_error;
     int diagonal_error, error;

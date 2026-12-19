@@ -1,4 +1,4 @@
-add_library(mdk-platform STATIC platform.c platform.h video_options.c gl.c gl.h gl_scene.c gl_api.h)
+add_library(mdk-platform STATIC platform.c platform.h video_options.c gl.c gl.h gl_scene.c gl_api.h draw2d.c)
 target_link_libraries(mdk-platform PUBLIC mdk-headers mdk-core SDL3::SDL3-shared)
 if(UNIX)
     target_link_libraries(mdk-platform PRIVATE m)

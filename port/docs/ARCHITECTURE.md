@@ -1,6 +1,7 @@
 # Native build architecture
 
 CMake consumes the same C files as the matching reconstruction. It lists 87 paths under `../src` explicitly.
+Nine drawing units carry guarded native calls. See the [conditional inventory](DECISIONS.md#conditional-inventory).
 The reconstruction owns game rules, mode transitions, AI, scripts, physics, collision, camera, animation,
 CPU scene preparation, sorting, clipping and submission order. Keep algorithms, expressions, execution
 order, names and data relationships in those units. A change to shared source must independently pass
@@ -59,25 +60,57 @@ clip w to z. This gives perspective-correct UV and colour interpolation with a 0
 scale. The scissor follows the 600 by 360 view at the current video offset, including shake.
 Presentation resolves MSAA at the target size before scaling into the window. Captures read the
 back buffer before swap and reverse its rows. CPU-only frames go straight to the letterboxed
-viewport. Texture slots own both SDL images and GL images. Palette changes evict both copies.
+viewport. 3D material slots own an image for the active renderer. Changes to the material palette
+evict those images.
 The GL upload uses the full indexed source when requested. It propagates neighbouring RGB into
 transparent texels before generating mipmaps and discards filtered samples with alpha below 0.5.
 
-### CPU drawing between 3D calls
+### Ordered 2D drawing
 
-Enhanced mode keeps the SDL software scene running so pixel reads, box shading and save thumbnails
-still see the game's frame. The first GPU draw takes the current CPU image as its background.
-On the first subsequent pixel access the platform flushes SDL, moves every pixel to a neighbouring
-RGB565 value outside the current palette and snapshots that surface. Sprites and text write palette
-colours, so each of their writes differs from the snapshot even when it repeats the scene's colour.
-Before more geometry or presentation, it draws the queued triangles and composites the pixels
-that changed. Unchanged pixels have transparent black in this premultiplied overlay. Multiple
-locks can share one snapshot until the next draw. Unchanged pixels get their value back. Known
-complete repaints discard the previous scene. A non-palette write (box shading) that lands exactly on
-the marked value still reads as untouched. The view's edge pixels in the background copy the pixels
-just outside, so linear scaling draws no line around the 3D view.
-Set `MDK_RENDER_STATS=1` to time snapshot, comparison and CPU image submission per presented
-3D frame. This excludes the software rasterizer and GPU execution time.
+The calls declared in `include/native2d.h` return false without a GL context. This includes
+the original renderer, dummy video and GL startup failure. In enhanced mode they hand the
+primitive to `platform/draw2d.c` before the shared code can lock or plot. The text hooks run
+after font setup and rejoin the common highlight code. The profile graph keeps its timer reset.
+
+`gl_scene.c` reserves triangle vertices in the same list for both kinds of draw. Each 2D quad
+identifies its image and source rectangle in texels. `place` adds the current view offset to
+floating-point positions. The common projection maps the 640 by 480 virtual screen to the 4:3
+target. The view scissor clips sprites. Scaled blits also intersect the camera rectangle and
+adjust their source coordinates. Only contiguous draws with matching shader mode, texture,
+depth and blending state can merge. 2D bypasses depth and preserves the 3D depth buffer.
+A sprite between two meshes stays between them, even across a flush.
+
+The image cache holds up to 512 entries. It keys on source address, dimensions and format.
+Every lookup checks the current encoded bytes or visible rows against an owned copy. A stream
+walk finds the current extent before comparison so shorter data at a recycled address is safe.
+Decoding into R8 happens on a miss. Three R8 atlases hold the fixed, small and large fonts.
+Each requested glyph has its own content check and transparent gutter. Replacement flushes
+queued references before deleting the old texture. Closing the context discards all cache state.
+
+Palette writes update an 8-bit-per-channel table with the same brightness rules as the PC
+remap. A change flushes older draws before updating the 256 by 1 RGB8 texture on unit 1.
+Sprites and glyphs survive palette changes. The shader looks up each neighbour before mixing
+premultiplied colours. A keyed texel contributes zero RGB and zero alpha. Opaque pictures
+can use entry zero, and the sniper scan stores skip coverage separately from literal indices.
+Sharp bilinear limits each transition to about one output pixel using the source-coordinate
+derivatives. Linear and nearest sampling are available through `ui_filter`.
+
+### CPU layers and reads
+
+Only the original renderer creates an SDL software scene. Enhanced mode retains the RGB565
+surface for movie and bitmap presentation, freefall intro backgrounds and landscape, wrapped
+sky rows, tunnel blits, scope backing and clears. The first draw uploads the CPU background
+if it has been touched. CPU-only presentations can bypass the scene target. A CPU access
+between draws still snapshots and marks the frame outside the palette. The next draw or
+presentation flushes queued commands and blends only changed pixels. Converted calls never
+request that access. `MDK_RENDER_STATS=1` reports these overlays and CPU time spent preparing
+and submitting CPU layers per presented 3D scene. It excludes GPU execution and ordinary
+drawing commands.
+
+The offscreen image survives swap. A save request flushes pending draws, resolves MSAA if
+needed, crops the central 512 by 360 of the current view, flips it and scales it to 64 by 45
+by framebuffer blit. The port reads those samples in RGB565 for the existing save-palette
+search. The original path and CPU-only frames retain the surface reader.
 
 Tunnel surfaces and the movie decoder use in-memory buffers. Audio mixing uses an SDL stream.
 Completion callbacks run on the game thread. The launcher reads its `name=value` settings from

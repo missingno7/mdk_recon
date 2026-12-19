@@ -47,8 +47,9 @@ static void submit(struct Vertex *vertices, TexUV *uv, RenderColor *colors, int 
         else if (material >= 0 && materials.active_textures && materials.active_textures[material])
             slot = materials.active_textures[material]->texture;
     }
-    SDL_Texture *image = texture_image(slot);
-    SDL_FColor flat = image ? (SDL_FColor){1, 1, 1, 1} : diffuse(material);
+    SDL_Texture *image = gl_enabled ? NULL : texture_image(slot);
+    unsigned texture = gl_enabled ? texture_gl_image(slot) : 0;
+    SDL_FColor flat = image || texture ? (SDL_FColor){1, 1, 1, 1} : diffuse(material);
     SDL_Vertex triangle[3] = {0};
     float depth[3] = {0};
     bool blend = colors || flat.a < 1 || (material <= -1024 && material >= -1412);
@@ -60,7 +61,7 @@ static void submit(struct Vertex *vertices, TexUV *uv, RenderColor *colors, int 
         if (colors) {
             RenderColor c = colors[(renderer_options & 2) ? i : 0];
             out->color = (SDL_FColor){c.r / 255.0f, c.g / 255.0f, c.b / 255.0f, c.a / 255.0f};
-        } else if (image) {
+        } else if (image || texture) {
             if (sky) {
                 out->tex_coord.x = (backdrop_origin_x + v->x) * slot->inv_width;
                 out->tex_coord.y = (material * 8 + 8360 - backdrop_origin_y + (int)v->y) * slot->inv_height;
@@ -73,19 +74,21 @@ static void submit(struct Vertex *vertices, TexUV *uv, RenderColor *colors, int 
         if (gl_enabled)
             depth[SDL_min(i, 2)] = projected ? v->position[2] : 1;
         if (i >= 2) {
-            if (gl_enabled)
-                gl_triangle(triangle, depth, texture_gl_image(slot), sky, blend, projected);
+            if (gl_enabled) {
+                gl_triangle(triangle, depth, texture, sky, blend, projected);
+            } else {
 #if !SDL_VERSION_ATLEAST(3, 4, 0)
-            SDL_Vertex clipped[3];
-            for (int j = 0; j < 3; ++j) {
-                clipped[j] = triangle[j];
-                clipped[j].tex_coord.x = SDL_clamp(clipped[j].tex_coord.x, 0.0f, 1.0f);
-                clipped[j].tex_coord.y = SDL_clamp(clipped[j].tex_coord.y, 0.0f, 1.0f);
-            }
-            SDL_RenderGeometry(scene_renderer, image, clipped, 3, NULL, 0);
+                SDL_Vertex clipped[3];
+                for (int j = 0; j < 3; ++j) {
+                    clipped[j] = triangle[j];
+                    clipped[j].tex_coord.x = SDL_clamp(clipped[j].tex_coord.x, 0.0f, 1.0f);
+                    clipped[j].tex_coord.y = SDL_clamp(clipped[j].tex_coord.y, 0.0f, 1.0f);
+                }
+                SDL_RenderGeometry(scene_renderer, image, clipped, 3, NULL, 0);
 #else
-            SDL_RenderGeometry(scene_renderer, image, triangle, 3, NULL, 0);
+                SDL_RenderGeometry(scene_renderer, image, triangle, 3, NULL, 0);
 #endif
+            }
             triangle[1] = triangle[2];
             depth[1] = depth[2];
         }
@@ -134,8 +137,11 @@ void d3d_submit_colored_fan(struct Vertex *vertices, RenderColor *colors, int ma
 void d3d_submit_line(struct Vertex *a, struct Vertex *b, int material_a, int material_b)
 {
     SDL_FColor ca = diffuse(material_a), cb = diffuse(material_b);
-    if (gl_enabled && material_a != -1028 && material_b != -1028)
-        gl_line(a, b, ca, cb, material_a == material_b);
+    if (gl_enabled) {
+        if (material_a != -1028 && material_b != -1028)
+            gl_line(a, b, ca, cb, material_a == material_b);
+        return;
+    }
     float dx = b->x - a->x, dy = b->y - a->y;
     int steps = (int)ceilf(SDL_max(fabsf(dx), fabsf(dy)));
     if (!steps || material_a == material_b) {

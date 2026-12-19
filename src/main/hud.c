@@ -228,6 +228,9 @@ static void draw_updatetimer2(float ang1, float ang2)
 
 static void draw_blit_m(unsigned char *src, int *size, int *pos, int *destsize, unsigned char col)
 {
+#ifdef MDK_NATIVE
+    if (native2d_hud(src, size, pos, destsize, col)) return;
+#endif
     int x, y, pitch;
     unsigned short *dest, *screen;
     lockFrame(&screen, &pitch);

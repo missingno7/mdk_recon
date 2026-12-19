@@ -24,6 +24,8 @@
     X(Scissor, PFNGLSCISSORPROC) \
     X(GenTextures, PFNGLGENTEXTURESPROC) \
     X(DeleteTextures, PFNGLDELETETEXTURESPROC) \
+    X(ActiveTexture, PFNGLACTIVETEXTUREPROC) \
+    X(PixelStorei, PFNGLPIXELSTOREIPROC) \
     X(BindTexture, PFNGLBINDTEXTUREPROC) \
     X(TexParameteri, PFNGLTEXPARAMETERIPROC) \
     X(TexParameterf, PFNGLTEXPARAMETERFPROC) \
@@ -74,6 +76,13 @@ extern GLFunctions gl;
 bool gl_scene_init(void);
 void gl_flush(void);
 void gl_draw_screen(GLuint texture);
-void gl_prepare_draw(void);
+void gl_prepare_draw(bool scene);
+
+/* The first three modes are also used by the scene and CPU layer shaders. */
+enum DrawMode { FLAT, MATERIAL, CPU_IMAGE, INDEXED, MONO, PALETTE_COLOR, TINT };
+void gl_quad(enum DrawMode mode, GLuint texture, SDL_FRect rect, SDL_FRect source, SDL_FColor color);
+void gl_fade_line(int shade1, int shade2, int x1, int y1, int x2, int y2);
+void draw2d_reset(void);
+void draw2d_palette(int start, int count, const byte *rgb, bool brighten);
 
 #endif

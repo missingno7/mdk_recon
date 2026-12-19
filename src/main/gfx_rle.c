@@ -36,6 +36,9 @@ enum { RUN_REPEAT = 0x80, RUN_LINE_END = 0xfe, RUN_END = 0xff };
 
 void rle_blit(int x, int y, const RleSize *size, const byte *runs)
 {
+#ifdef MDK_NATIVE
+    if (native2d_rle(x, y, size->width, size->height, runs, 0, 0)) return;
+#endif
     int pitch;
     unsigned short *pixels, *row, *dest;
     int code, count, colour, column, room, pixel;
@@ -283,12 +286,18 @@ void rle_blit(int x, int y, const RleSize *size, const byte *runs)
 
 void rle_blit_indexed(int x, int y, const RleSize *size, const byte *runs)
 {
+#ifdef MDK_NATIVE
+    if (native2d_rle(x, y, size->width, size->height, runs, 1, 0)) return;
+#endif
     BLIT_MIRRORED_ROWS(1)
 }
 
 /* Vertical mirror walks screen rows backwards while the stream stays forward. */
 void rle_blit_flipped(int x, int y, const RleSize *size, const byte *runs)
 {
+#ifdef MDK_NATIVE
+    if (native2d_rle(x, y, size->width, size->height, runs, 0, 1)) return;
+#endif
     byte *row, *dest;
     int code, count, colour, column, room;
 
@@ -450,5 +459,8 @@ void rle_blit_flipped(int x, int y, const RleSize *size, const byte *runs)
 
 void rle_blit_indexed_flipped(int x, int y, const RleSize *size, const byte *runs)
 {
+#ifdef MDK_NATIVE
+    if (native2d_rle(x, y, size->width, size->height, runs, 1, 1)) return;
+#endif
     BLIT_MIRRORED_ROWS(-1)
 }

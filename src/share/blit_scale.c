@@ -9,6 +9,9 @@
 
 void blit_scaled_to_frame(const BLIT *blit)
 {
+#ifdef MDK_NATIVE
+    if (native2d_scaled(blit)) return;
+#endif
     BLITPASS run;
     int pitch;
     unsigned short *frame;

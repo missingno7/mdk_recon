@@ -7,7 +7,10 @@
 
 enum { MDK_SCREEN_WIDTH = 640, MDK_SCREEN_HEIGHT = 480 };
 
+enum UiFilter { UI_SHARP, UI_LINEAR, UI_NEAREST };
+
 typedef struct {
+    enum UiFilter ui_filter;
     bool enhanced, linear, depth, full_size, fullscreen;
     int scale, samples, anisotropy, vsync, width, height;
 } VideoOptions;

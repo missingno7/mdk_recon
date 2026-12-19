@@ -1,4 +1,5 @@
-#include "backend.h"
+#include "gl.h"
+#include "gl_api.h"
 #include "config.h"
 
 RGBQUAD palette_rgb[256];
@@ -20,6 +21,7 @@ void store_palette(int start, int count, byte *source)
     unsigned short *remap;
     int i;
 
+    draw2d_palette(start, count, source, false);
     entry = palette_rgb;
     entry += start;
     remap = palette_remap;
@@ -60,6 +62,7 @@ void write_palette(int start, int count, byte *source)
 {
     store_palette(start, count, source);
     if (config.brightness) {
+        draw2d_palette(start, count, source, true);
         for (int i = 0; i < count; ++i, source += 3) {
             unsigned rgb = pack_rgb888(source[0], source[1], source[2]);
             palette_remap[start + i] = pack_color((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb);
@@ -78,6 +81,7 @@ void set_palette_range(int start, int count, byte *source)
     int i;
     RGBQUAD *entry = palette_rgb + start;
     unsigned short *remap = palette_remap + start;
+    draw2d_palette(start, count, source, false);
 
     for (i = 0; i < count; i++) {
         *remap = pack_color(source[0], source[1], source[2]);

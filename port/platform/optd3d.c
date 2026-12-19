@@ -1,4 +1,4 @@
-#include "render.h"
+#include "gl.h"
 #include "menu.h"
 #include "mdkmem.h"
 #include "xform3d.h"
@@ -165,7 +165,8 @@ void update_d3d_options(void)
             renderer_options ^= OPT_SMOOTH_STREAM;
             break;
         case 5:
-            renderer_options ^= OPT_KURT_TEXTURE;
+            if (!gl_enabled)
+                renderer_options ^= OPT_KURT_TEXTURE;
             break;
         case 8:
             LEAVE_D3D_OPTIONS();
@@ -215,7 +216,7 @@ void update_d3d_options(void)
                             renderer_options & (1u << row), 0);
             break;
         case 5:
-            draw_d3d_option(row, d3d_selected_option == row, renderer_options & OPT_KURT_TEXTURE, 0);
+            draw_d3d_option(row, d3d_selected_option == row, renderer_options & OPT_KURT_TEXTURE, gl_enabled);
             break;
         case 6:
             draw_d3d_option(row, d3d_selected_option == row, renderer_options & OPT_SCREEN_FADES,

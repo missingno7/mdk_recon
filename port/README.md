@@ -42,8 +42,9 @@ directory to isolate a test profile. Keep it outside the game data.
 ## Video
 
 The enhanced renderer uses OpenGL 3.3 core through SDL3. It renders 3D at the drawable resolution
-with perspective-correct textures and colours. The game still draws the HUD, text, menus and many
-sprites at 640 by 480. Both renderers center the 4:3 picture and leave black bars where needed.
+with perspective-correct textures and colours. Sprites, the HUD and text share that resolution.
+Movies and some backgrounds still use the 640 by 480 CPU frame. Both renderers center the 4:3
+picture and leave black bars where needed.
 If OpenGL cannot start, the port prints a diagnostic and selects the original SDL software renderer.
 
 Alt+Enter switches between a window and fullscreen. In menus the game's pointer follows the
@@ -64,11 +65,12 @@ are equivalent. Invalid values produce a warning and restore that option's defau
 | `render_scale` | `100` | Integer percent of the 4:3 drawable area on each axis, 1–400, subject to GPU limits |
 | `msaa` | `0` | 0, 2, 4 or 8 samples, limited by the GPU |
 | `texture_filter` | `linear` | `linear` uses trilinear filtering on 3D and linear scaling on CPU images. `nearest` uses point sampling |
+| `ui_filter` | `sharp` | `sharp` uses sharp bilinear scaling for indexed 2D images and text. `linear` smooths the full image and `nearest` uses the closest texel |
 | `anisotropy` | `8` | 1–16 for linear filtering, limited to hardware support. 1 disables it |
 | `texture_size` | `full` | `full` uses the source dimensions. `game` follows the game's Direct3D size limit |
 | `depth` | `off` | `off` preserves draw order. `on` also tests depth and can change overlapping effects |
 
-The last six options apply to enhanced rendering. The original renderer keeps the filtering and
+The last seven options apply to enhanced rendering. The original renderer keeps the filtering and
 texture size from the in-game Direct3D options.
 
 ```powershell

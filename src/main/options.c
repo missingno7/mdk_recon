@@ -45,9 +45,6 @@ void options_openflic(char *path);
 
 
 
-
-
-
 void free_gif_pict(void);
 void intro_playmate(void);
 void options_runintro2(void);
@@ -460,6 +457,9 @@ void unrle_pic(unsigned char *src)
     unsigned short *dest;
     signed char run;
     int color;
+#ifdef MDK_NATIVE
+    if (native2d_intro(src)) return;
+#endif
     lockFrame(&dest, &pitch);
     pitch >>= 1;
     for (;;) {

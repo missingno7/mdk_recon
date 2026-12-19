@@ -7,6 +7,9 @@
 
 void gf_rect(int color, int left, int top, int right, int bottom)
 {
+#ifdef MDK_NATIVE
+    if (native2d_rect(color, left, top, right, bottom, 0)) return;
+#endif
     int height, width, pitch;
     unsigned short *pixels, *row;
 
@@ -29,6 +32,9 @@ void gf_rect(int color, int left, int top, int right, int bottom)
 
 void gf_fillrect(int color, int left, int top, int right, int bottom)
 {
+#ifdef MDK_NATIVE
+    if (native2d_rect(color, left, top, right, bottom, 1)) return;
+#endif
     unsigned short *pixels, *row;
     int pitch, width, height;
 
@@ -46,10 +52,16 @@ void gf_fillrect(int color, int left, int top, int right, int bottom)
 
 void draw_disabled_box(unsigned char *luts, int x, int y, int width, int height)
 {
+#ifdef MDK_NATIVE
+    if (native2d_disabled(luts, x, y, width, height)) return;
+#endif
 }
 
 void gf_copyrect(int x, int y, int width, int height, byte *picture)
 {
+#ifdef MDK_NATIVE
+    if (native2d_picture(x, y, width, height, picture)) return;
+#endif
     unsigned short *pixels, *row;
     unsigned short *base;
     int pitch, count;

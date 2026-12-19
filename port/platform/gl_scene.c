@@ -11,6 +11,7 @@ typedef struct {
 
 typedef struct {
     GLuint texture;
+    enum DrawMode mode;
     bool test, write, blend;
     int first, count;
 } Draw;
@@ -42,12 +43,49 @@ static const char vertex_shader[] =
 static const char fragment_shader[] =
     "#version 330 core\n"
     "uniform sampler2D image;\n"
+    "uniform sampler2D palette;\n"
     "uniform int mode;\n"
+    "uniform int uiFilter;\n"
     "in vec2 texcoord;\n"
     "in vec4 diffuse;\n"
     "out vec4 pixel;\n"
+    "\n"
+    "vec4 lookup(int i) {\n"
+    "    return vec4(texelFetch(palette, ivec2(i, 0), 0).rgb, 1);\n"
+    "}\n"
+    "\n"
+    "// Resolve each neighbour before interpolation. Skips contribute neither RGB nor alpha.\n"
+    "vec4 sampleIndex(ivec2 p) {\n"
+    "    ivec2 size = textureSize(image, 0);\n"
+    "    if (diffuse.g < -1.5) {\n"
+    "        size.y /= 2;\n"
+    "        p = clamp(p, ivec2(0), size - 1);\n"
+    "        if (texelFetch(image, p + ivec2(0, size.y), 0).r == 0.0) return vec4(0);\n"
+    "    } else p = clamp(p, ivec2(0), size - 1);\n"
+    "    int i = int(texelFetch(image, p, 0).r * 255.0 + 0.5);\n"
+    "    if (abs(float(i) - diffuse.g) < 0.5) return vec4(0);\n"
+    "    return lookup(mode == 4 ? int(diffuse.r + 0.5) : i);\n"
+    "}\n"
+    "\n"
+    "vec4 indexed() {\n"
+    "    vec2 p = texcoord;\n"
+    "    if (uiFilter == 2) return sampleIndex(ivec2(floor(p)));\n"
+    "    if (uiFilter == 0) {\n"
+    "        vec2 scale = max(vec2(1), 1.0 / fwidth(p));\n"
+    "        // Blend only within half an output pixel of a source texel boundary.\n"
+    "        vec2 edge = floor(p + 0.5);\n"
+    "        p = edge + clamp((p - edge) * scale, -0.5, 0.5);\n"
+    "    }\n"
+    "    ivec2 a = ivec2(floor(p - 0.5));\n"
+    "    vec2 t = fract(p - 0.5);\n"
+    "    return mix(mix(sampleIndex(a), sampleIndex(a + ivec2(1,0)), t.x),\n"
+    "               mix(sampleIndex(a + ivec2(0,1)), sampleIndex(a + ivec2(1)), t.x), t.y);\n"
+    "}\n"
+    "\n"
     "void main() {\n"
-    "    if (mode == 0) pixel = diffuse;\n"
+    "    if (mode == 3 || mode == 4) pixel = indexed();\n"
+    "    else if (mode == 5) pixel = lookup(int(diffuse.r) & 255);\n"
+    "    else if (mode == 0 || mode == 6) pixel = diffuse;\n"
     "    else {\n"
     "        pixel = texture(image, texcoord);\n"
     "        if (mode == 1) {\n"
@@ -92,6 +130,8 @@ bool gl_scene_init(void)
     }
     gl.UseProgram(program);
     mode = gl.GetUniformLocation(program, "mode");
+    gl.Uniform1i(gl.GetUniformLocation(program, "palette"), 1);
+    gl.Uniform1i(gl.GetUniformLocation(program, "uiFilter"), video.ui_filter);
     GLuint vao, vbo;
     gl.GenVertexArrays(1, &vao);
     gl.BindVertexArray(vao);
@@ -125,7 +165,7 @@ void gl_draw_screen(GLuint texture)
     gl.Enable(GL_BLEND);
     gl.BlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
     gl.BindTexture(GL_TEXTURE_2D, texture);
-    gl.Uniform1i(mode, 2);
+    gl.Uniform1i(mode, CPU_IMAGE);
     gl.BufferData(GL_ARRAY_BUFFER, sizeof quad, quad, GL_STREAM_DRAW);
     gl.DrawArrays(GL_TRIANGLE_STRIP, 0, 4);
 }
@@ -135,32 +175,70 @@ void gl_flush(void)
     if (!vertex_count)
         return;
     gl.BufferData(GL_ARRAY_BUFFER, vertex_count * sizeof *vertices, vertices, GL_STREAM_DRAW);
-    gl.BlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     for (int i = 0; i < draw_count; ++i) {
         const Draw *d = draws + i;
         (d->test ? gl.Enable : gl.Disable)(GL_DEPTH_TEST);
         gl.DepthMask(d->write);
         (d->blend ? gl.Enable : gl.Disable)(GL_BLEND);
-        gl.Uniform1i(mode, d->texture ? 1 : 0);
+        if (d->blend)
+            gl.BlendFunc(d->mode >= INDEXED ? GL_ONE : GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+        gl.Uniform1i(mode, d->mode);
         gl.BindTexture(GL_TEXTURE_2D, d->texture);
         gl.DrawArrays(GL_TRIANGLES, d->first, d->count);
     }
     vertex_count = draw_count = 0;
 }
 
-static SceneVertex *reserve(int count, GLuint texture, bool test, bool write, bool blend)
+static SceneVertex *reserve(int count, enum DrawMode kind, GLuint texture,
+                            bool test, bool write, bool blend)
 {
-    gl_prepare_draw();
+    gl_prepare_draw(kind < INDEXED);
     if (vertex_count + count > (int)SDL_arraysize(vertices) || draw_count == (int)SDL_arraysize(draws))
         gl_flush();
     Draw *prev = draw_count ? &draws[draw_count - 1] : NULL;
-    if (prev && prev->texture == texture && prev->test == test && prev->write == write && prev->blend == blend)
+    if (prev && prev->mode == kind && prev->texture == texture &&
+        prev->test == test && prev->write == write && prev->blend == blend)
         prev->count += count;
     else
-        draws[draw_count++] = (Draw){texture, test, write, blend, vertex_count, count};
+        draws[draw_count++] = (Draw){texture, kind, test, write, blend, vertex_count, count};
     SceneVertex *out = vertices + vertex_count;
     vertex_count += count;
     return out;
+}
+
+/* Keep view placement here for all native 2D vertices. The same projection as
+ * the scene maps the resulting virtual coordinates into the 4:3 target. */
+static SceneVertex place(float x, float y, float u, float v, SDL_FColor color)
+{
+    return (SceneVertex){x + video_left, y + video_top, 1, {u, v}, color};
+}
+
+void gl_quad(enum DrawMode kind, GLuint texture, SDL_FRect r, SDL_FRect src, SDL_FColor color)
+{
+    SceneVertex *v = reserve(6, kind, texture, false, false, true);
+    v[0] = place(r.x, r.y, src.x, src.y, color);
+    v[1] = place(r.x, r.y + r.h, src.x, src.y + src.h, color);
+    v[2] = place(r.x + r.w, r.y, src.x + src.w, src.y, color);
+    v[3] = v[2];
+    v[4] = v[1];
+    v[5] = place(r.x + r.w, r.y + r.h, src.x + src.w, src.y + src.h, color);
+}
+
+/* Shade varies in palette space. Extend both ends by half a logical pixel. */
+void gl_fade_line(int shade1, int shade2, int x1, int y1, int x2, int y2)
+{
+    float dx = x2 - x1, dy = y2 - y1, len = hypotf(dx, dy);
+    float x = len ? 0.5f * dx / len : 0.5f, y = len ? 0.5f * dy / len : 0;
+    float ax = x1 + 0.5f - x, ay = y1 + 0.5f - y;
+    float bx = x2 + 0.5f + x, by = y2 + 0.5f + y;
+    SDL_FColor a = {shade1, 0, 0, 1}, b = {shade2, 0, 0, 1};
+    SceneVertex *v = reserve(6, PALETTE_COLOR, 0, false, false, false);
+    v[0] = place(ax - y, ay + x, 0, 0, a);
+    v[1] = place(ax + y, ay - x, 0, 0, a);
+    v[2] = place(bx - y, by + x, 0, 0, b);
+    v[3] = v[2];
+    v[4] = v[1];
+    v[5] = place(bx + y, by - x, 0, 0, b);
 }
 
 void gl_triangle(const SDL_Vertex triangle[3], const float depth[3], GLuint texture,
@@ -170,7 +248,7 @@ void gl_triangle(const SDL_Vertex triangle[3], const float depth[3], GLuint text
         if (!(depth[i] > 0) || !isfinite(depth[i]))
             projected = false;
     bool test = video.depth && (projected || sky);
-    SceneVertex *v = reserve(3, texture, test, test && !sky && !blend, blend);
+    SceneVertex *v = reserve(3, texture ? MATERIAL : FLAT, texture, test, test && !sky && !blend, blend);
     for (int i = 0; i < 3; ++i) {
         const SDL_Vertex *s = triangle + i;
         float z = sky ? 0 : projected ? SDL_max(0.05f, depth[i]) : 1;
@@ -192,7 +270,7 @@ void gl_line(const struct Vertex *a, const struct Vertex *b, SDL_FColor ca, SDL_
     float x = len ? 0.5f * dx / len : 0.5f, y = len ? 0.5f * dy / len : 0;
     float ax = video_left + a->x + 0.5f - x, ay = video_top + a->y + 0.5f - y;
     float bx = video_left + b->x + 0.5f + x, by = video_top + b->y + 0.5f + y;
-    SceneVertex *v = reserve(6, 0, video.depth && projected, false, ca.a < 1 || cb.a < 1);
+    SceneVertex *v = reserve(6, FLAT, 0, video.depth && projected, false, ca.a < 1 || cb.a < 1);
     v[0] = (SceneVertex){ax - y, ay + x, za, {0,0}, ca};
     v[1] = (SceneVertex){ax + y, ay - x, za, {0,0}, ca};
     v[2] = (SceneVertex){bx - y, by + x, zb, {0,0}, cb};

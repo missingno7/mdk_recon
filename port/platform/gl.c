@@ -1,5 +1,6 @@
 #include "gl.h"
 #include "gl_api.h"
+#include "native2d.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -10,10 +11,12 @@ static GLuint background, overlay;
 static Uint16 *frame;
 static Uint16 snapshot[640 * 480], unmarked[640 * 480], staging[640 * 480];
 static Uint32 changes[640 * 480];
-static bool drawing, cpu_access, clear_depth;
+static bool drawing, cpu_access, clear_depth, scene_drawn;
+static bool cpu_background, have_target;
+static int view_left, view_top;
 static int max_size, samples;
 static bool profile;
-static Uint64 layer_ns, scenes, overlays;
+static Uint64 layer_ns, frame_ns, scenes, overlays, frame_overlays;
 
 typedef struct {
     int w, h;
@@ -68,6 +71,7 @@ static bool allocate_target(int w, int h)
         return false;
     }
     destroy_target(&target);
+    have_target = false;
     target = t;
     return true;
 }
@@ -162,6 +166,8 @@ void gl_close(void)
     if (profile && scenes)
         fprintf(stderr, "mdk: %llu scenes, %llu overlays, CPU layer %.3f ms/scene\n",
                 (unsigned long long)scenes, (unsigned long long)overlays, layer_ns / 1e6 / scenes);
+    draw2d_reset();
+    have_target = cpu_background = scene_drawn = false;
     if (context)
         SDL_GL_DestroyContext(context);
     context = NULL;
@@ -174,12 +180,11 @@ void gl_repaint(void)
     if (drawing)
         gl_flush();
     drawing = cpu_access = false;
+    cpu_background = true;
 }
 
-/* Sprites and text write palette colours. Before the CPU gets the frame,
- * each pixel moves to a neighbouring value outside the palette, so every such
- * write shows as a change, even of the colour already there; otherwise a
- * sprite pixel matching the scene is a hole. Reads see a 1-step change. */
+/* Fallback for CPU writes between draws. Keep palette writes distinct
+ * from the snapshot even if they repeat a background colour. */
 static Uint16 mark[65536];
 
 static void update_marks(void)
@@ -211,6 +216,8 @@ static void update_marks(void)
 void gl_cpu_access(Uint16 *pixels)
 {
     frame = pixels;
+    if (!drawing)
+        cpu_background = true;
     if (drawing && !cpu_access) {
         Uint64 start = profile ? SDL_GetTicksNS() : 0;
         update_marks();
@@ -219,7 +226,7 @@ void gl_cpu_access(Uint16 *pixels)
             snapshot[i] = frame[i] = mark[frame[i]];
         cpu_access = true;
         if (profile)
-            layer_ns += SDL_GetTicksNS() - start;
+            frame_ns += SDL_GetTicksNS() - start;
     }
 }
 
@@ -282,10 +289,10 @@ static void draw_changes(void)
         gl.TexSubImage2D(GL_TEXTURE_2D, 0, 0, 0, 640, 480, GL_BGRA, GL_UNSIGNED_BYTE, changes);
         gl_draw_screen(overlay);
         gl.Enable(GL_SCISSOR_TEST);
-        ++overlays;
+        ++frame_overlays;
     }
     if (profile)
-        layer_ns += SDL_GetTicksNS() - start;
+        frame_ns += SDL_GetTicksNS() - start;
 }
 
 void gl_begin_scene(void)
@@ -293,17 +300,23 @@ void gl_begin_scene(void)
     clear_depth = true;
 }
 
-void gl_prepare_draw(void)
+void gl_prepare_draw(bool scene)
 {
+    scene_drawn |= scene;
     if (!drawing) {
         resize_target(viewport(mdk_window()));
         gl.BindFramebuffer(GL_FRAMEBUFFER, target.scene);
         gl.Viewport(0, 0, target.w, target.h);
         gl.Disable(GL_SCISSOR_TEST);
         Uint64 start = profile ? SDL_GetTicksNS() : 0;
-        draw_background(true);
+        view_left = video_left;
+        view_top = video_top;
+        if (cpu_background || !have_target)
+            draw_background(scene);
+        have_target = true;
+        cpu_background = false;
         if (profile)
-            layer_ns += SDL_GetTicksNS() - start;
+            frame_ns += SDL_GetTicksNS() - start;
         int left = (video_left * target.w + 320) / 640;
         int bottom = ((120 - video_top) * target.h + 240) / 480;
         int right = ((video_left + 600) * target.w + 320) / 640;
@@ -312,10 +325,12 @@ void gl_prepare_draw(void)
         gl.Enable(GL_SCISSOR_TEST);
         drawing = clear_depth = true;
     }
-    if (cpu_access || clear_depth)
+    if (cpu_access || (scene && clear_depth))
         gl_flush();
     if (cpu_access)
         draw_changes();
+    if (!scene)
+        return;
     if (clear_depth && video.depth) {
         gl.DepthMask(GL_TRUE);
         gl.Clear(GL_DEPTH_BUFFER_BIT);
@@ -323,30 +338,63 @@ void gl_prepare_draw(void)
     clear_depth = false;
 }
 
-void gl_compose(void)
+/* Flush and select the single-sample scene as the read framebuffer.
+ * The offscreen image survives swap for thumbnails and incremental draws. */
+static void read_target(void)
 {
-    SDL_Rect r = viewport(mdk_window());
     if (drawing) {
         gl_flush();
         if (cpu_access)
             draw_changes();
     }
     gl.Disable(GL_SCISSOR_TEST);
-    gl.BindFramebuffer(GL_FRAMEBUFFER, 0);
-    gl.Clear(GL_COLOR_BUFFER_BIT);
-    if (drawing) {
-        int w = target.w, h = target.h;
-        gl.BindFramebuffer(GL_READ_FRAMEBUFFER, target.scene);
-        if (target.resolve) {
-            gl.BindFramebuffer(GL_DRAW_FRAMEBUFFER, target.resolve);
-            gl.BlitFramebuffer(0, 0, w, h, 0, 0, w, h, GL_COLOR_BUFFER_BIT, GL_NEAREST);
-            gl.BindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
-            gl.BindFramebuffer(GL_READ_FRAMEBUFFER, target.resolve);
-        }
-        gl.BlitFramebuffer(0, 0, w, h, r.x, r.y, r.x + r.w, r.y + r.h, GL_COLOR_BUFFER_BIT, GL_LINEAR);
+    gl.BindFramebuffer(GL_READ_FRAMEBUFFER, target.scene);
+    if (target.resolve) {
+        gl.BindFramebuffer(GL_DRAW_FRAMEBUFFER, target.resolve);
+        gl.BlitFramebuffer(0, 0, target.w, target.h, 0, 0, target.w, target.h, GL_COLOR_BUFFER_BIT, GL_NEAREST);
+        gl.BindFramebuffer(GL_READ_FRAMEBUFFER, target.resolve);
+    }
+}
+
+int native2d_thumbnail(unsigned short *pixels)
+{
+    if (!gl_enabled || !have_target)
+        return 0;
+    read_target();
+    GLuint thumb;
+    gl.GenFramebuffers(1, &thumb);
+    gl.BindFramebuffer(GL_FRAMEBUFFER, thumb);
+    GLuint color = attachment(GL_COLOR_ATTACHMENT0, GL_RGBA8, 64, 45, 0);
+    gl.BindFramebuffer(GL_READ_FRAMEBUFFER, target.resolve ? target.resolve : target.scene);
+    int left = ((view_left + 44) * target.w + 320) / 640;
+    int right = ((view_left + 556) * target.w + 320) / 640;
+    int bottom = ((120 - view_top) * target.h + 240) / 480;
+    int top = ((480 - view_top) * target.h + 240) / 480;
+    gl.BlitFramebuffer(left, top, right, bottom, 0, 0, 64, 45, GL_COLOR_BUFFER_BIT, GL_LINEAR);
+    gl.BindFramebuffer(GL_READ_FRAMEBUFFER, thumb);
+    gl.ReadPixels(0, 0, 64, 45, GL_RGB, GL_UNSIGNED_SHORT_5_6_5, pixels);
+    gl.BindFramebuffer(GL_FRAMEBUFFER, drawing ? target.scene : 0);
+    if (drawing)
+        gl.Enable(GL_SCISSOR_TEST);
+    gl.DeleteRenderbuffers(1, &color);
+    gl.DeleteFramebuffers(1, &thumb);
+    return 1;
+}
+
+void gl_compose(void)
+{
+    SDL_Rect r = viewport(mdk_window());
+    if (drawing || (!cpu_background && have_target)) {
+        read_target();
+        gl.BindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
+        gl.Clear(GL_COLOR_BUFFER_BIT);
+        gl.BlitFramebuffer(0, 0, target.w, target.h, r.x, r.y, r.x + r.w, r.y + r.h, GL_COLOR_BUFFER_BIT, GL_LINEAR);
         gl.BindFramebuffer(GL_READ_FRAMEBUFFER, 0);
-        ++scenes;
     } else {
+        have_target = false;
+        gl.Disable(GL_SCISSOR_TEST);
+        gl.BindFramebuffer(GL_FRAMEBUFFER, 0);
+        gl.Clear(GL_COLOR_BUFFER_BIT);
         gl.Viewport(r.x, r.y, r.w, r.h);
         draw_background(false);
     }
@@ -357,7 +405,13 @@ void gl_present(void)
     gl_compose();
     capture_presented_frame();
     SDL_GL_SwapWindow(mdk_window());
-    drawing = cpu_access = false;
+    if (scene_drawn) {
+        ++scenes;
+        overlays += frame_overlays;
+        layer_ns += frame_ns;
+    }
+    frame_overlays = frame_ns = 0;
+    drawing = cpu_access = scene_drawn = false;
 }
 
 SDL_Surface *gl_capture(void)

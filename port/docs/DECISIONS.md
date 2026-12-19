@@ -57,7 +57,7 @@ are preserved.
 
 ## Conditional inventory
 
-The table lists the 11 `MDK_NATIVE` sites and one declaration guard in `src/`.
+The first table lists the 11 `MDK_NATIVE` sites and one declaration guard in `src/`.
 Locations refer to this port revision.
 
 | Site under `src/` | Native behaviour |
@@ -74,6 +74,34 @@ Locations refer to this port revision.
 | `main/traverse.c:408` | Select the active texture pointer in the material record |
 | `main/traverse.c:911` | Release the prior arena's decoded BSP when switching overlays |
 | `main/traverse.c:3313` | Release the resident BSP at traversal cleanup |
+
+The native 2D layer adds 17 `MDK_NATIVE` calls at the top of the shared drawing primitives. Each
+hands the primitive's own arguments to the port and returns when the enhanced renderer drew it. The
+original renderer declines, so the CPU code runs unchanged. The three text routines jump to their shared
+highlight code through a label that is also guarded. In `options.c` the call takes the place of three
+of six consecutive blank lines, so later line numbers stay the same. The historical build sees none of
+these lines, and the changed units were republished through the ledger with every function STRICT.
+The profiler bar (`profile_display`) stays on the CPU and reaches the screen through the fallback layer.
+
+| Shared definition | Native call and role |
+|---|---|
+| `main/gfx_rle.c:37` | `native2d_rle` for `rle_blit` |
+| `main/gfx_rle.c:287` | `native2d_rle` for `rle_blit_indexed`, reverse X |
+| `main/gfx_rle.c:296` | `native2d_rle` for `rle_blit_flipped`, reverse Y |
+| `main/gfx_rle.c:460` | `native2d_rle` for `rle_blit_indexed_flipped`, reverse both |
+| `main/gf_text.c:96` | `native2d_char` for `gf_char` |
+| `main/gf_text.c:181` | `native2d_text` for `gf_text_bigleft` |
+| `main/gf_text.c:261` | `native2d_text` for `gf_text_smallleft` |
+| `main/gf_text.c:334` | `native2d_text` for `gf_text_bigleft_zoom` |
+| `main/gfx_rect.c:8` | `native2d_rect` for `gf_rect` |
+| `main/gfx_rect.c:33` | `native2d_rect` for `gf_fillrect` |
+| `main/gfx_rect.c:53` | `native2d_disabled` for `draw_disabled_box` |
+| `main/gfx_rect.c:60` | `native2d_picture` for `gf_copyrect` (linked as `draw_picture`) |
+| `main/gfx_span.c:7` | `native2d_line` for `gfx_line_fade` |
+| `main/draw_scan.c:4` | `native2d_scan` for `draw_scan` |
+| `main/hud.c:229` | `native2d_hud` for `draw_blit_m` |
+| `main/options.c:454` | `native2d_intro` for `unrle_pic` |
+| `share/blit_scale.c:10` | `native2d_scaled` for `blit_scaled_to_frame` |
 
 ## Integration findings
 
@@ -123,8 +151,8 @@ consumers at 16-byte alignment.
 OpenGL 3.3 core provides programmable interpolation, texture sampling and multisample framebuffers
 with only a C compiler, CMake and SDL3 at build time. SDL loads the entry points and the driver
 compiles the embedded GLSL. SDL_GPU would require a separate shader compiler or shipped binaries
-for the supported backends. The port retains the SDL software path for the original look, CPU
-framebuffer reads and machines without a suitable context.
+for the supported backends. The port retains the SDL software path for the original look and
+machines without a suitable context.
 
 Depth testing defaults to off. The game already sorts draws. In a scripted first-level freefall
 at frame 870, enabling depth exposed parts of the player through an explosion. The zoomed scope
@@ -132,12 +160,26 @@ and a view across DANT_1 and CDANT_1 agreed in the two modes. Those checks canno
 all coplanar details or overlapping arenas are safe with a shared depth buffer.
 
 With depth enabled, each new scene clears depth and uses LEQUAL without reordering geometry.
-Resuming after a CPU sprite keeps the scene's depth. Glass, stream colours and lines never
+Resuming after a sprite keeps the scene's depth. Glass, stream colours and lines never
 write depth. The screen-mapped sky tests at the far plane without writing. Direct billboard
 quads, the palette flash, constant-depth spans and menu test overlays bypass depth.
 Single-colour lines also draw in order because the BSP outlines lost segments against
 their own faces in the sniper view.
 Projected models, including freefall explosions, use camera depth.
+
+### Native 2D
+
+Primitive calls keep the source image, placement and draw order available to the backend.
+A single RLE path covers the player, muzzle flashes, target markers, pickups and menu pointer.
+Enhanced mode disables the PC sprite texture switch, which would rebuild a screen-sized
+texture for every sprite. The original renderer keeps its PC setting.
+
+R8 images and a separate RGB8 palette let the backend reuse decoded data through fades.
+An exact byte comparison catches both a newly loaded bank at the same address and the HUD
+timer changing in place. Palette updates and cache eviction respect already queued commands.
+A blended tint uses the demo banner LUT's generating colour and weight before palette
+quantization. The PC banner function itself is empty. The pickup highlight instead uses
+saturating addition, matching the channel order in the PC box loop.
 
 ## Remaining limits
 

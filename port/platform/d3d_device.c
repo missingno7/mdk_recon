@@ -19,6 +19,11 @@ void restore_scene_state(void)
 {
     SDL_Rect view = {video_left, video_top, 600, 360};
     ++scene_count;
+    if (gl_enabled) {
+        /* Also ignore the old sprite texture bit from an imported MDK.CFG. */
+        renderer_options &= ~0x10000u;
+        return;
+    }
     SDL_SetRenderClipRect(scene_renderer, &view);
     SDL_SetRenderDrawBlendMode(scene_renderer, SDL_BLENDMODE_BLEND);
 #if SDL_VERSION_ATLEAST(3, 4, 0)
@@ -28,6 +33,8 @@ void restore_scene_state(void)
 
 void end_scene(void)
 {
+    if (gl_enabled)
+        return;
     SDL_SetRenderClipRect(scene_renderer, NULL);
     SDL_FlushRenderer(scene_renderer);
 }

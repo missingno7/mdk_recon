@@ -10,6 +10,7 @@
 #include "mdkfile.h"
 #include "savegame.h"
 #include "save_records.h"
+#include "native2d.h"
 #pragma pack(1)
 extern FILE *saveFile;
 long saveSize;
@@ -656,22 +657,30 @@ void captureThumbnail(Thumbnail *thumb)
     unsigned short *pixels;
     int pitch, x, y, i, best, colour;
     byte *dest = &thumb->image[0][0];
-    lockFrame(&pixels, &pitch);
-    pitch >>= 1;
-    pixels += 44;
+    unsigned short samples[45 * 64];
+    int gpu = native2d_thumbnail(samples);
+    if (gpu) {
+        pixels = samples;
+        pitch = 64;
+    } else {
+        lockFrame(&pixels, &pitch);
+        pitch = (pitch >> 1) * 8;
+        pixels += 44;
+    }
     read_palette(thumb->palette);
     for (y = 0; y < 45; y++) {
         for (x = 0; x < 64; x++) {
-            colour = pixels[x * 8];
+            colour = pixels[gpu ? x : x * 8];
             best = 0;
             for (i = 0; i < 256; i++)
                 if (abs(palette_remap[i] - colour) < abs(palette_remap[best] - colour))
                     best = i;
             *dest++ = best;
         }
-        pixels += pitch * 8;
+        pixels += pitch;
     }
-    unlockFrame();
+    if (!gpu)
+        unlockFrame();
 }
 extern void report_error(char *);
 /* UNRESOLVED: unexplained game state comparison */ int SAVE_RecordGame(char *name, Thumbnail *thumb, int simple)

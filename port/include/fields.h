@@ -18,6 +18,7 @@
 #define palette_changed (palette_effect.rgbReserved)
 #endif
 #include "tr_sounds.h"
+#include "native2d.h"
 
 /* FIELD is used only when both spellings occur in one source. */
 #undef FIELD

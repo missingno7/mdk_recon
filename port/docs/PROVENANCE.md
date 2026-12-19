@@ -151,6 +151,9 @@ New SDL device code is covered by part 2. See [backend notes](../platform/PORTIN
 | `platform/d3d_init.c` | replaced | src/d3d/d3d_init.c |
 | `platform/d3d_overlay.c` | replaced | src/d3d/d3d_overlay.c |
 | `platform/ddraw.c` | replaced | src/main/ddraw.c |
+| `include/native2d.h` | new | Interface of the native calls in the shared drawing units |
+| `platform/draw2d.c` | new | Indexed image cache, font atlases and ordered drawing from the shared primitive formats |
+| `platform/gl.c`, `gl_scene.c`, `gl.h`, `gl_api.h` | new | OpenGL context, CPU layers, readback and programmable scene rendering |
 | `platform/gfxtback.c` | replaced | src/d3d/gfxtback.c |
 | `platform/movie.c` | new | Ending movie surfaces and event loop |
 | `platform/movie_audio.c` | new | Movie PCM buffering through SDL |

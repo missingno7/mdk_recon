@@ -1,5 +1,6 @@
 /* Inferred path d3d/d3d_overlay.c from the PC function group. */
-#include "render.h"
+#include "gl.h"
+#include "gl_api.h"
 
 void draw_box_shadow(int tint, int left, int top, int right, int bottom)
 {
@@ -10,6 +11,15 @@ void draw_box_shadow(int tint, int left, int top, int right, int bottom)
     const byte *colour = glass_rgba_or_stream_alpha.glass[index];
     unsigned short pixel;
 
+    if (gl_enabled) {
+        /* Zero source alpha keeps all of the destination in the premultiplied
+         * blend. Quantize the increment as in the saturating RGB565 loop. */
+        SDL_FColor add = {(colour[0] & 248) / 255.0f, (colour[1] & 252) / 255.0f,
+                          (colour[2] & 248) / 255.0f, 0};
+        SDL_FRect box = {left, top, right - left + 1, bottom - top + 1};
+        gl_quad(TINT, 0, box, (SDL_FRect){0}, add);
+        return;
+    }
     lockFrame(&pixels, &pitch);
     pitch >>= 1;
     dest = pixels + pitch * top + left;

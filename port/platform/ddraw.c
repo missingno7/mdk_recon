@@ -21,17 +21,18 @@ unsigned red_mask_16 = 0xf800, green_mask_16 = 0x07e0;
 
 bool init_screen(void)
 {
-    surface = SDL_CreateSurfaceFrom(640, 480, SDL_PIXELFORMAT_RGB565, frame, 1280);
-    if (surface)
-        scene_renderer = SDL_CreateSoftwareRenderer(surface);
-    if (gl_enabled)
+    if (gl_enabled) {
         gl_cpu_access(frame);
-    else
+    } else {
+        surface = SDL_CreateSurfaceFrom(640, 480, SDL_PIXELFORMAT_RGB565, frame, 1280);
+        if (surface)
+            scene_renderer = SDL_CreateSoftwareRenderer(surface);
         display = SDL_CreateTexture(mdk_renderer(), SDL_PIXELFORMAT_RGB565,
                                     SDL_TEXTUREACCESS_STREAMING, 640, 480);
+    }
     video_left = previous_video_left = 20;
     video_top = previous_video_top = 60;
-    return scene_renderer && (gl_enabled || display);
+    return gl_enabled || (scene_renderer && display);
 }
 
 void shutdown_screen(void)
@@ -78,7 +79,6 @@ void unlockFrame(void)
 void present_screen(void)
 {
     if (gl_enabled) {
-        SDL_FlushRenderer(scene_renderer);
         gl_present();
         return;
     }

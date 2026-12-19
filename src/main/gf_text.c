@@ -95,6 +95,9 @@ void gf_font_init(void)
 
 void gf_char(unsigned char ch, int clr, int x, int y)
 {
+#ifdef MDK_NATIVE
+    if (native2d_char(font8, ch, clr, x, y)) return;
+#endif
     int pitch, i;
     unsigned short *dest;
     unsigned char *src;
@@ -183,6 +186,9 @@ void gf_text_bigleft(int highlight, int left, int y, char *text)
     Glyph *g;
     if (!fonts_ready)
         gf_font_init();
+#ifdef MDK_NATIVE
+    if (native2d_text(fontbig, 6, left, y, text, 1, &x)) goto highlight_text;
+#endif
     lockFrame(&screen, &pitch);
     pitch >>= 1;
     x = left;
@@ -214,6 +220,9 @@ void gf_text_bigleft(int highlight, int left, int y, char *text)
         }
     }
     unlockFrame();
+#ifdef MDK_NATIVE
+highlight_text:
+#endif
     if (highlight)
         gf_text_highlight(left, y - 26, x, y + 5);
 }
@@ -259,6 +268,9 @@ void gf_text_smallleft(int highlight, int left, int y, char *s)
     if (!fonts_ready)
         gf_font_init();
     x = left;
+#ifdef MDK_NATIVE
+    if (native2d_text(fontsml, 4, left, y, s, 1, &x)) goto highlight_text;
+#endif
     lockFrame(&screen, &pitch);
     pitch >>= 1;
     text = s;
@@ -291,6 +303,9 @@ void gf_text_smallleft(int highlight, int left, int y, char *s)
         }
     }
     unlockFrame();
+#ifdef MDK_NATIVE
+highlight_text:
+#endif
     if (highlight) {
         above = 14;
         below = 2;
@@ -331,6 +346,9 @@ void gf_text_bigleft_zoom(int highlight, int left, int y, char *text, float zoom
         return;
     }
     x = left;
+#ifdef MDK_NATIVE
+    if (native2d_text(fontbig, 6, left, y, text, zoom, &x)) goto highlight_text;
+#endif
     lockFrame(&screen, &pitch);
     pitch >>= 1;
     while (*text) {
@@ -368,6 +386,9 @@ void gf_text_bigleft_zoom(int highlight, int left, int y, char *text, float zoom
         }
     }
     unlockFrame();
+#ifdef MDK_NATIVE
+highlight_text:
+#endif
     if (highlight)
         gf_text_highlight(left, y - 26 * zoom, (float)x, y + 5 * zoom);
 }

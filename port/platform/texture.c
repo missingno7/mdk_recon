@@ -181,7 +181,7 @@ void expand_texture(const TextureSlot *slot, const Uint32 *colors, SDL_Surface *
 
 int load_texture_surface(TextureSlot *slot)
 {
-    if (!slot || !slot->pixels || !scene_renderer || slot->width <= 0 ||
+    if (!slot || !slot->pixels || (!scene_renderer && !gl_enabled) || slot->width <= 0 ||
         slot->height <= 0 || slot->stride < slot->width)
         return 0;
     evict_texture(slot);
@@ -200,14 +200,17 @@ int load_texture_surface(TextureSlot *slot)
 
     expand_texture(slot, colors, surface);
     Texture *texture = (Texture *)slot;
-    texture->image = SDL_CreateTextureFromSurface(scene_renderer, surface);
-    if (gl_enabled && texture->image)
+    if (gl_enabled)
         texture->gl_image = gl_upload(slot, colors, surface);
+    else
+        texture->image = SDL_CreateTextureFromSurface(scene_renderer, surface);
     SDL_DestroySurface(surface);
-    if (!texture->image)
+    if (!texture->image && !texture->gl_image)
         return 0;
-    SDL_SetTextureBlendMode(texture->image, slot->options & 1 ? SDL_BLENDMODE_BLEND : SDL_BLENDMODE_NONE);
-    SDL_SetTextureScaleMode(texture->image, renderer_options & 1 ? SDL_SCALEMODE_LINEAR : SDL_SCALEMODE_NEAREST);
+    if (texture->image) {
+        SDL_SetTextureBlendMode(texture->image, slot->options & 1 ? SDL_BLENDMODE_BLEND : SDL_BLENDMODE_NONE);
+        SDL_SetTextureScaleMode(texture->image, renderer_options & 1 ? SDL_SCALEMODE_LINEAR : SDL_SCALEMODE_NEAREST);
+    }
     slot->inv_width = 1.0f / slot->width;
     slot->inv_height = 1.0f / slot->height;
     slot->loaded_frame = scene_count ? scene_count : 1;
@@ -223,5 +226,7 @@ SDL_Texture *texture_image(TextureSlot *slot)
 
 unsigned texture_gl_image(TextureSlot *slot)
 {
-    return slot ? ((Texture *)slot)->gl_image : 0;
+    if (!slot || (!slot->loaded_frame && !load_texture_surface(slot)))
+        return 0;
+    return ((Texture *)slot)->gl_image;
 }
