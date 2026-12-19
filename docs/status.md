@@ -3,6 +3,15 @@
 Live numbers come only from `python tools/verify.py` and `python tools/progress.py`; this file summarises.
 Decisions: `docs/decisions.md`. Open questions: `docs/questions.md`. Provenance: `docs/references.md`.
 
+## 2026-12-20 — final reconstruction campaign
+
+1,169 of 1,170 game C functions STRICT (494,150 / 495,006 B), 1,130 closed, 39 pending-binding; assembly 97/97;
+WinMain STRICT_RESTORED (GOG patch byte, D58). D39 311 discharges over 47 placements; 4 hypothesis data symbols;
+certificates 21 OBJECT / 3 SEGMENT / .idata exact. Whole executable not identical: playable build differs in 74,456 of
+671,232 bytes, the historical control in 41,352; every remaining difference classified. Baseline diff 141 gains,
+0 losses. Port 9/9, soak 15/15. D56 runtime comparison blocked by a modified assets/gog/dxcfg.ini.
+Decisions D62-D65. Full report: research/final1/FINAL_REPORT.md.
+
 ## 2026-12-19 — completion and cleanup campaign
 
 1,166 of 1,170 game C functions STRICT (489,425 / 495,006 B, 98.9 %), 1,091 closed, 75 pending-binding; assembly
