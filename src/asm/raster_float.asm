@@ -7,6 +7,8 @@
 ; Advance 16.16 edges and split each span into dwords and trailing bytes.
 .386
 .387
+_DATA segment para public use32 'DATA'
+_DATA ends
 .model flat
 extrn _screen:dword
 extrn _raster_bias:dword

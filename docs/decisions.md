@@ -1338,3 +1338,25 @@ Integrated from research/layout (candidates/layout/manifest.json, dry_run.py).
 - Result: pending 69 -> 65, D39 285 discharges over 42 placements; whole-image differing bytes 592,033 -> 142,694
   (research/layout/REPORT.md); tools/baseline.py diff: 89 gains, 0 losses.
 
+## D65 (supervisor, 2026-12-20, within the owner's campaign mandate) Data ownership and whole-image closure (image5)
+
+Integrated from research/image5 (candidates/image5/manifest.json, dry_run.py). The owner's mandate of 2026-12-19 allows
+revisiting verifier assumptions that independent evidence shows to be unnecessarily restrictive, without weakening any
+existing proof. Three narrow extensions, each pinned and tested (research/image5/checks.json, 29 cases):
+- **D63 tables:** five more exact byte tables and five literal character buffers, under the same conditions (reviewed
+  source and preprocessed form, complete compiled DGROUP bytes, named STRICT reader).
+- **D62 mechanism, second site:** optsave_action_'s indexed store `save_name[name_pos++]` at 0042b8af (save_name-1, after
+  INC EAX at 0042b8ac), with all 13 save_name operands checked; neither the -1 nor the +1 field can establish the base.
+- **D39 bounded witness** for six pinned intervals only (abortcon, bni, endlev, gfx_rle, mem, winsound): when the ordinary
+  two-start witness is missing, a placement is accepted if exactly one aligned position fits between two proven
+  neighbours, after every shape, reservation, alignment, order and field check, with three distinct independent STRICT
+  readers holding offset-zero witnesses (one per contribution), the consumer's own fields withheld.
+Source and build: storage moved to its readers (main prefix, fall named parts and radar ring, keyboard tables, save
+buffer, strike cylinder, BSP message and camera keys, window names, scan codes, pixel remap bias); assembly paragraph
+alignments; mve_decode's tables interleaved with their routines as MASM emits them; the playable build archives the
+movie library with MSVC 4.2 LINK /LIB (OMF to COFF, as the original's extraction order shows), requests its members in
+the evidenced order, and supplies the decoder end from the decoder itself (play/decoder_end.asm retired).
+Result: pending 65 -> 39 (1,130 game C functions closed), D39 311 discharges; playable image 142,695 -> 74,456 differing
+bytes, historical control (WinMain as compiled, no play helper) 41,352; tools/baseline.py diff: 141 gains, 0 losses.
+Remaining differences, by class, in research/image5/REPORT.md.
+

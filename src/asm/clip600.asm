@@ -8,6 +8,8 @@
 ; Set the paragraph alignment before the flat model reopens _TEXT.
 _TEXT segment para public use32 'CODE'
 _TEXT ends
+_DATA segment para public use32 'DATA'
+_DATA ends
 .model flat
 extrn _screen:dword
 

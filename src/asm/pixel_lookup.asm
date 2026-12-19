@@ -5,6 +5,8 @@
 ; The second entry stores index zero too. MOV preserves carry for ADC.
 .386
 .387
+_DATA segment para public use32 'DATA'
+_DATA ends
 _TEXT segment para public use32 'CODE'
 assume cs:_TEXT
 

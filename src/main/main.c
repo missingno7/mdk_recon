@@ -24,9 +24,12 @@ typedef char *LPSTR;
 #include "game.h"
 #include "endlev.h"
 
+int stereo_eye = 0, collide_aliens = 1;
+char game_version[8] = "1.1";
+int cheat_mask = 0, code_pending = 0;
 int level_order[8] = { 7, 6, 3, 4, 8, 5, 2, 1 };
 int game_paused = 0, ignore_cpu = 0;
-extern int cheat_mask, code_pending, force_hel;
+extern int force_hel;
 
 #include "state.h"
 #define state GAME_STATE

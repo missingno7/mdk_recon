@@ -2257,7 +2257,7 @@ void resume_alien(alien_data *a)
 #include "derivs.h"
 #include "bsp.h"
 
-extern Point3D strikeCylinder;
+Point3D strikeCylinder = { 3, 3, 1.5f };
 
 void airstrike_anim(int opt);
 Triangle *cyl_bsp_coll(Point3D *, Point3D *, Point3D *, Point3D *, int, BspNode *,

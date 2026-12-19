@@ -1520,7 +1520,8 @@ class DataTables(unittest.TestCase):
         for name in ("level_order","haze_blend","mortar_frames"):
             with self.subTest(name=name):
                 t = gate.data_tables.TABLES[name]
-                self.assertEqual(self.objects[t.owner][0].reviewed_tables,{name})
+                extra = {"level_order":{"game_version"}, "haze_blend":{"named_parts"}, "mortar_frames":set()}
+                self.assertEqual(self.objects[t.owner][0].reviewed_tables,{name}|extra[name])
                 self.assertTrue(gate.data_tables.read_operand(self.img,t,t.entry,t.site,t.va))
         gate.data_tables.prove(self.img,self.state,self.objects,self.rows)
 
@@ -1590,7 +1591,7 @@ class DataTables(unittest.TestCase):
                     rows[t.entry] = reader,dict(row,**change)
                 with self.subTest(name=name,change=change), self.assertRaisesRegex(ValueError,"STRICT reader"):
                     gate.data_tables.prove(self.img,state,self.objects,rows)
-            other = t._replace(ctype="int" if t.ctype=="byte" else "byte")
+            other = t._replace(ctype="int" if t.width==1 else "byte")
             self.assertFalse(gate.data_tables.read_operand(self.img,other,t.entry,t.site,t.va))
 
     def test_code_or_unclaimed_use(self):

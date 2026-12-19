@@ -36,7 +36,7 @@ void gfx_fadeout(int steps);
 #define SAVE_NAME_LENGTH 8
 #define SAVE_EDITOR_X 188
 
-extern char save_name[9];
+char save_name[9] = "";
 
 static void draw_save_item(int item, char *key)
 {

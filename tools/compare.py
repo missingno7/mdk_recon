@@ -76,6 +76,20 @@ class Comparison:
 
         by_seg = defaultdict(dict)
         for name, si, off, local in mod.publics:
+            if name=="_set_file_pointer_thunk" and tu=="src/asm/mve_decode.asm":
+                # Exclusive end, never an instruction or callable definition.
+                # Check both existing bindings and the reader independently.
+                start = "_movie_decode_dpcm_mono"
+                if (img.name!="mdkd3d" or mod.dialect!="intel" or si!=1 or local
+                        or mod.segments[si].name!="_TEXT" or mod.segments[si].cls!="CODE"
+                        or off!=mod.segments[si].size or off!=0x6510
+                        or sum(n==name for n,*_ in mod.publics)!=1
+                        or (start,si,0,False) not in mod.publics
+                        or db.get(start)!=0x487c2c or db.get(name)!=0x487c2c+off
+                        or 0x486104 not in self.sites or img.u32_va(0x486104)!=db[name]
+                        or name in at or name in self.claims or name in mod.externs):
+                    raise ValueError("unproven decoder endpoint")
+                continue
             if not si or name in self.publics or off >= mod.segments[si].size:
                 raise ValueError(f"unsupported or duplicate public {name}")
             self.publics[name] = (si, off, local)

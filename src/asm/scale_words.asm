@@ -6,6 +6,8 @@
 ; The second entry combines destination and source indices in groups of four.
 .386
 .387
+_DATA segment para public use32 'DATA'
+_DATA ends
 _TEXT segment para public use32 'CODE'
 assume cs:_TEXT
 public scale_words_

@@ -18,11 +18,33 @@ class Table(NamedTuple):
 
     @property
     def width(self):
-        return {"int": 4, "byte": 1}[self.ctype]
+        return {"int": 4, "byte": 1, "char": 1, "unsigned char": 1}[self.ctype]
 
 
 # Independent bounds and reader operands in research/tables/REPORT.md.
+# Character buffers have an address-taking witness instead of an indexed load.
+BUFFERS = {
+    "game_version": Table("src/main/main.c", "char", 8, 0x490020,
+                          "src/main/optperf.c", 0x42b0d8, 0x42b146),
+    "bsp_message": Table("src/main/traverse.c", "char", 32, 0x490e2c,
+                         "src/main/traverse.c", 0x41d4d8, 0x41db20),
+    "save_name": Table("src/main/optsave.c", "char", 9, 0x491394,
+                       "src/main/optsave.c", 0x42b520, 0x42b5c4),
+    "window_class": Table("src/share/window.c", "char", 4, 0x4922bc,
+                          "src/share/window.c", 0x46ffec, 0x47001b),
+    "window_title": Table("src/share/window.c", "char", 4, 0x4922c0,
+                          "src/share/window.c", 0x46ffec, 0x470016),
+}
+KEYS = {lang+"_keys": Table("src/main/optkey.c", "char", 128, base,
+                            "src/main/optkey.c", 0x427a98, site)
+        for lang,base,site in [("english",0x4911d0,0x427b2a), ("french",0x491250,0x427b41),
+                               ("german",0x4912d0,0x427bb1)]}
 TABLES = {
+    **BUFFERS, **KEYS,
+    "named_parts": Table("src/main/fall_3d.c", "byte", 23, 0x490ca4,
+                         "src/main/fall_3d.c", 0x410018, 0x41032d),
+    "extended_scan_codes": Table("src/share/winkeys.c", "unsigned char", 128, 0x4921fc,
+                                 "src/share/winkeys.c", 0x46e310, 0x46e31e),
     "level_order": Table("src/main/main.c", "int", 8, 0x490030,
                          "src/main/mdkinit.c", 0x424224, 0x424244),
     "haze_blend": Table("src/main/fall_3d.c", "byte", 24, 0x490d1c,
@@ -33,7 +55,7 @@ TABLES = {
 
 
 def screen(clean, tu, found):
-    """Remove only one complete, file-scope, decimal definition per review.
+    """Remove only one complete, file-scope, literal definition per review.
     Run on both token-cleaned source and compiler expansion. Leave all other
     arrays to the normal bans, including other arrays in the same TU.
     """
@@ -41,23 +63,34 @@ def screen(clean, tu, found):
         if tu != t.owner:
             continue
         decl = rf"\b{name}\s*\[[^;{{}}]*\]\s*=(?!=)"
+        if name in BUFFERS:
+            decl = rf"\bchar\s+{name}\s*\[[^;{{}}]*\]\s*=(?!=)"
         if not re.search(decl,clean):
             continue
-        match = re.search(rf"^[ \t]*{t.ctype}\s+{name}\s*\[\s*{t.count}\s*\]\s*="
-                          r"\s*\{([\d,\s]+)\}\s*;",clean,re.M|re.ASCII)
+        # gate.TOKENS already hid quoted contents. Require one literal per
+        # element here. definition() checks all bytes including terminators.
+        body = r"\{\s*([\d,\s]+)\}"
+        if name in KEYS:
+            atom = r"(?:''|[0-9]{1,3}|0x[0-9a-f]{2})"
+            body = rf"\{{\s*{atom}(?:\s*,\s*{atom}){{127}}\s*\}}"
+        if name in BUFFERS:
+            body = '""'
+        match = re.search(rf"^[ \t]*{t.ctype}\s+{name}\s*\[\s*{t.count}\s*\]\s*=\s*{body}\s*;",
+                          clean,re.M|re.ASCII)
         if not match or len(re.findall(decl,clean)) != 1:
             raise ValueError(f"{name}: unreviewed table declaration")
         before = clean[:match.start()]
         if before.count("{") != before.count("}"):
             raise ValueError(f"{name}: expected file-scope definition")
-        items = [v.strip() for v in match[1].split(",")]
-        if (len(items) != t.count or
-                any(not re.fullmatch(r"0|[1-9][0-9]{0,8}",v) for v in items)):
-            raise ValueError(f"{name}: expected {t.count} decimal elements")
-        data = pe.load("mdkd3d").read_va(t.va,t.width*t.count)
-        if any(int(v) != int.from_bytes(data[i:i+t.width],"little")
-               for v,i in zip(items,range(0,len(data),t.width))):
-            raise ValueError(f"{name}: initializer differs from image")
+        if name not in KEYS and name not in BUFFERS:
+            items = [v.strip() for v in match[1].split(",")]
+            if (len(items) != t.count or
+                    any(not re.fullmatch(r"0|[1-9][0-9]{0,8}",v) for v in items)):
+                raise ValueError(f"{name}: expected {t.count} decimal elements")
+            data = pe.load("mdkd3d").read_va(t.va,t.width*t.count)
+            if any(int(v) != int.from_bytes(data[i:i+t.width],"little")
+                   for v,i in zip(items,range(0,len(data),t.width))):
+                raise ValueError(f"{name}: initializer differs from image")
         found.add(name)
         clean = before + ";" + clean[match.end():]
     return clean
@@ -147,4 +180,11 @@ def prove(img, state, objects, rows):
                     or (tu!=reader and not any(d["name"]=="_"+name and d["source"]=="confirmed"
                                                for d in row["dependencies"]))):
                 raise ValueError(f"{name}: missing STRICT reader of declared width")
-            check_uses(img,name,objects,rows)
+            if name in BUFFERS:
+                # The exact instruction pushes this array address as an
+                # argument. No other instruction or table gets this rule.
+                if (img.read_va(t.site-1,1) != b"\x68" or img.u32_va(t.site)!=t.va
+                        or img.relocs().count((t.site,3))!=1):
+                    raise ValueError(f"{name}: expected HIGHLOW push of buffer")
+            else:
+                check_uses(img,name,objects,rows)

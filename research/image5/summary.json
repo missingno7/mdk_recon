@@ -1,0 +1,250 @@
+{
+ "old": {
+  "strict": 1266,
+  "strict_bytes": 523379,
+  "pending": 65,
+  "pending_bytes": 126801,
+  "coverage": {
+   "certificates": {
+    "OBJECT_STRICT": 21,
+    "SEGMENT_STRICT": 3,
+    "SECTION_STRICT": 1,
+    "SECTION_STRICT_file_bytes": 3584
+   },
+   "file_backed_sections": 4,
+   "import_thunks": {
+    "count": 109,
+    "auto_bytes": 654
+   },
+   "runtime-library": {
+    "members": 154,
+    "STRICT": {
+     "entries": 307,
+     "bytes": 37988
+    },
+    "RELOC_NORMALIZED": {
+     "entries": 3,
+     "bytes": 262
+    }
+   },
+   "D39": {
+    "placements": 42,
+    "discharged": 285,
+    "closed": 285,
+    "pending": 0
+   }
+  },
+  "link": {
+   "file_bytes": 671232,
+   "sha256": "f6b75a6b15fba5d7dad9adadb7c565d8b892be35fccc4e30101b38679989c8bb",
+   "differing": 142695,
+   "regions": {
+    "AUTO": 96874,
+    ".idata": 0,
+    "DGROUP": 40477,
+    ".reloc": 5124,
+    "headers": 220,
+    "extra": 0
+   },
+   "highlow": 18937,
+   "reloc_directory": 39196,
+   "W1027": 0,
+   "W1008": 2
+  }
+ },
+ "new": {
+  "strict": 1266,
+  "strict_bytes": 523379,
+  "pending": 39,
+  "pending_bytes": 120478,
+  "coverage": {
+   "certificates": {
+    "OBJECT_STRICT": 21,
+    "SEGMENT_STRICT": 3,
+    "SECTION_STRICT": 1,
+    "SECTION_STRICT_file_bytes": 3584
+   },
+   "file_backed_sections": 4,
+   "import_thunks": {
+    "count": 109,
+    "auto_bytes": 654
+   },
+   "runtime-library": {
+    "members": 154,
+    "STRICT": {
+     "entries": 307,
+     "bytes": 37988
+    },
+    "RELOC_NORMALIZED": {
+     "entries": 3,
+     "bytes": 262
+    }
+   },
+   "D39": {
+    "placements": 47,
+    "discharged": 311,
+    "closed": 311,
+    "pending": 0
+   }
+  },
+  "link": {
+   "playable": {
+    "file_bytes": 671232,
+    "sha256": "8a4f764bf225a7813541180971c34ef282c95e443786872559a3e627ee70b0c5",
+    "differing": 74456,
+    "regions": {
+     "AUTO": 39469,
+     ".idata": 0,
+     "DGROUP": 32959,
+     ".reloc": 2023,
+     "headers": 5,
+     "extra": 0
+    },
+    "highlow": 18937,
+    "reloc_directory": 39196,
+    "W1027": 0,
+    "W1008": 2
+   },
+   "original_main": {
+    "file_bytes": 671232,
+    "sha256": "820c34117272ce8b92b870bf568a91cf0412134a6fa5cee9716681a37553af3d",
+    "differing": 41352,
+    "regions": {
+     "AUTO": 7721,
+     ".idata": 0,
+     "DGROUP": 32957,
+     ".reloc": 670,
+     "headers": 4,
+     "extra": 0
+    },
+    "highlow": 18937,
+    "reloc_directory": 39192,
+    "W1027": 0,
+    "W1008": 2
+   },
+   "paired": {
+    "MDKD3D": {
+     "header_offsets": [
+      136,
+      137,
+      138,
+      139,
+      292
+     ],
+     "stamp": 1797721405,
+     "paired_fields": 25885,
+     "different_field_bytes": {
+      "AUTO DGROUP": 6774,
+      "AUTO x87": 7,
+      "AUTO D58": 3,
+      "AUTO d3d_init BSS": 63,
+      "AUTO code": 112,
+      "AUTO save_name-1": 1,
+      "AUTO YI end": 3,
+      "AUTO COMMON": 872,
+      "DGROUP DGROUP": 335,
+      "DGROUP code": 56
+     },
+     "ordinary": [
+      4204869
+     ],
+     "common_moved": 57,
+     "changed_ranks": {
+      "other": 0,
+      "decoder code": 106,
+      "decoder data": 0
+     },
+     "highlow_moved": 1656,
+     "blocks": 147,
+     "pads": 73
+    },
+    "plain": {
+     "header_offsets": [
+      136,
+      137,
+      138,
+      139
+     ],
+     "stamp": 1797721406,
+     "paired_fields": 25885,
+     "different_field_bytes": {
+      "AUTO DGROUP": 6774,
+      "AUTO x87": 7,
+      "AUTO d3d_init BSS": 63,
+      "AUTO save_name-1": 1,
+      "AUTO YI end": 3,
+      "AUTO COMMON": 872,
+      "DGROUP DGROUP": 335
+     },
+     "ordinary": [
+      4204869
+     ],
+     "common_moved": 57,
+     "changed_ranks": {
+      "other": 0,
+      "decoder code": 106,
+      "decoder data": 0
+     },
+     "highlow_moved": 506,
+     "blocks": 147,
+     "pads": 71
+    }
+   }
+  }
+ },
+ "lost": [],
+ "gained": [
+  "00403c70 options_item_ pending-binding -> closed",
+  "00403cf8 abortconfirm_init_ pending-binding -> closed",
+  "00403eb4 abortconfirm_action_ pending-binding -> closed",
+  "00404540 open_archive_ pending-binding -> closed",
+  "0040455c open_local_archive_ pending-binding -> closed",
+  "00404578 binfile_init_level_ pending-binding -> closed",
+  "00404594 binfile_finit_ pending-binding -> closed",
+  "004045a8 binfile_check_ pending-binding -> closed",
+  "0040a9e0 ENDLEV_Init_ pending-binding -> closed",
+  "0040af9c splitPoly_ pending-binding -> closed",
+  "0040b438 ENDLEV_PlacePolys_ pending-binding -> closed",
+  "004162c0 screen_plot_ pending-binding -> closed",
+  "004162ec alloc_screen_ pending-binding -> closed",
+  "00416340 gfx_finit_ pending-binding -> closed",
+  "004166ac rle_blit_indexed_ pending-binding -> closed",
+  "00416854 rle_blit_flipped_ pending-binding -> closed",
+  "00416b4c rle_blit_indexed_flipped_ pending-binding -> closed",
+  "00424748 MemCheckAll_ pending-binding -> closed",
+  "004247b8 MemInit_ pending-binding -> closed",
+  "00424844 MemTerm_ pending-binding -> closed",
+  "004248e4 MemStats_ pending-binding -> closed",
+  "00424af0 MemAlloc_ pending-binding -> closed",
+  "00424c68 MemAllocLevel_ pending-binding -> closed",
+  "00424de0 mem_free_ pending-binding -> closed",
+  "00424f78 MemDump_ pending-binding -> closed",
+  "0046eeb0 SoundInit_ pending-binding -> closed",
+  "D39 discharge 00403c70 new",
+  "D39 discharge 00403cf8 new",
+  "D39 discharge 00403eb4 new",
+  "D39 discharge 00404540 new",
+  "D39 discharge 0040455c new",
+  "D39 discharge 00404578 new",
+  "D39 discharge 00404594 new",
+  "D39 discharge 004045a8 new",
+  "D39 discharge 0040a9e0 new",
+  "D39 discharge 0040af9c new",
+  "D39 discharge 0040b438 new",
+  "D39 discharge 004162c0 new",
+  "D39 discharge 004162ec new",
+  "D39 discharge 00416340 new",
+  "D39 discharge 004166ac new",
+  "D39 discharge 00416854 new",
+  "D39 discharge 00416b4c new",
+  "D39 discharge 00424748 new",
+  "D39 discharge 004247b8 new",
+  "D39 discharge 00424844 new",
+  "D39 discharge 004248e4 new",
+  "D39 discharge 00424af0 new",
+  "D39 discharge 00424c68 new",
+  "D39 discharge 00424de0 new",
+  "D39 discharge 00424f78 new",
+  "D39 discharge 0046eeb0 new"
+ ]
+}

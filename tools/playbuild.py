@@ -42,6 +42,9 @@ def setup(inputs):
     cc.INFRA = OUT
     cc.tempfile = SimpleNamespace(TemporaryDirectory=compiler_directory)
     _, w = cc.install("wc110")  # includes the runtime and WLINK pins
+    require(sha256_file(w / "binw/wlsystem.lnk") ==
+            "ec62afd88959102ba5f43efeecdbf3cf1cdb68365b1e41193892762dfa7f1e3c",
+            "nt_win system definition drift")
     for path, digest in inputs["tools"].items():
         if Path(path).name.lower() not in DX:
             require(sha256_file(TOOLS_DIR / path) == digest, f"tool/library drift: {path}")
@@ -57,13 +60,26 @@ def sources(root, ranks):
     require(paths.issuperset(frozen), f"missing D34 sources: {sorted(set(frozen) - paths)}")
     overlay = sorted(p.relative_to(root).as_posix() for p in (root / "play").glob("*")
                      if p.suffix.lower() in (".c", ".asm") and p.is_file())
-    return frozen + sorted(paths.difference(frozen)) + overlay
+    # Position surviving overlays at their contribution boundaries. The
+    # library requests precede the first client, after DirectInput users.
+    order = frozen + sorted(paths.difference(frozen))
+    for member, successor in (("st4.c", "src/share/allocenm.c"),
+                              ("bsp_order.c", "src/asm/raster_float.asm"),
+                              ("raster_bias.c", "src/asm/raster_line.asm"),
+                              ("null_uv.c", "src/share/float_raster_wrap.c"),
+                              ("movie_members.asm", "src/main/finish.c")):
+        path = "play/" + member
+        if path in overlay:
+            overlay.remove(path)
+            order.insert(order.index(successor), path)
+    return order + overlay
 
 
 def compile_unit(root, tu, obj, record):
     """Return whether the unit is new, changed or contains unaccepted C bodies."""
     src = root / tu
-    prof = cc.profile(record.get("profile") or cc.default_profile(tu))
+    profile = "msvc42" if tu == "play/movie_storage.c" else cc.default_profile(tu)
+    prof = cc.profile(record.get("profile") or profile)
     require(record.get("options", prof) == prof, f"profile drift: {tu}")
     changed = sha256_file(src) != record.get("source_sha256")
     if src.suffix.lower() == ".asm":
@@ -75,6 +91,9 @@ def compile_unit(root, tu, obj, record):
         # GOG's executable replaces WinMain's verify_cd call with a nonzero constant (Q1, 00402945). The playable
         # build takes the same branch: play/nocd.c answers "disc present". The historical source keeps the call.
         flags += ["-dverify_cd=play_disc_present"]
+    if tu == "play/nocd.c":
+        # Keep the optional D58 replacement identifiable outside _TEXT.
+        flags.append("-nt=PLAY")
     if tu in idata.DX_NAMES:
         flags += ["-dDirectDrawEnumerateA_thunk=DirectDrawEnumerateA",
                   "-dDirectSoundCreate_thunk=DirectSoundCreate"]
@@ -161,11 +180,25 @@ def export_views(objects, table):
 
 
 def link(w, work, files, archive):
-    idata.run(w, work, "wlib.exe", ["-q", "-n", "movie.lib", *archive], "archive")
-    lines = ["format windows nt", "option quiet,map=MDKD3D.MAP,stack=80000,verbose",
+    # The MS library manager converts OMF to COFF, including FIXUPP order.
+    # Run in scratch. No post-link editing or foreign CRT.
+    _, base = cc.install("msvc42")
+    lib = base / "MSDEV/BIN/LINK.EXE"
+    require(sha256_file(lib) == "6ca5a19155e4170e8df08247769b4586fa951743f09f1d8fcec838fc4eb9750e",
+            "MS library manager drift")
+    env = dict(SYSTEMROOT=os.environ["SYSTEMROOT"], PATH=str(lib.parent)+";"+str(base/"MSDEV/REDIST"),
+               TMP=str(work), TEMP=str(work))
+    proc = subprocess.run([lib, "/lib", "/out:movie.lib", *archive], env=env, cwd=work,
+                          capture_output=True, timeout=60)
+    log = (proc.stdout + proc.stderr).decode("latin1")
+    (work / "archive.log").write_text(log, encoding="latin1")
+    # Every OMF member (the assembled decoder and VGA code) is converted once; COFF members pass unchanged.
+    omf_members = sum(1 for p in archive if Path(work, p).read_bytes()[:1] in (b"\x80", b"\x82"))
+    require(proc.returncode == 0 and log.count("LNK4033") == omf_members, "movie archive: " + log[:500])
+    lines = ["system nt_win", "option quiet,map=MDKD3D.MAP,stack=80000,verbose",
              "name MDKD3D.EXE", f"libpath {w / 'lib386/nt'};{w / 'lib386'}",
              *files, *[f"library {dx3sdk.LIB / name}" for name in DX],
-             "library movie.lib", "reference _movie_open_context"]
+             "library movie.lib"]
     (work / "play.lnk").write_text("\n".join(lines) + "\n", encoding="ascii")
     try:
         idata.run(w, work, "wlink.exe", ["@play.lnk"], "link")
@@ -201,8 +234,10 @@ def build(root, work, inputs):
             drafts.append(tu)
         if tu == "play/views.c":
             table = obj
-        elif tu.startswith("src/movie/"):
-            archive.append("+" + obj.name)
+        elif tu == "play/movie_storage.c":
+            archive.insert(0, obj.name)
+        elif tu.startswith("src/movie/") or tu in ("src/asm/mve_vga.asm", "src/asm/mve_decode.asm"):
+            archive.append(obj.name)
         else:
             objects.append(obj)
     if table is not None:

@@ -1241,6 +1241,11 @@ loc_4885c8:
     leave
     ret
 
+.data
+; Signed vertical byte to row displacement, initialized by _movie_decode_tables.
+row_offsets dd 256 dup (0)
+.code
+
 ; Build signed row displacements for motion vectors.
 public _movie_decode_tables
 _movie_decode_tables:
@@ -1271,6 +1276,192 @@ loc_4885fb:
     pop     edi
     pop     esi
     ret
+
+.data
+; Signed x in the low byte, signed y in the high byte.
+near_vectors dw 0f8f8h, 0f8f9h, 0f8fah, 0f8fbh, 0f8fch, 0f8fdh
+    dw 0f8feh, 0f8ffh, 0f800h, 0f801h, 0f802h, 0f803h
+    dw 0f804h, 0f805h, 0f806h, 0f807h, 0f9f8h, 0f9f9h
+    dw 0f9fah, 0f9fbh, 0f9fch, 0f9fdh, 0f9feh, 0f9ffh
+    dw 0f900h, 0f901h, 0f902h, 0f903h, 0f904h, 0f905h
+    dw 0f906h, 0f907h, 0faf8h, 0faf9h, 0fafah, 0fafbh
+    dw 0fafch, 0fafdh, 0fafeh, 0faffh, 0fa00h, 0fa01h
+    dw 0fa02h, 0fa03h, 0fa04h, 0fa05h, 0fa06h, 0fa07h
+    dw 0fbf8h, 0fbf9h, 0fbfah, 0fbfbh, 0fbfch, 0fbfdh
+    dw 0fbfeh, 0fbffh, 0fb00h, 0fb01h, 0fb02h, 0fb03h
+    dw 0fb04h, 0fb05h, 0fb06h, 0fb07h, 0fcf8h, 0fcf9h
+    dw 0fcfah, 0fcfbh, 0fcfch, 0fcfdh, 0fcfeh, 0fcffh
+    dw 0fc00h, 0fc01h, 0fc02h, 0fc03h, 0fc04h, 0fc05h
+    dw 0fc06h, 0fc07h, 0fdf8h, 0fdf9h, 0fdfah, 0fdfbh
+    dw 0fdfch, 0fdfdh, 0fdfeh, 0fdffh, 0fd00h, 0fd01h
+    dw 0fd02h, 0fd03h, 0fd04h, 0fd05h, 0fd06h, 0fd07h
+    dw 0fef8h, 0fef9h, 0fefah, 0fefbh, 0fefch, 0fefdh
+    dw 0fefeh, 0feffh, 0fe00h, 0fe01h, 0fe02h, 0fe03h
+    dw 0fe04h, 0fe05h, 0fe06h, 0fe07h, 0fff8h, 0fff9h
+    dw 0fffah, 0fffbh, 0fffch, 0fffdh, 0fffeh, 0ffffh
+    dw 0ff00h, 0ff01h, 0ff02h, 0ff03h, 0ff04h, 0ff05h
+    dw 0ff06h, 0ff07h, 000f8h, 000f9h, 000fah, 000fbh
+    dw 000fch, 000fdh, 000feh, 000ffh, 00000h, 00001h
+    dw 00002h, 00003h, 00004h, 00005h, 00006h, 00007h
+    dw 001f8h, 001f9h, 001fah, 001fbh, 001fch, 001fdh
+    dw 001feh, 001ffh, 00100h, 00101h, 00102h, 00103h
+    dw 00104h, 00105h, 00106h, 00107h, 002f8h, 002f9h
+    dw 002fah, 002fbh, 002fch, 002fdh, 002feh, 002ffh
+    dw 00200h, 00201h, 00202h, 00203h, 00204h, 00205h
+    dw 00206h, 00207h, 003f8h, 003f9h, 003fah, 003fbh
+    dw 003fch, 003fdh, 003feh, 003ffh, 00300h, 00301h
+    dw 00302h, 00303h, 00304h, 00305h, 00306h, 00307h
+    dw 004f8h, 004f9h, 004fah, 004fbh, 004fch, 004fdh
+    dw 004feh, 004ffh, 00400h, 00401h, 00402h, 00403h
+    dw 00404h, 00405h, 00406h, 00407h, 005f8h, 005f9h
+    dw 005fah, 005fbh, 005fch, 005fdh, 005feh, 005ffh
+    dw 00500h, 00501h, 00502h, 00503h, 00504h, 00505h
+    dw 00506h, 00507h, 006f8h, 006f9h, 006fah, 006fbh
+    dw 006fch, 006fdh, 006feh, 006ffh, 00600h, 00601h
+    dw 00602h, 00603h, 00604h, 00605h, 00606h, 00607h
+    dw 007f8h, 007f9h, 007fah, 007fbh, 007fch, 007fdh
+    dw 007feh, 007ffh, 00700h, 00701h, 00702h, 00703h
+    dw 00704h, 00705h, 00706h, 00707h
+; Signed x in the low byte, signed y in the high byte.
+motion_pairs dw 00008h, 00009h, 0000ah, 0000bh, 0000ch, 0000dh
+    dw 0000eh, 00108h, 00109h, 0010ah, 0010bh, 0010ch
+    dw 0010dh, 0010eh, 00208h, 00209h, 0020ah, 0020bh
+    dw 0020ch, 0020dh, 0020eh, 00308h, 00309h, 0030ah
+    dw 0030bh, 0030ch, 0030dh, 0030eh, 00408h, 00409h
+    dw 0040ah, 0040bh, 0040ch, 0040dh, 0040eh, 00508h
+    dw 00509h, 0050ah, 0050bh, 0050ch, 0050dh, 0050eh
+    dw 00608h, 00609h, 0060ah, 0060bh, 0060ch, 0060dh
+    dw 0060eh, 00708h, 00709h, 0070ah, 0070bh, 0070ch
+    dw 0070dh, 0070eh, 008f2h, 008f3h, 008f4h, 008f5h
+    dw 008f6h, 008f7h, 008f8h, 008f9h, 008fah, 008fbh
+    dw 008fch, 008fdh, 008feh, 008ffh, 00800h, 00801h
+    dw 00802h, 00803h, 00804h, 00805h, 00806h, 00807h
+    dw 00808h, 00809h, 0080ah, 0080bh, 0080ch, 0080dh
+    dw 0080eh, 009f2h, 009f3h, 009f4h, 009f5h, 009f6h
+    dw 009f7h, 009f8h, 009f9h, 009fah, 009fbh, 009fch
+    dw 009fdh, 009feh, 009ffh, 00900h, 00901h, 00902h
+    dw 00903h, 00904h, 00905h, 00906h, 00907h, 00908h
+    dw 00909h, 0090ah, 0090bh, 0090ch, 0090dh, 0090eh
+    dw 00af2h, 00af3h, 00af4h, 00af5h, 00af6h, 00af7h
+    dw 00af8h, 00af9h, 00afah, 00afbh, 00afch, 00afdh
+    dw 00afeh, 00affh, 00a00h, 00a01h, 00a02h, 00a03h
+    dw 00a04h, 00a05h, 00a06h, 00a07h, 00a08h, 00a09h
+    dw 00a0ah, 00a0bh, 00a0ch, 00a0dh, 00a0eh, 00bf2h
+    dw 00bf3h, 00bf4h, 00bf5h, 00bf6h, 00bf7h, 00bf8h
+    dw 00bf9h, 00bfah, 00bfbh, 00bfch, 00bfdh, 00bfeh
+    dw 00bffh, 00b00h, 00b01h, 00b02h, 00b03h, 00b04h
+    dw 00b05h, 00b06h, 00b07h, 00b08h, 00b09h, 00b0ah
+    dw 00b0bh, 00b0ch, 00b0dh, 00b0eh, 00cf2h, 00cf3h
+    dw 00cf4h, 00cf5h, 00cf6h, 00cf7h, 00cf8h, 00cf9h
+    dw 00cfah, 00cfbh, 00cfch, 00cfdh, 00cfeh, 00cffh
+    dw 00c00h, 00c01h, 00c02h, 00c03h, 00c04h, 00c05h
+    dw 00c06h, 00c07h, 00c08h, 00c09h, 00c0ah, 00c0bh
+    dw 00c0ch, 00c0dh, 00c0eh, 00df2h, 00df3h, 00df4h
+    dw 00df5h, 00df6h, 00df7h, 00df8h, 00df9h, 00dfah
+    dw 00dfbh, 00dfch, 00dfdh, 00dfeh, 00dffh, 00d00h
+    dw 00d01h, 00d02h, 00d03h, 00d04h, 00d05h, 00d06h
+    dw 00d07h, 00d08h, 00d09h, 00d0ah, 00d0bh, 00d0ch
+    dw 00d0dh, 00d0eh, 00ef2h, 00ef3h, 00ef4h, 00ef5h
+    dw 00ef6h, 00ef7h, 00ef8h, 00ef9h, 00efah, 00efbh
+    dw 00efch, 00efdh, 00efeh, 00effh, 00e00h, 00e01h
+    dw 00e02h, 00e03h, 00e04h, 00e05h, 00e06h, 00e07h
+    dw 00e08h, 00e09h, 00e0ah, 00e0bh
+; Four ModR/M selectors per packed index. Register order [3, 1], index order [1, 0, 3, 2]
+binary_swapped dd 0c3c3c3c3h, 0c3c3c1c3h, 0c3c3c3c1h, 0c3c3c1c1h, 0c1c3c3c3h, 0c1c3c1c3h
+    dd 0c1c3c3c1h, 0c1c3c1c1h, 0c3c1c3c3h, 0c3c1c1c3h, 0c3c1c3c1h, 0c3c1c1c1h
+    dd 0c1c1c3c3h, 0c1c1c1c3h, 0c1c1c3c1h, 0c1c1c1c1h
+; Four ModR/M selectors per packed index. Register order [3, 2, 1, 5], index order [1, 0, 3, 2]
+selector_pairs dd 0c3c3c3c3h, 0c3c3c2c3h, 0c3c3c1c3h, 0c3c3c5c3h, 0c3c3c3c2h, 0c3c3c2c2h
+    dd 0c3c3c1c2h, 0c3c3c5c2h, 0c3c3c3c1h, 0c3c3c2c1h, 0c3c3c1c1h, 0c3c3c5c1h
+    dd 0c3c3c3c5h, 0c3c3c2c5h, 0c3c3c1c5h, 0c3c3c5c5h, 0c2c3c3c3h, 0c2c3c2c3h
+    dd 0c2c3c1c3h, 0c2c3c5c3h, 0c2c3c3c2h, 0c2c3c2c2h, 0c2c3c1c2h, 0c2c3c5c2h
+    dd 0c2c3c3c1h, 0c2c3c2c1h, 0c2c3c1c1h, 0c2c3c5c1h, 0c2c3c3c5h, 0c2c3c2c5h
+    dd 0c2c3c1c5h, 0c2c3c5c5h, 0c1c3c3c3h, 0c1c3c2c3h, 0c1c3c1c3h, 0c1c3c5c3h
+    dd 0c1c3c3c2h, 0c1c3c2c2h, 0c1c3c1c2h, 0c1c3c5c2h, 0c1c3c3c1h, 0c1c3c2c1h
+    dd 0c1c3c1c1h, 0c1c3c5c1h, 0c1c3c3c5h, 0c1c3c2c5h, 0c1c3c1c5h, 0c1c3c5c5h
+    dd 0c5c3c3c3h, 0c5c3c2c3h, 0c5c3c1c3h, 0c5c3c5c3h, 0c5c3c3c2h, 0c5c3c2c2h
+    dd 0c5c3c1c2h, 0c5c3c5c2h, 0c5c3c3c1h, 0c5c3c2c1h, 0c5c3c1c1h, 0c5c3c5c1h
+    dd 0c5c3c3c5h, 0c5c3c2c5h, 0c5c3c1c5h, 0c5c3c5c5h, 0c3c2c3c3h, 0c3c2c2c3h
+    dd 0c3c2c1c3h, 0c3c2c5c3h, 0c3c2c3c2h, 0c3c2c2c2h, 0c3c2c1c2h, 0c3c2c5c2h
+    dd 0c3c2c3c1h, 0c3c2c2c1h, 0c3c2c1c1h, 0c3c2c5c1h, 0c3c2c3c5h, 0c3c2c2c5h
+    dd 0c3c2c1c5h, 0c3c2c5c5h, 0c2c2c3c3h, 0c2c2c2c3h, 0c2c2c1c3h, 0c2c2c5c3h
+    dd 0c2c2c3c2h, 0c2c2c2c2h, 0c2c2c1c2h, 0c2c2c5c2h, 0c2c2c3c1h, 0c2c2c2c1h
+    dd 0c2c2c1c1h, 0c2c2c5c1h, 0c2c2c3c5h, 0c2c2c2c5h, 0c2c2c1c5h, 0c2c2c5c5h
+    dd 0c1c2c3c3h, 0c1c2c2c3h, 0c1c2c1c3h, 0c1c2c5c3h, 0c1c2c3c2h, 0c1c2c2c2h
+    dd 0c1c2c1c2h, 0c1c2c5c2h, 0c1c2c3c1h, 0c1c2c2c1h, 0c1c2c1c1h, 0c1c2c5c1h
+    dd 0c1c2c3c5h, 0c1c2c2c5h, 0c1c2c1c5h, 0c1c2c5c5h, 0c5c2c3c3h, 0c5c2c2c3h
+    dd 0c5c2c1c3h, 0c5c2c5c3h, 0c5c2c3c2h, 0c5c2c2c2h, 0c5c2c1c2h, 0c5c2c5c2h
+    dd 0c5c2c3c1h, 0c5c2c2c1h, 0c5c2c1c1h, 0c5c2c5c1h, 0c5c2c3c5h, 0c5c2c2c5h
+    dd 0c5c2c1c5h, 0c5c2c5c5h, 0c3c1c3c3h, 0c3c1c2c3h, 0c3c1c1c3h, 0c3c1c5c3h
+    dd 0c3c1c3c2h, 0c3c1c2c2h, 0c3c1c1c2h, 0c3c1c5c2h, 0c3c1c3c1h, 0c3c1c2c1h
+    dd 0c3c1c1c1h, 0c3c1c5c1h, 0c3c1c3c5h, 0c3c1c2c5h, 0c3c1c1c5h, 0c3c1c5c5h
+    dd 0c2c1c3c3h, 0c2c1c2c3h, 0c2c1c1c3h, 0c2c1c5c3h, 0c2c1c3c2h, 0c2c1c2c2h
+    dd 0c2c1c1c2h, 0c2c1c5c2h, 0c2c1c3c1h, 0c2c1c2c1h, 0c2c1c1c1h, 0c2c1c5c1h
+    dd 0c2c1c3c5h, 0c2c1c2c5h, 0c2c1c1c5h, 0c2c1c5c5h, 0c1c1c3c3h, 0c1c1c2c3h
+    dd 0c1c1c1c3h, 0c1c1c5c3h, 0c1c1c3c2h, 0c1c1c2c2h, 0c1c1c1c2h, 0c1c1c5c2h
+    dd 0c1c1c3c1h, 0c1c1c2c1h, 0c1c1c1c1h, 0c1c1c5c1h, 0c1c1c3c5h, 0c1c1c2c5h
+    dd 0c1c1c1c5h, 0c1c1c5c5h, 0c5c1c3c3h, 0c5c1c2c3h, 0c5c1c1c3h, 0c5c1c5c3h
+    dd 0c5c1c3c2h, 0c5c1c2c2h, 0c5c1c1c2h, 0c5c1c5c2h, 0c5c1c3c1h, 0c5c1c2c1h
+    dd 0c5c1c1c1h, 0c5c1c5c1h, 0c5c1c3c5h, 0c5c1c2c5h, 0c5c1c1c5h, 0c5c1c5c5h
+    dd 0c3c5c3c3h, 0c3c5c2c3h, 0c3c5c1c3h, 0c3c5c5c3h, 0c3c5c3c2h, 0c3c5c2c2h
+    dd 0c3c5c1c2h, 0c3c5c5c2h, 0c3c5c3c1h, 0c3c5c2c1h, 0c3c5c1c1h, 0c3c5c5c1h
+    dd 0c3c5c3c5h, 0c3c5c2c5h, 0c3c5c1c5h, 0c3c5c5c5h, 0c2c5c3c3h, 0c2c5c2c3h
+    dd 0c2c5c1c3h, 0c2c5c5c3h, 0c2c5c3c2h, 0c2c5c2c2h, 0c2c5c1c2h, 0c2c5c5c2h
+    dd 0c2c5c3c1h, 0c2c5c2c1h, 0c2c5c1c1h, 0c2c5c5c1h, 0c2c5c3c5h, 0c2c5c2c5h
+    dd 0c2c5c1c5h, 0c2c5c5c5h, 0c1c5c3c3h, 0c1c5c2c3h, 0c1c5c1c3h, 0c1c5c5c3h
+    dd 0c1c5c3c2h, 0c1c5c2c2h, 0c1c5c1c2h, 0c1c5c5c2h, 0c1c5c3c1h, 0c1c5c2c1h
+    dd 0c1c5c1c1h, 0c1c5c5c1h, 0c1c5c3c5h, 0c1c5c2c5h, 0c1c5c1c5h, 0c1c5c5c5h
+    dd 0c5c5c3c3h, 0c5c5c2c3h, 0c5c5c1c3h, 0c5c5c5c3h, 0c5c5c3c2h, 0c5c5c2c2h
+    dd 0c5c5c1c2h, 0c5c5c5c2h, 0c5c5c3c1h, 0c5c5c2c1h, 0c5c5c1c1h, 0c5c5c5c1h
+    dd 0c5c5c3c5h, 0c5c5c2c5h, 0c5c5c1c5h, 0c5c5c5c5h
+; Four ModR/M selectors per packed index. Register order [3, 7, 1, 5], index order [2, 3, 0, 1]
+byte_selectors dd 0e3c3e3c3h, 0e3c7e3c3h, 0e3c1e3c3h, 0e3c5e3c3h, 0e7c3e3c3h, 0e7c7e3c3h
+    dd 0e7c1e3c3h, 0e7c5e3c3h, 0e1c3e3c3h, 0e1c7e3c3h, 0e1c1e3c3h, 0e1c5e3c3h
+    dd 0e5c3e3c3h, 0e5c7e3c3h, 0e5c1e3c3h, 0e5c5e3c3h, 0e3c3e3c7h, 0e3c7e3c7h
+    dd 0e3c1e3c7h, 0e3c5e3c7h, 0e7c3e3c7h, 0e7c7e3c7h, 0e7c1e3c7h, 0e7c5e3c7h
+    dd 0e1c3e3c7h, 0e1c7e3c7h, 0e1c1e3c7h, 0e1c5e3c7h, 0e5c3e3c7h, 0e5c7e3c7h
+    dd 0e5c1e3c7h, 0e5c5e3c7h, 0e3c3e3c1h, 0e3c7e3c1h, 0e3c1e3c1h, 0e3c5e3c1h
+    dd 0e7c3e3c1h, 0e7c7e3c1h, 0e7c1e3c1h, 0e7c5e3c1h, 0e1c3e3c1h, 0e1c7e3c1h
+    dd 0e1c1e3c1h, 0e1c5e3c1h, 0e5c3e3c1h, 0e5c7e3c1h, 0e5c1e3c1h, 0e5c5e3c1h
+    dd 0e3c3e3c5h, 0e3c7e3c5h, 0e3c1e3c5h, 0e3c5e3c5h, 0e7c3e3c5h, 0e7c7e3c5h
+    dd 0e7c1e3c5h, 0e7c5e3c5h, 0e1c3e3c5h, 0e1c7e3c5h, 0e1c1e3c5h, 0e1c5e3c5h
+    dd 0e5c3e3c5h, 0e5c7e3c5h, 0e5c1e3c5h, 0e5c5e3c5h, 0e3c3e7c3h, 0e3c7e7c3h
+    dd 0e3c1e7c3h, 0e3c5e7c3h, 0e7c3e7c3h, 0e7c7e7c3h, 0e7c1e7c3h, 0e7c5e7c3h
+    dd 0e1c3e7c3h, 0e1c7e7c3h, 0e1c1e7c3h, 0e1c5e7c3h, 0e5c3e7c3h, 0e5c7e7c3h
+    dd 0e5c1e7c3h, 0e5c5e7c3h, 0e3c3e7c7h, 0e3c7e7c7h, 0e3c1e7c7h, 0e3c5e7c7h
+    dd 0e7c3e7c7h, 0e7c7e7c7h, 0e7c1e7c7h, 0e7c5e7c7h, 0e1c3e7c7h, 0e1c7e7c7h
+    dd 0e1c1e7c7h, 0e1c5e7c7h, 0e5c3e7c7h, 0e5c7e7c7h, 0e5c1e7c7h, 0e5c5e7c7h
+    dd 0e3c3e7c1h, 0e3c7e7c1h, 0e3c1e7c1h, 0e3c5e7c1h, 0e7c3e7c1h, 0e7c7e7c1h
+    dd 0e7c1e7c1h, 0e7c5e7c1h, 0e1c3e7c1h, 0e1c7e7c1h, 0e1c1e7c1h, 0e1c5e7c1h
+    dd 0e5c3e7c1h, 0e5c7e7c1h, 0e5c1e7c1h, 0e5c5e7c1h, 0e3c3e7c5h, 0e3c7e7c5h
+    dd 0e3c1e7c5h, 0e3c5e7c5h, 0e7c3e7c5h, 0e7c7e7c5h, 0e7c1e7c5h, 0e7c5e7c5h
+    dd 0e1c3e7c5h, 0e1c7e7c5h, 0e1c1e7c5h, 0e1c5e7c5h, 0e5c3e7c5h, 0e5c7e7c5h
+    dd 0e5c1e7c5h, 0e5c5e7c5h, 0e3c3e1c3h, 0e3c7e1c3h, 0e3c1e1c3h, 0e3c5e1c3h
+    dd 0e7c3e1c3h, 0e7c7e1c3h, 0e7c1e1c3h, 0e7c5e1c3h, 0e1c3e1c3h, 0e1c7e1c3h
+    dd 0e1c1e1c3h, 0e1c5e1c3h, 0e5c3e1c3h, 0e5c7e1c3h, 0e5c1e1c3h, 0e5c5e1c3h
+    dd 0e3c3e1c7h, 0e3c7e1c7h, 0e3c1e1c7h, 0e3c5e1c7h, 0e7c3e1c7h, 0e7c7e1c7h
+    dd 0e7c1e1c7h, 0e7c5e1c7h, 0e1c3e1c7h, 0e1c7e1c7h, 0e1c1e1c7h, 0e1c5e1c7h
+    dd 0e5c3e1c7h, 0e5c7e1c7h, 0e5c1e1c7h, 0e5c5e1c7h, 0e3c3e1c1h, 0e3c7e1c1h
+    dd 0e3c1e1c1h, 0e3c5e1c1h, 0e7c3e1c1h, 0e7c7e1c1h, 0e7c1e1c1h, 0e7c5e1c1h
+    dd 0e1c3e1c1h, 0e1c7e1c1h, 0e1c1e1c1h, 0e1c5e1c1h, 0e5c3e1c1h, 0e5c7e1c1h
+    dd 0e5c1e1c1h, 0e5c5e1c1h, 0e3c3e1c5h, 0e3c7e1c5h, 0e3c1e1c5h, 0e3c5e1c5h
+    dd 0e7c3e1c5h, 0e7c7e1c5h, 0e7c1e1c5h, 0e7c5e1c5h, 0e1c3e1c5h, 0e1c7e1c5h
+    dd 0e1c1e1c5h, 0e1c5e1c5h, 0e5c3e1c5h, 0e5c7e1c5h, 0e5c1e1c5h, 0e5c5e1c5h
+    dd 0e3c3e5c3h, 0e3c7e5c3h, 0e3c1e5c3h, 0e3c5e5c3h, 0e7c3e5c3h, 0e7c7e5c3h
+    dd 0e7c1e5c3h, 0e7c5e5c3h, 0e1c3e5c3h, 0e1c7e5c3h, 0e1c1e5c3h, 0e1c5e5c3h
+    dd 0e5c3e5c3h, 0e5c7e5c3h, 0e5c1e5c3h, 0e5c5e5c3h, 0e3c3e5c7h, 0e3c7e5c7h
+    dd 0e3c1e5c7h, 0e3c5e5c7h, 0e7c3e5c7h, 0e7c7e5c7h, 0e7c1e5c7h, 0e7c5e5c7h
+    dd 0e1c3e5c7h, 0e1c7e5c7h, 0e1c1e5c7h, 0e1c5e5c7h, 0e5c3e5c7h, 0e5c7e5c7h
+    dd 0e5c1e5c7h, 0e5c5e5c7h, 0e3c3e5c1h, 0e3c7e5c1h, 0e3c1e5c1h, 0e3c5e5c1h
+    dd 0e7c3e5c1h, 0e7c7e5c1h, 0e7c1e5c1h, 0e7c5e5c1h, 0e1c3e5c1h, 0e1c7e5c1h
+    dd 0e1c1e5c1h, 0e1c5e5c1h, 0e5c3e5c1h, 0e5c7e5c1h, 0e5c1e5c1h, 0e5c5e5c1h
+    dd 0e3c3e5c5h, 0e3c7e5c5h, 0e3c1e5c5h, 0e3c5e5c5h, 0e7c3e5c5h, 0e7c7e5c5h
+    dd 0e7c1e5c5h, 0e7c5e5c5h, 0e1c3e5c5h, 0e1c7e5c5h, 0e1c1e5c5h, 0e1c5e5c5h
+    dd 0e5c3e5c5h, 0e5c7e5c5h, 0e5c1e5c5h, 0e5c5e5c5h
+dispatch_a dd offset FLAT:mve_block_a_0_, offset FLAT:mve_block_a_1_, offset FLAT:mve_block_a_2_, offset FLAT:mve_block_a_3_, offset FLAT:mve_block_a_4_, offset FLAT:mve_block_a_5_
+    dd offset FLAT:mve_block_a_6_, offset FLAT:mve_block_a_7_, offset FLAT:mve_block_a_8_, offset FLAT:mve_block_a_9_, offset FLAT:mve_block_a_a_, offset FLAT:mve_block_a_b_
+    dd offset FLAT:mve_block_a_c_, offset FLAT:mve_block_a_d_, offset FLAT:mve_block_a_e_, offset FLAT:mve_block_a_f_
+.code
 
 ; Packed 8-bit blocks. Each pair uses two return addresses and a table jump.
 public _movie_decode_packed
@@ -3881,6 +4072,12 @@ loc_48a044:
     sub     edi, dword ptr [ebp - 010h]
     ret
 
+.data
+dispatch_b dd offset FLAT:mve_block_b_0_, offset FLAT:mve_block_b_1_, offset FLAT:mve_block_b_2_, offset FLAT:mve_block_b_3_, offset FLAT:mve_block_b_4_, offset FLAT:mve_block_b_5_
+    dd offset FLAT:mve_block_b_6_, offset FLAT:mve_block_b_7_, offset FLAT:mve_block_b_8_, offset FLAT:mve_block_b_9_, offset FLAT:mve_block_b_a_, offset FLAT:mve_block_b_b_
+    dd offset FLAT:mve_block_b_c_, offset FLAT:mve_block_b_d_, offset FLAT:mve_block_b_e_, offset FLAT:mve_block_b_f_
+.code
+
 ; Scaled 8-bit blocks. The two handlers share the driver frame.
 public _movie_decode_packed_scaled
 ; ESI reads the block stream. EDI addresses the destination.
@@ -5624,6 +5821,104 @@ loc_48b1b4:
     mov     dword ptr [edi + 4], ebx
     sub     edi, dword ptr [ebp - 010h]
     ret
+
+.data
+; Four ModR/M selectors per packed index. Register order [3, 1], index order [0, 1, 2, 3]
+binary_linear dd 0c3c3c3c3h, 0c3c3c3c1h, 0c3c3c1c3h, 0c3c3c1c1h, 0c3c1c3c3h, 0c3c1c3c1h
+    dd 0c3c1c1c3h, 0c3c1c1c1h, 0c1c3c3c3h, 0c1c3c3c1h, 0c1c3c1c3h, 0c1c3c1c1h
+    dd 0c1c1c3c3h, 0c1c1c3c1h, 0c1c1c1c3h, 0c1c1c1c1h
+; Four ModR/M selectors per packed index. Register order [3, 2, 1, 5], index order [0, 1, 2, 3]
+store_selectors dd 05f5f5f5fh, 05f5f5f57h, 05f5f5f4fh, 05f5f5f6fh, 05f5f575fh, 05f5f5757h
+    dd 05f5f574fh, 05f5f576fh, 05f5f4f5fh, 05f5f4f57h, 05f5f4f4fh, 05f5f4f6fh
+    dd 05f5f6f5fh, 05f5f6f57h, 05f5f6f4fh, 05f5f6f6fh, 05f575f5fh, 05f575f57h
+    dd 05f575f4fh, 05f575f6fh, 05f57575fh, 05f575757h, 05f57574fh, 05f57576fh
+    dd 05f574f5fh, 05f574f57h, 05f574f4fh, 05f574f6fh, 05f576f5fh, 05f576f57h
+    dd 05f576f4fh, 05f576f6fh, 05f4f5f5fh, 05f4f5f57h, 05f4f5f4fh, 05f4f5f6fh
+    dd 05f4f575fh, 05f4f5757h, 05f4f574fh, 05f4f576fh, 05f4f4f5fh, 05f4f4f57h
+    dd 05f4f4f4fh, 05f4f4f6fh, 05f4f6f5fh, 05f4f6f57h, 05f4f6f4fh, 05f4f6f6fh
+    dd 05f6f5f5fh, 05f6f5f57h, 05f6f5f4fh, 05f6f5f6fh, 05f6f575fh, 05f6f5757h
+    dd 05f6f574fh, 05f6f576fh, 05f6f4f5fh, 05f6f4f57h, 05f6f4f4fh, 05f6f4f6fh
+    dd 05f6f6f5fh, 05f6f6f57h, 05f6f6f4fh, 05f6f6f6fh, 0575f5f5fh, 0575f5f57h
+    dd 0575f5f4fh, 0575f5f6fh, 0575f575fh, 0575f5757h, 0575f574fh, 0575f576fh
+    dd 0575f4f5fh, 0575f4f57h, 0575f4f4fh, 0575f4f6fh, 0575f6f5fh, 0575f6f57h
+    dd 0575f6f4fh, 0575f6f6fh, 057575f5fh, 057575f57h, 057575f4fh, 057575f6fh
+    dd 05757575fh, 057575757h, 05757574fh, 05757576fh, 057574f5fh, 057574f57h
+    dd 057574f4fh, 057574f6fh, 057576f5fh, 057576f57h, 057576f4fh, 057576f6fh
+    dd 0574f5f5fh, 0574f5f57h, 0574f5f4fh, 0574f5f6fh, 0574f575fh, 0574f5757h
+    dd 0574f574fh, 0574f576fh, 0574f4f5fh, 0574f4f57h, 0574f4f4fh, 0574f4f6fh
+    dd 0574f6f5fh, 0574f6f57h, 0574f6f4fh, 0574f6f6fh, 0576f5f5fh, 0576f5f57h
+    dd 0576f5f4fh, 0576f5f6fh, 0576f575fh, 0576f5757h, 0576f574fh, 0576f576fh
+    dd 0576f4f5fh, 0576f4f57h, 0576f4f4fh, 0576f4f6fh, 0576f6f5fh, 0576f6f57h
+    dd 0576f6f4fh, 0576f6f6fh, 04f5f5f5fh, 04f5f5f57h, 04f5f5f4fh, 04f5f5f6fh
+    dd 04f5f575fh, 04f5f5757h, 04f5f574fh, 04f5f576fh, 04f5f4f5fh, 04f5f4f57h
+    dd 04f5f4f4fh, 04f5f4f6fh, 04f5f6f5fh, 04f5f6f57h, 04f5f6f4fh, 04f5f6f6fh
+    dd 04f575f5fh, 04f575f57h, 04f575f4fh, 04f575f6fh, 04f57575fh, 04f575757h
+    dd 04f57574fh, 04f57576fh, 04f574f5fh, 04f574f57h, 04f574f4fh, 04f574f6fh
+    dd 04f576f5fh, 04f576f57h, 04f576f4fh, 04f576f6fh, 04f4f5f5fh, 04f4f5f57h
+    dd 04f4f5f4fh, 04f4f5f6fh, 04f4f575fh, 04f4f5757h, 04f4f574fh, 04f4f576fh
+    dd 04f4f4f5fh, 04f4f4f57h, 04f4f4f4fh, 04f4f4f6fh, 04f4f6f5fh, 04f4f6f57h
+    dd 04f4f6f4fh, 04f4f6f6fh, 04f6f5f5fh, 04f6f5f57h, 04f6f5f4fh, 04f6f5f6fh
+    dd 04f6f575fh, 04f6f5757h, 04f6f574fh, 04f6f576fh, 04f6f4f5fh, 04f6f4f57h
+    dd 04f6f4f4fh, 04f6f4f6fh, 04f6f6f5fh, 04f6f6f57h, 04f6f6f4fh, 04f6f6f6fh
+    dd 06f5f5f5fh, 06f5f5f57h, 06f5f5f4fh, 06f5f5f6fh, 06f5f575fh, 06f5f5757h
+    dd 06f5f574fh, 06f5f576fh, 06f5f4f5fh, 06f5f4f57h, 06f5f4f4fh, 06f5f4f6fh
+    dd 06f5f6f5fh, 06f5f6f57h, 06f5f6f4fh, 06f5f6f6fh, 06f575f5fh, 06f575f57h
+    dd 06f575f4fh, 06f575f6fh, 06f57575fh, 06f575757h, 06f57574fh, 06f57576fh
+    dd 06f574f5fh, 06f574f57h, 06f574f4fh, 06f574f6fh, 06f576f5fh, 06f576f57h
+    dd 06f576f4fh, 06f576f6fh, 06f4f5f5fh, 06f4f5f57h, 06f4f5f4fh, 06f4f5f6fh
+    dd 06f4f575fh, 06f4f5757h, 06f4f574fh, 06f4f576fh, 06f4f4f5fh, 06f4f4f57h
+    dd 06f4f4f4fh, 06f4f4f6fh, 06f4f6f5fh, 06f4f6f57h, 06f4f6f4fh, 06f4f6f6fh
+    dd 06f6f5f5fh, 06f6f5f57h, 06f6f5f4fh, 06f6f5f6fh, 06f6f575fh, 06f6f5757h
+    dd 06f6f574fh, 06f6f576fh, 06f6f4f5fh, 06f6f4f57h, 06f6f4f4fh, 06f6f4f6fh
+    dd 06f6f6f5fh, 06f6f6f57h, 06f6f6f4fh, 06f6f6f6fh
+; Four ModR/M selectors per packed index. Register order [3, 2, 1, 5], index order [0, 1, 2, 3]
+word_selectors dd 0c3c3c3c3h, 0c3c3c3c2h, 0c3c3c3c1h, 0c3c3c3c5h, 0c3c3c2c3h, 0c3c3c2c2h
+    dd 0c3c3c2c1h, 0c3c3c2c5h, 0c3c3c1c3h, 0c3c3c1c2h, 0c3c3c1c1h, 0c3c3c1c5h
+    dd 0c3c3c5c3h, 0c3c3c5c2h, 0c3c3c5c1h, 0c3c3c5c5h, 0c3c2c3c3h, 0c3c2c3c2h
+    dd 0c3c2c3c1h, 0c3c2c3c5h, 0c3c2c2c3h, 0c3c2c2c2h, 0c3c2c2c1h, 0c3c2c2c5h
+    dd 0c3c2c1c3h, 0c3c2c1c2h, 0c3c2c1c1h, 0c3c2c1c5h, 0c3c2c5c3h, 0c3c2c5c2h
+    dd 0c3c2c5c1h, 0c3c2c5c5h, 0c3c1c3c3h, 0c3c1c3c2h, 0c3c1c3c1h, 0c3c1c3c5h
+    dd 0c3c1c2c3h, 0c3c1c2c2h, 0c3c1c2c1h, 0c3c1c2c5h, 0c3c1c1c3h, 0c3c1c1c2h
+    dd 0c3c1c1c1h, 0c3c1c1c5h, 0c3c1c5c3h, 0c3c1c5c2h, 0c3c1c5c1h, 0c3c1c5c5h
+    dd 0c3c5c3c3h, 0c3c5c3c2h, 0c3c5c3c1h, 0c3c5c3c5h, 0c3c5c2c3h, 0c3c5c2c2h
+    dd 0c3c5c2c1h, 0c3c5c2c5h, 0c3c5c1c3h, 0c3c5c1c2h, 0c3c5c1c1h, 0c3c5c1c5h
+    dd 0c3c5c5c3h, 0c3c5c5c2h, 0c3c5c5c1h, 0c3c5c5c5h, 0c2c3c3c3h, 0c2c3c3c2h
+    dd 0c2c3c3c1h, 0c2c3c3c5h, 0c2c3c2c3h, 0c2c3c2c2h, 0c2c3c2c1h, 0c2c3c2c5h
+    dd 0c2c3c1c3h, 0c2c3c1c2h, 0c2c3c1c1h, 0c2c3c1c5h, 0c2c3c5c3h, 0c2c3c5c2h
+    dd 0c2c3c5c1h, 0c2c3c5c5h, 0c2c2c3c3h, 0c2c2c3c2h, 0c2c2c3c1h, 0c2c2c3c5h
+    dd 0c2c2c2c3h, 0c2c2c2c2h, 0c2c2c2c1h, 0c2c2c2c5h, 0c2c2c1c3h, 0c2c2c1c2h
+    dd 0c2c2c1c1h, 0c2c2c1c5h, 0c2c2c5c3h, 0c2c2c5c2h, 0c2c2c5c1h, 0c2c2c5c5h
+    dd 0c2c1c3c3h, 0c2c1c3c2h, 0c2c1c3c1h, 0c2c1c3c5h, 0c2c1c2c3h, 0c2c1c2c2h
+    dd 0c2c1c2c1h, 0c2c1c2c5h, 0c2c1c1c3h, 0c2c1c1c2h, 0c2c1c1c1h, 0c2c1c1c5h
+    dd 0c2c1c5c3h, 0c2c1c5c2h, 0c2c1c5c1h, 0c2c1c5c5h, 0c2c5c3c3h, 0c2c5c3c2h
+    dd 0c2c5c3c1h, 0c2c5c3c5h, 0c2c5c2c3h, 0c2c5c2c2h, 0c2c5c2c1h, 0c2c5c2c5h
+    dd 0c2c5c1c3h, 0c2c5c1c2h, 0c2c5c1c1h, 0c2c5c1c5h, 0c2c5c5c3h, 0c2c5c5c2h
+    dd 0c2c5c5c1h, 0c2c5c5c5h, 0c1c3c3c3h, 0c1c3c3c2h, 0c1c3c3c1h, 0c1c3c3c5h
+    dd 0c1c3c2c3h, 0c1c3c2c2h, 0c1c3c2c1h, 0c1c3c2c5h, 0c1c3c1c3h, 0c1c3c1c2h
+    dd 0c1c3c1c1h, 0c1c3c1c5h, 0c1c3c5c3h, 0c1c3c5c2h, 0c1c3c5c1h, 0c1c3c5c5h
+    dd 0c1c2c3c3h, 0c1c2c3c2h, 0c1c2c3c1h, 0c1c2c3c5h, 0c1c2c2c3h, 0c1c2c2c2h
+    dd 0c1c2c2c1h, 0c1c2c2c5h, 0c1c2c1c3h, 0c1c2c1c2h, 0c1c2c1c1h, 0c1c2c1c5h
+    dd 0c1c2c5c3h, 0c1c2c5c2h, 0c1c2c5c1h, 0c1c2c5c5h, 0c1c1c3c3h, 0c1c1c3c2h
+    dd 0c1c1c3c1h, 0c1c1c3c5h, 0c1c1c2c3h, 0c1c1c2c2h, 0c1c1c2c1h, 0c1c1c2c5h
+    dd 0c1c1c1c3h, 0c1c1c1c2h, 0c1c1c1c1h, 0c1c1c1c5h, 0c1c1c5c3h, 0c1c1c5c2h
+    dd 0c1c1c5c1h, 0c1c1c5c5h, 0c1c5c3c3h, 0c1c5c3c2h, 0c1c5c3c1h, 0c1c5c3c5h
+    dd 0c1c5c2c3h, 0c1c5c2c2h, 0c1c5c2c1h, 0c1c5c2c5h, 0c1c5c1c3h, 0c1c5c1c2h
+    dd 0c1c5c1c1h, 0c1c5c1c5h, 0c1c5c5c3h, 0c1c5c5c2h, 0c1c5c5c1h, 0c1c5c5c5h
+    dd 0c5c3c3c3h, 0c5c3c3c2h, 0c5c3c3c1h, 0c5c3c3c5h, 0c5c3c2c3h, 0c5c3c2c2h
+    dd 0c5c3c2c1h, 0c5c3c2c5h, 0c5c3c1c3h, 0c5c3c1c2h, 0c5c3c1c1h, 0c5c3c1c5h
+    dd 0c5c3c5c3h, 0c5c3c5c2h, 0c5c3c5c1h, 0c5c3c5c5h, 0c5c2c3c3h, 0c5c2c3c2h
+    dd 0c5c2c3c1h, 0c5c2c3c5h, 0c5c2c2c3h, 0c5c2c2c2h, 0c5c2c2c1h, 0c5c2c2c5h
+    dd 0c5c2c1c3h, 0c5c2c1c2h, 0c5c2c1c1h, 0c5c2c1c5h, 0c5c2c5c3h, 0c5c2c5c2h
+    dd 0c5c2c5c1h, 0c5c2c5c5h, 0c5c1c3c3h, 0c5c1c3c2h, 0c5c1c3c1h, 0c5c1c3c5h
+    dd 0c5c1c2c3h, 0c5c1c2c2h, 0c5c1c2c1h, 0c5c1c2c5h, 0c5c1c1c3h, 0c5c1c1c2h
+    dd 0c5c1c1c1h, 0c5c1c1c5h, 0c5c1c5c3h, 0c5c1c5c2h, 0c5c1c5c1h, 0c5c1c5c5h
+    dd 0c5c5c3c3h, 0c5c5c3c2h, 0c5c5c3c1h, 0c5c5c3c5h, 0c5c5c2c3h, 0c5c5c2c2h
+    dd 0c5c5c2c1h, 0c5c5c2c5h, 0c5c5c1c3h, 0c5c5c1c2h, 0c5c5c1c1h, 0c5c5c1c5h
+    dd 0c5c5c5c3h, 0c5c5c5c2h, 0c5c5c5c1h, 0c5c5c5c5h
+dispatch_c dd offset FLAT:mve_block_c_0_, offset FLAT:mve_block_c_1_, offset FLAT:mve_block_c_2_, offset FLAT:mve_block_c_3_, offset FLAT:mve_block_c_4_, offset FLAT:mve_block_c_5_
+    dd offset FLAT:mve_block_c_6_, offset FLAT:mve_block_c_7_, offset FLAT:mve_block_c_8_, offset FLAT:mve_block_c_9_, offset FLAT:mve_block_c_a_, offset FLAT:mve_block_c_b_
+    dd offset FLAT:mve_block_c_c_, offset FLAT:mve_block_c_d_, offset FLAT:mve_block_c_e_, offset FLAT:mve_block_c_f_
+.code
 
 ; High-color blocks. Dispatch is by low nibble, then high nibble.
 public _movie_decode_packed_hicolor
@@ -10142,288 +10437,8 @@ loc_48e0f1:
     out     dx, ax
     leave
     ret
-.data
-; Signed vertical byte to row displacement, initialized by _movie_decode_tables.
-row_offsets dd 256 dup (0)
-; Signed x in the low byte, signed y in the high byte.
-near_vectors dw 0f8f8h, 0f8f9h, 0f8fah, 0f8fbh, 0f8fch, 0f8fdh
-    dw 0f8feh, 0f8ffh, 0f800h, 0f801h, 0f802h, 0f803h
-    dw 0f804h, 0f805h, 0f806h, 0f807h, 0f9f8h, 0f9f9h
-    dw 0f9fah, 0f9fbh, 0f9fch, 0f9fdh, 0f9feh, 0f9ffh
-    dw 0f900h, 0f901h, 0f902h, 0f903h, 0f904h, 0f905h
-    dw 0f906h, 0f907h, 0faf8h, 0faf9h, 0fafah, 0fafbh
-    dw 0fafch, 0fafdh, 0fafeh, 0faffh, 0fa00h, 0fa01h
-    dw 0fa02h, 0fa03h, 0fa04h, 0fa05h, 0fa06h, 0fa07h
-    dw 0fbf8h, 0fbf9h, 0fbfah, 0fbfbh, 0fbfch, 0fbfdh
-    dw 0fbfeh, 0fbffh, 0fb00h, 0fb01h, 0fb02h, 0fb03h
-    dw 0fb04h, 0fb05h, 0fb06h, 0fb07h, 0fcf8h, 0fcf9h
-    dw 0fcfah, 0fcfbh, 0fcfch, 0fcfdh, 0fcfeh, 0fcffh
-    dw 0fc00h, 0fc01h, 0fc02h, 0fc03h, 0fc04h, 0fc05h
-    dw 0fc06h, 0fc07h, 0fdf8h, 0fdf9h, 0fdfah, 0fdfbh
-    dw 0fdfch, 0fdfdh, 0fdfeh, 0fdffh, 0fd00h, 0fd01h
-    dw 0fd02h, 0fd03h, 0fd04h, 0fd05h, 0fd06h, 0fd07h
-    dw 0fef8h, 0fef9h, 0fefah, 0fefbh, 0fefch, 0fefdh
-    dw 0fefeh, 0feffh, 0fe00h, 0fe01h, 0fe02h, 0fe03h
-    dw 0fe04h, 0fe05h, 0fe06h, 0fe07h, 0fff8h, 0fff9h
-    dw 0fffah, 0fffbh, 0fffch, 0fffdh, 0fffeh, 0ffffh
-    dw 0ff00h, 0ff01h, 0ff02h, 0ff03h, 0ff04h, 0ff05h
-    dw 0ff06h, 0ff07h, 000f8h, 000f9h, 000fah, 000fbh
-    dw 000fch, 000fdh, 000feh, 000ffh, 00000h, 00001h
-    dw 00002h, 00003h, 00004h, 00005h, 00006h, 00007h
-    dw 001f8h, 001f9h, 001fah, 001fbh, 001fch, 001fdh
-    dw 001feh, 001ffh, 00100h, 00101h, 00102h, 00103h
-    dw 00104h, 00105h, 00106h, 00107h, 002f8h, 002f9h
-    dw 002fah, 002fbh, 002fch, 002fdh, 002feh, 002ffh
-    dw 00200h, 00201h, 00202h, 00203h, 00204h, 00205h
-    dw 00206h, 00207h, 003f8h, 003f9h, 003fah, 003fbh
-    dw 003fch, 003fdh, 003feh, 003ffh, 00300h, 00301h
-    dw 00302h, 00303h, 00304h, 00305h, 00306h, 00307h
-    dw 004f8h, 004f9h, 004fah, 004fbh, 004fch, 004fdh
-    dw 004feh, 004ffh, 00400h, 00401h, 00402h, 00403h
-    dw 00404h, 00405h, 00406h, 00407h, 005f8h, 005f9h
-    dw 005fah, 005fbh, 005fch, 005fdh, 005feh, 005ffh
-    dw 00500h, 00501h, 00502h, 00503h, 00504h, 00505h
-    dw 00506h, 00507h, 006f8h, 006f9h, 006fah, 006fbh
-    dw 006fch, 006fdh, 006feh, 006ffh, 00600h, 00601h
-    dw 00602h, 00603h, 00604h, 00605h, 00606h, 00607h
-    dw 007f8h, 007f9h, 007fah, 007fbh, 007fch, 007fdh
-    dw 007feh, 007ffh, 00700h, 00701h, 00702h, 00703h
-    dw 00704h, 00705h, 00706h, 00707h
-; Signed x in the low byte, signed y in the high byte.
-motion_pairs dw 00008h, 00009h, 0000ah, 0000bh, 0000ch, 0000dh
-    dw 0000eh, 00108h, 00109h, 0010ah, 0010bh, 0010ch
-    dw 0010dh, 0010eh, 00208h, 00209h, 0020ah, 0020bh
-    dw 0020ch, 0020dh, 0020eh, 00308h, 00309h, 0030ah
-    dw 0030bh, 0030ch, 0030dh, 0030eh, 00408h, 00409h
-    dw 0040ah, 0040bh, 0040ch, 0040dh, 0040eh, 00508h
-    dw 00509h, 0050ah, 0050bh, 0050ch, 0050dh, 0050eh
-    dw 00608h, 00609h, 0060ah, 0060bh, 0060ch, 0060dh
-    dw 0060eh, 00708h, 00709h, 0070ah, 0070bh, 0070ch
-    dw 0070dh, 0070eh, 008f2h, 008f3h, 008f4h, 008f5h
-    dw 008f6h, 008f7h, 008f8h, 008f9h, 008fah, 008fbh
-    dw 008fch, 008fdh, 008feh, 008ffh, 00800h, 00801h
-    dw 00802h, 00803h, 00804h, 00805h, 00806h, 00807h
-    dw 00808h, 00809h, 0080ah, 0080bh, 0080ch, 0080dh
-    dw 0080eh, 009f2h, 009f3h, 009f4h, 009f5h, 009f6h
-    dw 009f7h, 009f8h, 009f9h, 009fah, 009fbh, 009fch
-    dw 009fdh, 009feh, 009ffh, 00900h, 00901h, 00902h
-    dw 00903h, 00904h, 00905h, 00906h, 00907h, 00908h
-    dw 00909h, 0090ah, 0090bh, 0090ch, 0090dh, 0090eh
-    dw 00af2h, 00af3h, 00af4h, 00af5h, 00af6h, 00af7h
-    dw 00af8h, 00af9h, 00afah, 00afbh, 00afch, 00afdh
-    dw 00afeh, 00affh, 00a00h, 00a01h, 00a02h, 00a03h
-    dw 00a04h, 00a05h, 00a06h, 00a07h, 00a08h, 00a09h
-    dw 00a0ah, 00a0bh, 00a0ch, 00a0dh, 00a0eh, 00bf2h
-    dw 00bf3h, 00bf4h, 00bf5h, 00bf6h, 00bf7h, 00bf8h
-    dw 00bf9h, 00bfah, 00bfbh, 00bfch, 00bfdh, 00bfeh
-    dw 00bffh, 00b00h, 00b01h, 00b02h, 00b03h, 00b04h
-    dw 00b05h, 00b06h, 00b07h, 00b08h, 00b09h, 00b0ah
-    dw 00b0bh, 00b0ch, 00b0dh, 00b0eh, 00cf2h, 00cf3h
-    dw 00cf4h, 00cf5h, 00cf6h, 00cf7h, 00cf8h, 00cf9h
-    dw 00cfah, 00cfbh, 00cfch, 00cfdh, 00cfeh, 00cffh
-    dw 00c00h, 00c01h, 00c02h, 00c03h, 00c04h, 00c05h
-    dw 00c06h, 00c07h, 00c08h, 00c09h, 00c0ah, 00c0bh
-    dw 00c0ch, 00c0dh, 00c0eh, 00df2h, 00df3h, 00df4h
-    dw 00df5h, 00df6h, 00df7h, 00df8h, 00df9h, 00dfah
-    dw 00dfbh, 00dfch, 00dfdh, 00dfeh, 00dffh, 00d00h
-    dw 00d01h, 00d02h, 00d03h, 00d04h, 00d05h, 00d06h
-    dw 00d07h, 00d08h, 00d09h, 00d0ah, 00d0bh, 00d0ch
-    dw 00d0dh, 00d0eh, 00ef2h, 00ef3h, 00ef4h, 00ef5h
-    dw 00ef6h, 00ef7h, 00ef8h, 00ef9h, 00efah, 00efbh
-    dw 00efch, 00efdh, 00efeh, 00effh, 00e00h, 00e01h
-    dw 00e02h, 00e03h, 00e04h, 00e05h, 00e06h, 00e07h
-    dw 00e08h, 00e09h, 00e0ah, 00e0bh
-; Four ModR/M selectors per packed index. Register order [3, 1], index order [1, 0, 3, 2]
-binary_swapped dd 0c3c3c3c3h, 0c3c3c1c3h, 0c3c3c3c1h, 0c3c3c1c1h, 0c1c3c3c3h, 0c1c3c1c3h
-    dd 0c1c3c3c1h, 0c1c3c1c1h, 0c3c1c3c3h, 0c3c1c1c3h, 0c3c1c3c1h, 0c3c1c1c1h
-    dd 0c1c1c3c3h, 0c1c1c1c3h, 0c1c1c3c1h, 0c1c1c1c1h
-; Four ModR/M selectors per packed index. Register order [3, 2, 1, 5], index order [1, 0, 3, 2]
-selector_pairs dd 0c3c3c3c3h, 0c3c3c2c3h, 0c3c3c1c3h, 0c3c3c5c3h, 0c3c3c3c2h, 0c3c3c2c2h
-    dd 0c3c3c1c2h, 0c3c3c5c2h, 0c3c3c3c1h, 0c3c3c2c1h, 0c3c3c1c1h, 0c3c3c5c1h
-    dd 0c3c3c3c5h, 0c3c3c2c5h, 0c3c3c1c5h, 0c3c3c5c5h, 0c2c3c3c3h, 0c2c3c2c3h
-    dd 0c2c3c1c3h, 0c2c3c5c3h, 0c2c3c3c2h, 0c2c3c2c2h, 0c2c3c1c2h, 0c2c3c5c2h
-    dd 0c2c3c3c1h, 0c2c3c2c1h, 0c2c3c1c1h, 0c2c3c5c1h, 0c2c3c3c5h, 0c2c3c2c5h
-    dd 0c2c3c1c5h, 0c2c3c5c5h, 0c1c3c3c3h, 0c1c3c2c3h, 0c1c3c1c3h, 0c1c3c5c3h
-    dd 0c1c3c3c2h, 0c1c3c2c2h, 0c1c3c1c2h, 0c1c3c5c2h, 0c1c3c3c1h, 0c1c3c2c1h
-    dd 0c1c3c1c1h, 0c1c3c5c1h, 0c1c3c3c5h, 0c1c3c2c5h, 0c1c3c1c5h, 0c1c3c5c5h
-    dd 0c5c3c3c3h, 0c5c3c2c3h, 0c5c3c1c3h, 0c5c3c5c3h, 0c5c3c3c2h, 0c5c3c2c2h
-    dd 0c5c3c1c2h, 0c5c3c5c2h, 0c5c3c3c1h, 0c5c3c2c1h, 0c5c3c1c1h, 0c5c3c5c1h
-    dd 0c5c3c3c5h, 0c5c3c2c5h, 0c5c3c1c5h, 0c5c3c5c5h, 0c3c2c3c3h, 0c3c2c2c3h
-    dd 0c3c2c1c3h, 0c3c2c5c3h, 0c3c2c3c2h, 0c3c2c2c2h, 0c3c2c1c2h, 0c3c2c5c2h
-    dd 0c3c2c3c1h, 0c3c2c2c1h, 0c3c2c1c1h, 0c3c2c5c1h, 0c3c2c3c5h, 0c3c2c2c5h
-    dd 0c3c2c1c5h, 0c3c2c5c5h, 0c2c2c3c3h, 0c2c2c2c3h, 0c2c2c1c3h, 0c2c2c5c3h
-    dd 0c2c2c3c2h, 0c2c2c2c2h, 0c2c2c1c2h, 0c2c2c5c2h, 0c2c2c3c1h, 0c2c2c2c1h
-    dd 0c2c2c1c1h, 0c2c2c5c1h, 0c2c2c3c5h, 0c2c2c2c5h, 0c2c2c1c5h, 0c2c2c5c5h
-    dd 0c1c2c3c3h, 0c1c2c2c3h, 0c1c2c1c3h, 0c1c2c5c3h, 0c1c2c3c2h, 0c1c2c2c2h
-    dd 0c1c2c1c2h, 0c1c2c5c2h, 0c1c2c3c1h, 0c1c2c2c1h, 0c1c2c1c1h, 0c1c2c5c1h
-    dd 0c1c2c3c5h, 0c1c2c2c5h, 0c1c2c1c5h, 0c1c2c5c5h, 0c5c2c3c3h, 0c5c2c2c3h
-    dd 0c5c2c1c3h, 0c5c2c5c3h, 0c5c2c3c2h, 0c5c2c2c2h, 0c5c2c1c2h, 0c5c2c5c2h
-    dd 0c5c2c3c1h, 0c5c2c2c1h, 0c5c2c1c1h, 0c5c2c5c1h, 0c5c2c3c5h, 0c5c2c2c5h
-    dd 0c5c2c1c5h, 0c5c2c5c5h, 0c3c1c3c3h, 0c3c1c2c3h, 0c3c1c1c3h, 0c3c1c5c3h
-    dd 0c3c1c3c2h, 0c3c1c2c2h, 0c3c1c1c2h, 0c3c1c5c2h, 0c3c1c3c1h, 0c3c1c2c1h
-    dd 0c3c1c1c1h, 0c3c1c5c1h, 0c3c1c3c5h, 0c3c1c2c5h, 0c3c1c1c5h, 0c3c1c5c5h
-    dd 0c2c1c3c3h, 0c2c1c2c3h, 0c2c1c1c3h, 0c2c1c5c3h, 0c2c1c3c2h, 0c2c1c2c2h
-    dd 0c2c1c1c2h, 0c2c1c5c2h, 0c2c1c3c1h, 0c2c1c2c1h, 0c2c1c1c1h, 0c2c1c5c1h
-    dd 0c2c1c3c5h, 0c2c1c2c5h, 0c2c1c1c5h, 0c2c1c5c5h, 0c1c1c3c3h, 0c1c1c2c3h
-    dd 0c1c1c1c3h, 0c1c1c5c3h, 0c1c1c3c2h, 0c1c1c2c2h, 0c1c1c1c2h, 0c1c1c5c2h
-    dd 0c1c1c3c1h, 0c1c1c2c1h, 0c1c1c1c1h, 0c1c1c5c1h, 0c1c1c3c5h, 0c1c1c2c5h
-    dd 0c1c1c1c5h, 0c1c1c5c5h, 0c5c1c3c3h, 0c5c1c2c3h, 0c5c1c1c3h, 0c5c1c5c3h
-    dd 0c5c1c3c2h, 0c5c1c2c2h, 0c5c1c1c2h, 0c5c1c5c2h, 0c5c1c3c1h, 0c5c1c2c1h
-    dd 0c5c1c1c1h, 0c5c1c5c1h, 0c5c1c3c5h, 0c5c1c2c5h, 0c5c1c1c5h, 0c5c1c5c5h
-    dd 0c3c5c3c3h, 0c3c5c2c3h, 0c3c5c1c3h, 0c3c5c5c3h, 0c3c5c3c2h, 0c3c5c2c2h
-    dd 0c3c5c1c2h, 0c3c5c5c2h, 0c3c5c3c1h, 0c3c5c2c1h, 0c3c5c1c1h, 0c3c5c5c1h
-    dd 0c3c5c3c5h, 0c3c5c2c5h, 0c3c5c1c5h, 0c3c5c5c5h, 0c2c5c3c3h, 0c2c5c2c3h
-    dd 0c2c5c1c3h, 0c2c5c5c3h, 0c2c5c3c2h, 0c2c5c2c2h, 0c2c5c1c2h, 0c2c5c5c2h
-    dd 0c2c5c3c1h, 0c2c5c2c1h, 0c2c5c1c1h, 0c2c5c5c1h, 0c2c5c3c5h, 0c2c5c2c5h
-    dd 0c2c5c1c5h, 0c2c5c5c5h, 0c1c5c3c3h, 0c1c5c2c3h, 0c1c5c1c3h, 0c1c5c5c3h
-    dd 0c1c5c3c2h, 0c1c5c2c2h, 0c1c5c1c2h, 0c1c5c5c2h, 0c1c5c3c1h, 0c1c5c2c1h
-    dd 0c1c5c1c1h, 0c1c5c5c1h, 0c1c5c3c5h, 0c1c5c2c5h, 0c1c5c1c5h, 0c1c5c5c5h
-    dd 0c5c5c3c3h, 0c5c5c2c3h, 0c5c5c1c3h, 0c5c5c5c3h, 0c5c5c3c2h, 0c5c5c2c2h
-    dd 0c5c5c1c2h, 0c5c5c5c2h, 0c5c5c3c1h, 0c5c5c2c1h, 0c5c5c1c1h, 0c5c5c5c1h
-    dd 0c5c5c3c5h, 0c5c5c2c5h, 0c5c5c1c5h, 0c5c5c5c5h
-; Four ModR/M selectors per packed index. Register order [3, 7, 1, 5], index order [2, 3, 0, 1]
-byte_selectors dd 0e3c3e3c3h, 0e3c7e3c3h, 0e3c1e3c3h, 0e3c5e3c3h, 0e7c3e3c3h, 0e7c7e3c3h
-    dd 0e7c1e3c3h, 0e7c5e3c3h, 0e1c3e3c3h, 0e1c7e3c3h, 0e1c1e3c3h, 0e1c5e3c3h
-    dd 0e5c3e3c3h, 0e5c7e3c3h, 0e5c1e3c3h, 0e5c5e3c3h, 0e3c3e3c7h, 0e3c7e3c7h
-    dd 0e3c1e3c7h, 0e3c5e3c7h, 0e7c3e3c7h, 0e7c7e3c7h, 0e7c1e3c7h, 0e7c5e3c7h
-    dd 0e1c3e3c7h, 0e1c7e3c7h, 0e1c1e3c7h, 0e1c5e3c7h, 0e5c3e3c7h, 0e5c7e3c7h
-    dd 0e5c1e3c7h, 0e5c5e3c7h, 0e3c3e3c1h, 0e3c7e3c1h, 0e3c1e3c1h, 0e3c5e3c1h
-    dd 0e7c3e3c1h, 0e7c7e3c1h, 0e7c1e3c1h, 0e7c5e3c1h, 0e1c3e3c1h, 0e1c7e3c1h
-    dd 0e1c1e3c1h, 0e1c5e3c1h, 0e5c3e3c1h, 0e5c7e3c1h, 0e5c1e3c1h, 0e5c5e3c1h
-    dd 0e3c3e3c5h, 0e3c7e3c5h, 0e3c1e3c5h, 0e3c5e3c5h, 0e7c3e3c5h, 0e7c7e3c5h
-    dd 0e7c1e3c5h, 0e7c5e3c5h, 0e1c3e3c5h, 0e1c7e3c5h, 0e1c1e3c5h, 0e1c5e3c5h
-    dd 0e5c3e3c5h, 0e5c7e3c5h, 0e5c1e3c5h, 0e5c5e3c5h, 0e3c3e7c3h, 0e3c7e7c3h
-    dd 0e3c1e7c3h, 0e3c5e7c3h, 0e7c3e7c3h, 0e7c7e7c3h, 0e7c1e7c3h, 0e7c5e7c3h
-    dd 0e1c3e7c3h, 0e1c7e7c3h, 0e1c1e7c3h, 0e1c5e7c3h, 0e5c3e7c3h, 0e5c7e7c3h
-    dd 0e5c1e7c3h, 0e5c5e7c3h, 0e3c3e7c7h, 0e3c7e7c7h, 0e3c1e7c7h, 0e3c5e7c7h
-    dd 0e7c3e7c7h, 0e7c7e7c7h, 0e7c1e7c7h, 0e7c5e7c7h, 0e1c3e7c7h, 0e1c7e7c7h
-    dd 0e1c1e7c7h, 0e1c5e7c7h, 0e5c3e7c7h, 0e5c7e7c7h, 0e5c1e7c7h, 0e5c5e7c7h
-    dd 0e3c3e7c1h, 0e3c7e7c1h, 0e3c1e7c1h, 0e3c5e7c1h, 0e7c3e7c1h, 0e7c7e7c1h
-    dd 0e7c1e7c1h, 0e7c5e7c1h, 0e1c3e7c1h, 0e1c7e7c1h, 0e1c1e7c1h, 0e1c5e7c1h
-    dd 0e5c3e7c1h, 0e5c7e7c1h, 0e5c1e7c1h, 0e5c5e7c1h, 0e3c3e7c5h, 0e3c7e7c5h
-    dd 0e3c1e7c5h, 0e3c5e7c5h, 0e7c3e7c5h, 0e7c7e7c5h, 0e7c1e7c5h, 0e7c5e7c5h
-    dd 0e1c3e7c5h, 0e1c7e7c5h, 0e1c1e7c5h, 0e1c5e7c5h, 0e5c3e7c5h, 0e5c7e7c5h
-    dd 0e5c1e7c5h, 0e5c5e7c5h, 0e3c3e1c3h, 0e3c7e1c3h, 0e3c1e1c3h, 0e3c5e1c3h
-    dd 0e7c3e1c3h, 0e7c7e1c3h, 0e7c1e1c3h, 0e7c5e1c3h, 0e1c3e1c3h, 0e1c7e1c3h
-    dd 0e1c1e1c3h, 0e1c5e1c3h, 0e5c3e1c3h, 0e5c7e1c3h, 0e5c1e1c3h, 0e5c5e1c3h
-    dd 0e3c3e1c7h, 0e3c7e1c7h, 0e3c1e1c7h, 0e3c5e1c7h, 0e7c3e1c7h, 0e7c7e1c7h
-    dd 0e7c1e1c7h, 0e7c5e1c7h, 0e1c3e1c7h, 0e1c7e1c7h, 0e1c1e1c7h, 0e1c5e1c7h
-    dd 0e5c3e1c7h, 0e5c7e1c7h, 0e5c1e1c7h, 0e5c5e1c7h, 0e3c3e1c1h, 0e3c7e1c1h
-    dd 0e3c1e1c1h, 0e3c5e1c1h, 0e7c3e1c1h, 0e7c7e1c1h, 0e7c1e1c1h, 0e7c5e1c1h
-    dd 0e1c3e1c1h, 0e1c7e1c1h, 0e1c1e1c1h, 0e1c5e1c1h, 0e5c3e1c1h, 0e5c7e1c1h
-    dd 0e5c1e1c1h, 0e5c5e1c1h, 0e3c3e1c5h, 0e3c7e1c5h, 0e3c1e1c5h, 0e3c5e1c5h
-    dd 0e7c3e1c5h, 0e7c7e1c5h, 0e7c1e1c5h, 0e7c5e1c5h, 0e1c3e1c5h, 0e1c7e1c5h
-    dd 0e1c1e1c5h, 0e1c5e1c5h, 0e5c3e1c5h, 0e5c7e1c5h, 0e5c1e1c5h, 0e5c5e1c5h
-    dd 0e3c3e5c3h, 0e3c7e5c3h, 0e3c1e5c3h, 0e3c5e5c3h, 0e7c3e5c3h, 0e7c7e5c3h
-    dd 0e7c1e5c3h, 0e7c5e5c3h, 0e1c3e5c3h, 0e1c7e5c3h, 0e1c1e5c3h, 0e1c5e5c3h
-    dd 0e5c3e5c3h, 0e5c7e5c3h, 0e5c1e5c3h, 0e5c5e5c3h, 0e3c3e5c7h, 0e3c7e5c7h
-    dd 0e3c1e5c7h, 0e3c5e5c7h, 0e7c3e5c7h, 0e7c7e5c7h, 0e7c1e5c7h, 0e7c5e5c7h
-    dd 0e1c3e5c7h, 0e1c7e5c7h, 0e1c1e5c7h, 0e1c5e5c7h, 0e5c3e5c7h, 0e5c7e5c7h
-    dd 0e5c1e5c7h, 0e5c5e5c7h, 0e3c3e5c1h, 0e3c7e5c1h, 0e3c1e5c1h, 0e3c5e5c1h
-    dd 0e7c3e5c1h, 0e7c7e5c1h, 0e7c1e5c1h, 0e7c5e5c1h, 0e1c3e5c1h, 0e1c7e5c1h
-    dd 0e1c1e5c1h, 0e1c5e5c1h, 0e5c3e5c1h, 0e5c7e5c1h, 0e5c1e5c1h, 0e5c5e5c1h
-    dd 0e3c3e5c5h, 0e3c7e5c5h, 0e3c1e5c5h, 0e3c5e5c5h, 0e7c3e5c5h, 0e7c7e5c5h
-    dd 0e7c1e5c5h, 0e7c5e5c5h, 0e1c3e5c5h, 0e1c7e5c5h, 0e1c1e5c5h, 0e1c5e5c5h
-    dd 0e5c3e5c5h, 0e5c7e5c5h, 0e5c1e5c5h, 0e5c5e5c5h
-dispatch_a dd offset FLAT:mve_block_a_0_, offset FLAT:mve_block_a_1_, offset FLAT:mve_block_a_2_, offset FLAT:mve_block_a_3_, offset FLAT:mve_block_a_4_, offset FLAT:mve_block_a_5_
-    dd offset FLAT:mve_block_a_6_, offset FLAT:mve_block_a_7_, offset FLAT:mve_block_a_8_, offset FLAT:mve_block_a_9_, offset FLAT:mve_block_a_a_, offset FLAT:mve_block_a_b_
-    dd offset FLAT:mve_block_a_c_, offset FLAT:mve_block_a_d_, offset FLAT:mve_block_a_e_, offset FLAT:mve_block_a_f_
-dispatch_b dd offset FLAT:mve_block_b_0_, offset FLAT:mve_block_b_1_, offset FLAT:mve_block_b_2_, offset FLAT:mve_block_b_3_, offset FLAT:mve_block_b_4_, offset FLAT:mve_block_b_5_
-    dd offset FLAT:mve_block_b_6_, offset FLAT:mve_block_b_7_, offset FLAT:mve_block_b_8_, offset FLAT:mve_block_b_9_, offset FLAT:mve_block_b_a_, offset FLAT:mve_block_b_b_
-    dd offset FLAT:mve_block_b_c_, offset FLAT:mve_block_b_d_, offset FLAT:mve_block_b_e_, offset FLAT:mve_block_b_f_
-; Four ModR/M selectors per packed index. Register order [3, 1], index order [0, 1, 2, 3]
-binary_linear dd 0c3c3c3c3h, 0c3c3c3c1h, 0c3c3c1c3h, 0c3c3c1c1h, 0c3c1c3c3h, 0c3c1c3c1h
-    dd 0c3c1c1c3h, 0c3c1c1c1h, 0c1c3c3c3h, 0c1c3c3c1h, 0c1c3c1c3h, 0c1c3c1c1h
-    dd 0c1c1c3c3h, 0c1c1c3c1h, 0c1c1c1c3h, 0c1c1c1c1h
-; Four ModR/M selectors per packed index. Register order [3, 2, 1, 5], index order [0, 1, 2, 3]
-store_selectors dd 05f5f5f5fh, 05f5f5f57h, 05f5f5f4fh, 05f5f5f6fh, 05f5f575fh, 05f5f5757h
-    dd 05f5f574fh, 05f5f576fh, 05f5f4f5fh, 05f5f4f57h, 05f5f4f4fh, 05f5f4f6fh
-    dd 05f5f6f5fh, 05f5f6f57h, 05f5f6f4fh, 05f5f6f6fh, 05f575f5fh, 05f575f57h
-    dd 05f575f4fh, 05f575f6fh, 05f57575fh, 05f575757h, 05f57574fh, 05f57576fh
-    dd 05f574f5fh, 05f574f57h, 05f574f4fh, 05f574f6fh, 05f576f5fh, 05f576f57h
-    dd 05f576f4fh, 05f576f6fh, 05f4f5f5fh, 05f4f5f57h, 05f4f5f4fh, 05f4f5f6fh
-    dd 05f4f575fh, 05f4f5757h, 05f4f574fh, 05f4f576fh, 05f4f4f5fh, 05f4f4f57h
-    dd 05f4f4f4fh, 05f4f4f6fh, 05f4f6f5fh, 05f4f6f57h, 05f4f6f4fh, 05f4f6f6fh
-    dd 05f6f5f5fh, 05f6f5f57h, 05f6f5f4fh, 05f6f5f6fh, 05f6f575fh, 05f6f5757h
-    dd 05f6f574fh, 05f6f576fh, 05f6f4f5fh, 05f6f4f57h, 05f6f4f4fh, 05f6f4f6fh
-    dd 05f6f6f5fh, 05f6f6f57h, 05f6f6f4fh, 05f6f6f6fh, 0575f5f5fh, 0575f5f57h
-    dd 0575f5f4fh, 0575f5f6fh, 0575f575fh, 0575f5757h, 0575f574fh, 0575f576fh
-    dd 0575f4f5fh, 0575f4f57h, 0575f4f4fh, 0575f4f6fh, 0575f6f5fh, 0575f6f57h
-    dd 0575f6f4fh, 0575f6f6fh, 057575f5fh, 057575f57h, 057575f4fh, 057575f6fh
-    dd 05757575fh, 057575757h, 05757574fh, 05757576fh, 057574f5fh, 057574f57h
-    dd 057574f4fh, 057574f6fh, 057576f5fh, 057576f57h, 057576f4fh, 057576f6fh
-    dd 0574f5f5fh, 0574f5f57h, 0574f5f4fh, 0574f5f6fh, 0574f575fh, 0574f5757h
-    dd 0574f574fh, 0574f576fh, 0574f4f5fh, 0574f4f57h, 0574f4f4fh, 0574f4f6fh
-    dd 0574f6f5fh, 0574f6f57h, 0574f6f4fh, 0574f6f6fh, 0576f5f5fh, 0576f5f57h
-    dd 0576f5f4fh, 0576f5f6fh, 0576f575fh, 0576f5757h, 0576f574fh, 0576f576fh
-    dd 0576f4f5fh, 0576f4f57h, 0576f4f4fh, 0576f4f6fh, 0576f6f5fh, 0576f6f57h
-    dd 0576f6f4fh, 0576f6f6fh, 04f5f5f5fh, 04f5f5f57h, 04f5f5f4fh, 04f5f5f6fh
-    dd 04f5f575fh, 04f5f5757h, 04f5f574fh, 04f5f576fh, 04f5f4f5fh, 04f5f4f57h
-    dd 04f5f4f4fh, 04f5f4f6fh, 04f5f6f5fh, 04f5f6f57h, 04f5f6f4fh, 04f5f6f6fh
-    dd 04f575f5fh, 04f575f57h, 04f575f4fh, 04f575f6fh, 04f57575fh, 04f575757h
-    dd 04f57574fh, 04f57576fh, 04f574f5fh, 04f574f57h, 04f574f4fh, 04f574f6fh
-    dd 04f576f5fh, 04f576f57h, 04f576f4fh, 04f576f6fh, 04f4f5f5fh, 04f4f5f57h
-    dd 04f4f5f4fh, 04f4f5f6fh, 04f4f575fh, 04f4f5757h, 04f4f574fh, 04f4f576fh
-    dd 04f4f4f5fh, 04f4f4f57h, 04f4f4f4fh, 04f4f4f6fh, 04f4f6f5fh, 04f4f6f57h
-    dd 04f4f6f4fh, 04f4f6f6fh, 04f6f5f5fh, 04f6f5f57h, 04f6f5f4fh, 04f6f5f6fh
-    dd 04f6f575fh, 04f6f5757h, 04f6f574fh, 04f6f576fh, 04f6f4f5fh, 04f6f4f57h
-    dd 04f6f4f4fh, 04f6f4f6fh, 04f6f6f5fh, 04f6f6f57h, 04f6f6f4fh, 04f6f6f6fh
-    dd 06f5f5f5fh, 06f5f5f57h, 06f5f5f4fh, 06f5f5f6fh, 06f5f575fh, 06f5f5757h
-    dd 06f5f574fh, 06f5f576fh, 06f5f4f5fh, 06f5f4f57h, 06f5f4f4fh, 06f5f4f6fh
-    dd 06f5f6f5fh, 06f5f6f57h, 06f5f6f4fh, 06f5f6f6fh, 06f575f5fh, 06f575f57h
-    dd 06f575f4fh, 06f575f6fh, 06f57575fh, 06f575757h, 06f57574fh, 06f57576fh
-    dd 06f574f5fh, 06f574f57h, 06f574f4fh, 06f574f6fh, 06f576f5fh, 06f576f57h
-    dd 06f576f4fh, 06f576f6fh, 06f4f5f5fh, 06f4f5f57h, 06f4f5f4fh, 06f4f5f6fh
-    dd 06f4f575fh, 06f4f5757h, 06f4f574fh, 06f4f576fh, 06f4f4f5fh, 06f4f4f57h
-    dd 06f4f4f4fh, 06f4f4f6fh, 06f4f6f5fh, 06f4f6f57h, 06f4f6f4fh, 06f4f6f6fh
-    dd 06f6f5f5fh, 06f6f5f57h, 06f6f5f4fh, 06f6f5f6fh, 06f6f575fh, 06f6f5757h
-    dd 06f6f574fh, 06f6f576fh, 06f6f4f5fh, 06f6f4f57h, 06f6f4f4fh, 06f6f4f6fh
-    dd 06f6f6f5fh, 06f6f6f57h, 06f6f6f4fh, 06f6f6f6fh
-; Four ModR/M selectors per packed index. Register order [3, 2, 1, 5], index order [0, 1, 2, 3]
-word_selectors dd 0c3c3c3c3h, 0c3c3c3c2h, 0c3c3c3c1h, 0c3c3c3c5h, 0c3c3c2c3h, 0c3c3c2c2h
-    dd 0c3c3c2c1h, 0c3c3c2c5h, 0c3c3c1c3h, 0c3c3c1c2h, 0c3c3c1c1h, 0c3c3c1c5h
-    dd 0c3c3c5c3h, 0c3c3c5c2h, 0c3c3c5c1h, 0c3c3c5c5h, 0c3c2c3c3h, 0c3c2c3c2h
-    dd 0c3c2c3c1h, 0c3c2c3c5h, 0c3c2c2c3h, 0c3c2c2c2h, 0c3c2c2c1h, 0c3c2c2c5h
-    dd 0c3c2c1c3h, 0c3c2c1c2h, 0c3c2c1c1h, 0c3c2c1c5h, 0c3c2c5c3h, 0c3c2c5c2h
-    dd 0c3c2c5c1h, 0c3c2c5c5h, 0c3c1c3c3h, 0c3c1c3c2h, 0c3c1c3c1h, 0c3c1c3c5h
-    dd 0c3c1c2c3h, 0c3c1c2c2h, 0c3c1c2c1h, 0c3c1c2c5h, 0c3c1c1c3h, 0c3c1c1c2h
-    dd 0c3c1c1c1h, 0c3c1c1c5h, 0c3c1c5c3h, 0c3c1c5c2h, 0c3c1c5c1h, 0c3c1c5c5h
-    dd 0c3c5c3c3h, 0c3c5c3c2h, 0c3c5c3c1h, 0c3c5c3c5h, 0c3c5c2c3h, 0c3c5c2c2h
-    dd 0c3c5c2c1h, 0c3c5c2c5h, 0c3c5c1c3h, 0c3c5c1c2h, 0c3c5c1c1h, 0c3c5c1c5h
-    dd 0c3c5c5c3h, 0c3c5c5c2h, 0c3c5c5c1h, 0c3c5c5c5h, 0c2c3c3c3h, 0c2c3c3c2h
-    dd 0c2c3c3c1h, 0c2c3c3c5h, 0c2c3c2c3h, 0c2c3c2c2h, 0c2c3c2c1h, 0c2c3c2c5h
-    dd 0c2c3c1c3h, 0c2c3c1c2h, 0c2c3c1c1h, 0c2c3c1c5h, 0c2c3c5c3h, 0c2c3c5c2h
-    dd 0c2c3c5c1h, 0c2c3c5c5h, 0c2c2c3c3h, 0c2c2c3c2h, 0c2c2c3c1h, 0c2c2c3c5h
-    dd 0c2c2c2c3h, 0c2c2c2c2h, 0c2c2c2c1h, 0c2c2c2c5h, 0c2c2c1c3h, 0c2c2c1c2h
-    dd 0c2c2c1c1h, 0c2c2c1c5h, 0c2c2c5c3h, 0c2c2c5c2h, 0c2c2c5c1h, 0c2c2c5c5h
-    dd 0c2c1c3c3h, 0c2c1c3c2h, 0c2c1c3c1h, 0c2c1c3c5h, 0c2c1c2c3h, 0c2c1c2c2h
-    dd 0c2c1c2c1h, 0c2c1c2c5h, 0c2c1c1c3h, 0c2c1c1c2h, 0c2c1c1c1h, 0c2c1c1c5h
-    dd 0c2c1c5c3h, 0c2c1c5c2h, 0c2c1c5c1h, 0c2c1c5c5h, 0c2c5c3c3h, 0c2c5c3c2h
-    dd 0c2c5c3c1h, 0c2c5c3c5h, 0c2c5c2c3h, 0c2c5c2c2h, 0c2c5c2c1h, 0c2c5c2c5h
-    dd 0c2c5c1c3h, 0c2c5c1c2h, 0c2c5c1c1h, 0c2c5c1c5h, 0c2c5c5c3h, 0c2c5c5c2h
-    dd 0c2c5c5c1h, 0c2c5c5c5h, 0c1c3c3c3h, 0c1c3c3c2h, 0c1c3c3c1h, 0c1c3c3c5h
-    dd 0c1c3c2c3h, 0c1c3c2c2h, 0c1c3c2c1h, 0c1c3c2c5h, 0c1c3c1c3h, 0c1c3c1c2h
-    dd 0c1c3c1c1h, 0c1c3c1c5h, 0c1c3c5c3h, 0c1c3c5c2h, 0c1c3c5c1h, 0c1c3c5c5h
-    dd 0c1c2c3c3h, 0c1c2c3c2h, 0c1c2c3c1h, 0c1c2c3c5h, 0c1c2c2c3h, 0c1c2c2c2h
-    dd 0c1c2c2c1h, 0c1c2c2c5h, 0c1c2c1c3h, 0c1c2c1c2h, 0c1c2c1c1h, 0c1c2c1c5h
-    dd 0c1c2c5c3h, 0c1c2c5c2h, 0c1c2c5c1h, 0c1c2c5c5h, 0c1c1c3c3h, 0c1c1c3c2h
-    dd 0c1c1c3c1h, 0c1c1c3c5h, 0c1c1c2c3h, 0c1c1c2c2h, 0c1c1c2c1h, 0c1c1c2c5h
-    dd 0c1c1c1c3h, 0c1c1c1c2h, 0c1c1c1c1h, 0c1c1c1c5h, 0c1c1c5c3h, 0c1c1c5c2h
-    dd 0c1c1c5c1h, 0c1c1c5c5h, 0c1c5c3c3h, 0c1c5c3c2h, 0c1c5c3c1h, 0c1c5c3c5h
-    dd 0c1c5c2c3h, 0c1c5c2c2h, 0c1c5c2c1h, 0c1c5c2c5h, 0c1c5c1c3h, 0c1c5c1c2h
-    dd 0c1c5c1c1h, 0c1c5c1c5h, 0c1c5c5c3h, 0c1c5c5c2h, 0c1c5c5c1h, 0c1c5c5c5h
-    dd 0c5c3c3c3h, 0c5c3c3c2h, 0c5c3c3c1h, 0c5c3c3c5h, 0c5c3c2c3h, 0c5c3c2c2h
-    dd 0c5c3c2c1h, 0c5c3c2c5h, 0c5c3c1c3h, 0c5c3c1c2h, 0c5c3c1c1h, 0c5c3c1c5h
-    dd 0c5c3c5c3h, 0c5c3c5c2h, 0c5c3c5c1h, 0c5c3c5c5h, 0c5c2c3c3h, 0c5c2c3c2h
-    dd 0c5c2c3c1h, 0c5c2c3c5h, 0c5c2c2c3h, 0c5c2c2c2h, 0c5c2c2c1h, 0c5c2c2c5h
-    dd 0c5c2c1c3h, 0c5c2c1c2h, 0c5c2c1c1h, 0c5c2c1c5h, 0c5c2c5c3h, 0c5c2c5c2h
-    dd 0c5c2c5c1h, 0c5c2c5c5h, 0c5c1c3c3h, 0c5c1c3c2h, 0c5c1c3c1h, 0c5c1c3c5h
-    dd 0c5c1c2c3h, 0c5c1c2c2h, 0c5c1c2c1h, 0c5c1c2c5h, 0c5c1c1c3h, 0c5c1c1c2h
-    dd 0c5c1c1c1h, 0c5c1c1c5h, 0c5c1c5c3h, 0c5c1c5c2h, 0c5c1c5c1h, 0c5c1c5c5h
-    dd 0c5c5c3c3h, 0c5c5c3c2h, 0c5c5c3c1h, 0c5c5c3c5h, 0c5c5c2c3h, 0c5c5c2c2h
-    dd 0c5c5c2c1h, 0c5c5c2c5h, 0c5c5c1c3h, 0c5c5c1c2h, 0c5c5c1c1h, 0c5c5c1c5h
-    dd 0c5c5c5c3h, 0c5c5c5c2h, 0c5c5c5c1h, 0c5c5c5c5h
-dispatch_c dd offset FLAT:mve_block_c_0_, offset FLAT:mve_block_c_1_, offset FLAT:mve_block_c_2_, offset FLAT:mve_block_c_3_, offset FLAT:mve_block_c_4_, offset FLAT:mve_block_c_5_
-    dd offset FLAT:mve_block_c_6_, offset FLAT:mve_block_c_7_, offset FLAT:mve_block_c_8_, offset FLAT:mve_block_c_9_, offset FLAT:mve_block_c_a_, offset FLAT:mve_block_c_b_
-    dd offset FLAT:mve_block_c_c_, offset FLAT:mve_block_c_d_, offset FLAT:mve_block_c_e_, offset FLAT:mve_block_c_f_
+; Exclusive end passed to VirtualProtect. The reader names this address
+; after the first transfer thunk, which follows the historical decoder.
+public _set_file_pointer_thunk
+_set_file_pointer_thunk:
 end

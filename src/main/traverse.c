@@ -2948,8 +2948,8 @@ byte *current_scope_bitmap(void)
 extern int damp_sliding;
 extern int code_pending, cheat_mask;
 
-extern char diagnostic_buffer[], bsp_message[];
-
+extern char diagnostic_buffer[];
+char bsp_message[32] = "";
 
 
 
@@ -4100,7 +4100,12 @@ extern int stereo_eye;
 #pragma pack(1)
 typedef struct { Point3D pos, rotation; float scale; } CameraKey;
 #pragma pack()
-extern CameraKey camera_keys[];
+CameraKey camera_keys[4] = {
+    { { -225, -242, 65 }, { -30, 180, 90 }, 4 },
+    { { -203, -242, 107 }, { 0, 180, 0 }, 9 },
+    { { -176, -242, 145 }, { 0, 180, 0 }, 9 },
+    { { -154, -242, 174 }, { 0, 180, 0 }, 9 }
+};
 
 void DRAW_SetSortType(int type);
 

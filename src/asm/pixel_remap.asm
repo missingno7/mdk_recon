@@ -7,9 +7,13 @@
 ; Remap four destination indices per iteration, then handle the tail.
 .386
 .387
+_DATA segment para public use32 'DATA'
+_DATA ends
 .model flat
 extrn _screen:dword
-extrn _remap_bias:dword
+.data
+public _remap_bias
+_remap_bias dd 6755399441055744.0
 
 .code
 

@@ -9,7 +9,16 @@
 KeyState keyboard_state;
 KeyState *key_bits = &keyboard_state;
 /* The extended scan-code table comes from the linked PC data. The port provides its own table. */
-extern unsigned char extended_scan_codes[128];
+unsigned char extended_scan_codes[128] = {
+    127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127,
+    127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 96, 97, 127, 127,
+    127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127,
+    127, 127, 127, 127, 127, 99, 127, 100, 101, 127, 127, 127, 127, 127, 127, 127,
+    127, 127, 127, 127, 127, 127, 127, 102, 103, 104, 127, 105, 127, 106, 127, 107,
+    108, 109, 110, 111, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127,
+    127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 112,
+    127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127, 127
+};
 
 /* The original polling loop repeats the single-event update inline. */
 void update_scan_code(int down, int scan, int extended)

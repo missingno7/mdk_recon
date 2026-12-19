@@ -18,8 +18,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "4d9b80cee3850d8d4beb31736bc77554464bb6bc048e2d57827f4fa3c3ac328a",
-   "preprocessed_sha256": "8f2a18a36a1e4837ef593369692a02597a650d3806b54025fca9e244509b8a60",
+   "source_sha256": "4c36d0e467c2ac60db178397722135f872dbd52ac2c13f7d14c4782478713d7e",
+   "preprocessed_sha256": "9846d04ac269c8146cf37b0d79224ece249bc827c9d7499c3c66f2e80e7af364",
    "functions": {
     "event_loop_": {
      "va": "00401cb8",
@@ -80,18 +80,22 @@
      ]
     },
     "_DATA": {
-     "va": "00490030",
-     "size": 40,
+     "va": "00490018",
+     "size": 64,
      "section": "DGROUP",
      "sites": [
       "00401d58",
       "00401d9a",
       "00401dd3",
       "00401e94",
+      "00401f20",
+      "00401f2e",
       "004023a8",
+      "004024e5",
+      "004027db",
       "00402891"
      ],
-     "sha256": "35ffe9a2760476ec436562b5062a007cf3fefcdc5b5364ab30ff88c3d74c2731"
+     "sha256": "3d25a798d12d957e8638a36e8a80d3589f5e86dde9a8c26b83ab50afe2a2c1ef"
     },
     "CONST": {
      "va": "00492f20",
@@ -2785,8 +2789,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "318a9e1312ce3d2aa4b36a3e0bed54a51f99d81f1e48bec1c66b0ced76de2d6c",
-   "preprocessed_sha256": "f9454c0b56cfb436e5b2ecb25687c2db0797ddd3257e9b88c8a64b60ba4cdd9b",
+   "source_sha256": "bec165a74f9867fe8535a4a0cb89125104a80aa0c12b30507f45f66ef76e27a9",
+   "preprocessed_sha256": "980d69751e3268cc84f27a5d4cc4bbc88c0f460215f080b65ef1bfa7b26c4810",
    "functions": {
     "open_keyboard_": {
      "va": "00427a60",
@@ -2873,6 +2877,17 @@
       "00427dd5"
      ],
      "sha256": "b958db9a4743e3865c5b4900287eeb27e7a47578be3fcc175e7cf0f14f351993"
+    },
+    "_DATA": {
+     "va": "004911d0",
+     "size": 384,
+     "section": "DGROUP",
+     "sites": [
+      "00427b2a",
+      "00427b41",
+      "00427bb1"
+     ],
+     "sha256": "4e3c347bb8b5236b6cd3f3452ea3b31f63ba71b10ac41a475acb1daf1bc63cb6"
     }
    },
    "data_map": {}
@@ -9618,8 +9633,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "bb912d5cde101962b383eba2f42a4178b329a0223d4b6b7323c72bea2e08d2a5",
-   "preprocessed_sha256": "5c46fce92cdfd2607d02b4899c75b3dce2a96586e55f174fdb4584d4c9459fd3",
+   "source_sha256": "03c6417f09072334a348a1ba3b1f19eb299b879ee9290e7d3795131064dd30f2",
+   "preprocessed_sha256": "c162334198fa9d0b2c5ffdca6a936c188339b0677eee4147284b371906fe9c6e",
    "functions": {
     "draw_save_item_": {
      "va": "0042b4d0",
@@ -9708,6 +9723,27 @@
       "0042bb15"
      ],
      "sha256": "0e8017e5da602f96f3594a6e1210ff682c46f1cafd25bc210807e31928b0131a"
+    },
+    "_DATA": {
+     "va": "00491394",
+     "size": 9,
+     "section": "DGROUP",
+     "sites": [
+      "0042b5c4",
+      "0042b5d1",
+      "0042b7a7",
+      "0042b7e7",
+      "0042b821",
+      "0042b82a",
+      "0042b85e",
+      "0042b899",
+      "0042b8a3",
+      "0042b8af",
+      "0042b8cb",
+      "0042b904",
+      "0042b90c"
+     ],
+     "sha256": "3e7077fd2f66d689e0cee6a7cf5b37bf2dca7c979af356d0a31cbc5c85605c7d"
     }
    },
    "data_map": {
@@ -10395,8 +10431,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "5dd5dddde8d3179a379305b4c97d6888724cb82345d2c9f7f8289353748b85f0",
-   "preprocessed_sha256": "541179ea5d27265100bbab6671147331c1326389b63822d9bc7a4cff4446438c",
+   "source_sha256": "88ac2cab7d46324fb812c6ce6e2e60dc45d866937b164af6a4b8e85d395e4900",
+   "preprocessed_sha256": "293289efa1718986508ea7fd7ee47ca47ad6232a04fb56208e967205ec7c969c",
    "functions": {
     "hide_window_cursor_": {
      "va": "0046fc10",
@@ -10451,7 +10487,7 @@
    "data": {
     "_DATA": {
      "va": "004922ac",
-     "size": 16,
+     "size": 24,
      "section": "DGROUP",
      "sites": [
       "0046fd93",
@@ -10462,9 +10498,14 @@
       "0046ff5d",
       "0046ff7d",
       "0046fff3",
+      "00470016",
+      "0047001b",
+      "00470052",
+      "00470057",
+      "004700ad",
       "00470123"
      ],
-     "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+     "sha256": "fb442aa9a1e43c9a8f19c2312e4a321e2c601530bb0fcd08b968e1f2203c1ccb"
     },
     "_BSS": {
      "va": "00581800",
@@ -10690,8 +10731,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "c79267d3a2271c6e1c0a64ac7bdd4a30275627c67fff19b8254409d4d79b152c",
-   "preprocessed_sha256": "40861d4757e6a56b36e1c3ec9ed2698feec76c9a061914b9773c770f214ee592",
+   "source_sha256": "850bb6d242be9bb669e5455bd832ab8c1d3f9e0b57fdac66d736c03511d9d058",
+   "preprocessed_sha256": "1389aa04ca584d8559c6e45a6cc218cb8f70e211c5fc0eafcd17c8da4a74b3a1",
    "functions": {
     "update_scan_code_": {
      "va": "0046e310",
@@ -10709,15 +10750,17 @@
    "data": {
     "_DATA": {
      "va": "004921f8",
-     "size": 4,
+     "size": 132,
      "section": "DGROUP",
      "sites": [
+      "0046e31e",
       "0046e346",
       "0046e366",
+      "0046e415",
       "0046e44b",
       "0046e498"
      ],
-     "sha256": "6b256876bf4168a136aa210e61b61804eeb2ffb05d57d61bbbd0bab44558440f"
+     "sha256": "eff5a29ca23768dce868c4d17fc5cf75f7c879c830a2c0b6c29b44c89b466ef7"
     },
     "_BSS": {
      "va": "0057ffa0",
@@ -14640,8 +14683,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "e6ef6e8e6f282be25ffe51d9b47327c638cb3c5230e3ebd81db7b61effad65fa",
-   "preprocessed_sha256": "5ab00973688727ae95f6c62ee7bdde22dee0d8ce0a82abc48eb1a05ae28df3a7",
+   "source_sha256": "8888cbc0c1f540875e1363e011123f4c0aba1091520525ef0a1bb06c438a2f8a",
+   "preprocessed_sha256": "cd95cf97483f62d58e8fb86e44c89ff07968c40a91c605b74b2e90887dc62ae3",
    "functions": {
     "animate_blit_alien_": {
      "va": "0043a7e0",
@@ -15044,7 +15087,7 @@
     },
     "_DATA": {
      "va": "00491e40",
-     "size": 72,
+     "size": 84,
      "section": "DGROUP",
      "sites": [
       "0043c82c",
@@ -15055,9 +15098,11 @@
       "0043e662",
       "0043e6d0",
       "0043f80c",
-      "0043f862"
+      "0043f862",
+      "0043fbcc",
+      "0043fec6"
      ],
-     "sha256": "f610e83d9676bb7b7809cb7dc542fcbd0407fdd16ee5376c1e0c447c736aa561"
+     "sha256": "4dd59c93594587890b2fdbe89098c3e846e15b565e157285f92bee0b81e79aa7"
     },
     "_BSS": {
      "va": "0057fb30",
@@ -15136,8 +15181,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "f6092abbb2deca212c01e2bf0b12c142856bf24f9de9e3c1886b89ef90926c3d",
-   "preprocessed_sha256": "e9ad673ec4e0e7e891b8e337c843bc3c4cb2f8b2aeef97416a3e01994aa3ba1c",
+   "source_sha256": "c9a39768d09d83e67fd6254a4e7ddb78703af6ad6f815348984a226486da6c52",
+   "preprocessed_sha256": "ccde8f311a07064894074d9421a9b64fa665235338c0d3b4b44aa18644be4fe2",
    "functions": {
     "FALL3D_StartWind_": {
      "va": "0040ff78",
@@ -15543,20 +15588,26 @@
      "sha256": "30590d27ef0d9efe47acf30ee7e36b4cb54edccced88ce8beeffd15e7ea804c1"
     },
     "_DATA": {
-     "va": "00490cbc",
-     "size": 144,
+     "va": "00490ca4",
+     "size": 216,
      "section": "DGROUP",
      "sites": [
       "0041030b",
       "00410322",
+      "0041032d",
       "00410341",
+      "00410367",
+      "0041037c",
+      "00410394",
       "004103b8",
       "00410990",
       "004109fd",
       "004110e0",
-      "004123f8"
+      "004123f8",
+      "00412c8c",
+      "00412c9d"
      ],
-     "sha256": "1a55a8badcc6afd612cb6322a43209dd68e88f7b75e55cdc3d598418b17092a0"
+     "sha256": "0cc0c99748f3f4b5cc2f3ef8658f940b0134aa2f7e01133ba8dd812f3d137991"
     },
     "_BSS": {
      "va": "00501460",
@@ -15625,8 +15676,8 @@
      "-fpi"
     ]
    },
-   "source_sha256": "53061980f774185839fbb07ac4aaf9e4e822e87174173079aff8204dd1791b5b",
-   "preprocessed_sha256": "c993a920250453cdf1564463c71578f45188caf73096f1c4eb4b6086d60f5ea9",
+   "source_sha256": "c3c509ae973b42673419e63b60986acb5f0b752dac6511d5f7b77765f9002101",
+   "preprocessed_sha256": "e540996c226fc115c593b3da35729a9acfeecf283866142d53094bdff9711669",
    "functions": {
     "DISTANCE_": {
      "va": "00417450",
@@ -15934,7 +15985,7 @@
    "data": {
     "_DATA": {
      "va": "00490db0",
-     "size": 124,
+     "size": 268,
      "section": "DGROUP",
      "sites": [
       "004174e9",
@@ -15983,6 +16034,8 @@
       "0041d93a",
       "0041d9fe",
       "0041da04",
+      "0041db20",
+      "0041db2d",
       "0041db56",
       "0041de52",
       "0041de69",
@@ -15996,6 +16049,27 @@
       "0041e373",
       "0041e37e",
       "0041e683",
+      "0041ee3d",
+      "0041ee43",
+      "0041ee4b",
+      "0041ee57",
+      "0041ee5d",
+      "0041ee65",
+      "0041ee71",
+      "0041ee77",
+      "0041ee7f",
+      "0041ee8b",
+      "0041ee91",
+      "0041ee99",
+      "0041eea2",
+      "0041eea8",
+      "0041eeb0",
+      "0041eeb9",
+      "0041eebf",
+      "0041eec7",
+      "0041eed0",
+      "0041eed6",
+      "0041eede",
       "00490dc8",
       "00490dcc",
       "00490dd0",
@@ -16011,7 +16085,7 @@
       "00490dd8": 20,
       "00490ddc": 20
      },
-     "sha256": "b32ae395aa49da198789ccc701b033d586f15763a00f2c445224d812b4f8d8f6"
+     "sha256": "89f24a61b797ffa78480773d8afc128727623a1c48647f231c5157063a429481"
     },
     "CONST": {
      "va": "00494068",
@@ -18344,7 +18418,7 @@
      "-m5"
     ]
    },
-   "source_sha256": "506e92ba0263a37e3dea04b7ba9fd56fe0fb194f33637a7a400374c3f10fcc32",
+   "source_sha256": "f73de251c9ae518121619397fb23674f182442ee9d55188f5eb6da9197d76ebb",
    "assembler": {
     "executable": "C:/tools/tasm-5.0/expanded/tasm32.exe",
     "sha256": "ba50fe547863b96242d98cff54cdf95ab268a8682395afad172eedbfc46c5b26"
@@ -18425,7 +18499,7 @@
      "-m5"
     ]
    },
-   "source_sha256": "e90887774d2e31d09f2da63203ac45dabac672eb780eaa3294825e39d4445752",
+   "source_sha256": "29538ea71ae2273c6960f3cfe79c2fa394ba29f79e12f3e04cfeb39e0110f51c",
    "assembler": {
     "executable": "C:/tools/tasm-5.0/expanded/tasm32.exe",
     "sha256": "ba50fe547863b96242d98cff54cdf95ab268a8682395afad172eedbfc46c5b26"
@@ -18457,7 +18531,7 @@
      "-m5"
     ]
    },
-   "source_sha256": "288ebd0af5fdac67cf6a9c267b56207506c52479e39ac7096d480863f2c80d42",
+   "source_sha256": "b780e4ad7cb1c43aa0f2520815717a2473ff1f49a4dc6a86eef58d34b42899dd",
    "assembler": {
     "executable": "C:/tools/tasm-5.0/expanded/tasm32.exe",
     "sha256": "ba50fe547863b96242d98cff54cdf95ab268a8682395afad172eedbfc46c5b26"
@@ -18471,7 +18545,17 @@
    },
    "peers": {},
    "data_version": 1,
-   "data": {},
+   "data": {
+    "_DATA": {
+     "va": "00490010",
+     "size": 4,
+     "section": "DGROUP",
+     "sites": [
+      "0040101c"
+     ],
+     "sha256": "00fc6ee94d743ef0f6f4c1504fcfe9a4fff47f5bb5a50e7637f8b7ac37dace5d"
+    }
+   },
    "data_map": {}
   },
   "src/asm/raster_float.asm": {
@@ -18484,7 +18568,7 @@
      "-m5"
     ]
    },
-   "source_sha256": "17a2168c7ae5f1a9ce33f5c0c455581ce94ab98e8774a555a1d3a3efb96976dc",
+   "source_sha256": "772fc417880b2fcca1fb819f0b86ff23092444a5d60196cb54cc3f0428753c65",
    "assembler": {
     "executable": "C:/tools/tasm-5.0/expanded/tasm32.exe",
     "sha256": "ba50fe547863b96242d98cff54cdf95ab268a8682395afad172eedbfc46c5b26"
@@ -18511,7 +18595,7 @@
      "-m5"
     ]
    },
-   "source_sha256": "2d7c2d0a4ab33fb29a0b61978233ea3430a77613dcc60e80f555b7f6b44138ae",
+   "source_sha256": "68e4efac648c4e8c4ee00b1134f6615d1e678104754e26139761849a54919582",
    "assembler": {
     "executable": "C:/tools/tasm-5.0/expanded/tasm32.exe",
     "sha256": "ba50fe547863b96242d98cff54cdf95ab268a8682395afad172eedbfc46c5b26"
@@ -18543,7 +18627,7 @@
      "-m5"
     ]
    },
-   "source_sha256": "576a97fd3d45d397c356d69bc9cb9bcfda0c3e5d3b2ac129e804054c3ef60376",
+   "source_sha256": "6dea99d43a615f83aa31aa90d8c4a3ae6d0d14d7fd95d42c3d0e531fe4503985",
    "assembler": {
     "executable": "C:/tools/tasm-5.0/expanded/tasm32.exe",
     "sha256": "ba50fe547863b96242d98cff54cdf95ab268a8682395afad172eedbfc46c5b26"
@@ -18680,7 +18764,7 @@
      "/Cp"
     ]
    },
-   "source_sha256": "fde9f1c1b7cab0fd6d2776d082276f9ef308ce9044d0a02563210b9ad85ae709",
+   "source_sha256": "9b62e98d8b7d01be5d337e7d3191b838a4ada8707d0a5392c2f72e05b0c3b4ae",
    "assembler": {
     "executable": "extracted/toolchain/masm-6.00b/BIN/ML.EXE",
     "sha256": "048648e507679ff490bf5c7b699407ac22ef0c9b5657eed9fea7c9f8e8327a75",
@@ -62739,7 +62823,7 @@
   "00401cb8": {
    "tu": "src/main/main.c",
    "public": "event_loop_",
-   "source_sha256": "4d9b80cee3850d8d4beb31736bc77554464bb6bc048e2d57827f4fa3c3ac328a",
+   "source_sha256": "4c36d0e467c2ac60db178397722135f872dbd52ac2c13f7d14c4782478713d7e",
    "base": "004d0c10",
    "size": 3910,
    "alignment": 16,
@@ -64020,7 +64104,7 @@
   "00419158": {
    "tu": "src/main/traverse.c",
    "public": "play_arena_song_",
-   "source_sha256": "53061980f774185839fbb07ac4aaf9e4e822e87174173079aff8204dd1791b5b",
+   "source_sha256": "c3c509ae973b42673419e63b60986acb5f0b752dac6511d5f7b77765f9002101",
    "base": "00574440",
    "size": 1776,
    "alignment": 16,
@@ -64041,7 +64125,7 @@
   "004192c4": {
    "tu": "src/main/traverse.c",
    "public": "force_song_load_",
-   "source_sha256": "53061980f774185839fbb07ac4aaf9e4e822e87174173079aff8204dd1791b5b",
+   "source_sha256": "c3c509ae973b42673419e63b60986acb5f0b752dac6511d5f7b77765f9002101",
    "base": "00574440",
    "size": 1776,
    "alignment": 16,
@@ -64062,7 +64146,7 @@
   "004194e4": {
    "tu": "src/main/traverse.c",
    "public": "finished_material_load_",
-   "source_sha256": "53061980f774185839fbb07ac4aaf9e4e822e87174173079aff8204dd1791b5b",
+   "source_sha256": "c3c509ae973b42673419e63b60986acb5f0b752dac6511d5f7b77765f9002101",
    "base": "00574440",
    "size": 1776,
    "alignment": 16,
@@ -64083,7 +64167,7 @@
   "0041997c": {
    "tu": "src/main/traverse.c",
    "public": "continue_skicorr_load_",
-   "source_sha256": "53061980f774185839fbb07ac4aaf9e4e822e87174173079aff8204dd1791b5b",
+   "source_sha256": "c3c509ae973b42673419e63b60986acb5f0b752dac6511d5f7b77765f9002101",
    "base": "00574440",
    "size": 1776,
    "alignment": 16,
@@ -64104,7 +64188,7 @@
   "00419ac0": {
    "tu": "src/main/traverse.c",
    "public": "continue_corr_load_",
-   "source_sha256": "53061980f774185839fbb07ac4aaf9e4e822e87174173079aff8204dd1791b5b",
+   "source_sha256": "c3c509ae973b42673419e63b60986acb5f0b752dac6511d5f7b77765f9002101",
    "base": "00574440",
    "size": 1776,
    "alignment": 16,
@@ -64125,7 +64209,7 @@
   "00419c54": {
    "tu": "src/main/traverse.c",
    "public": "get_arena_",
-   "source_sha256": "53061980f774185839fbb07ac4aaf9e4e822e87174173079aff8204dd1791b5b",
+   "source_sha256": "c3c509ae973b42673419e63b60986acb5f0b752dac6511d5f7b77765f9002101",
    "base": "00574440",
    "size": 1776,
    "alignment": 16,
@@ -64146,7 +64230,7 @@
   "00419d00": {
    "tu": "src/main/traverse.c",
    "public": "activate_arena_",
-   "source_sha256": "53061980f774185839fbb07ac4aaf9e4e822e87174173079aff8204dd1791b5b",
+   "source_sha256": "c3c509ae973b42673419e63b60986acb5f0b752dac6511d5f7b77765f9002101",
    "base": "00574440",
    "size": 1776,
    "alignment": 16,
@@ -64167,7 +64251,7 @@
   "0041a1ac": {
    "tu": "src/main/traverse.c",
    "public": "show_arenaname_",
-   "source_sha256": "53061980f774185839fbb07ac4aaf9e4e822e87174173079aff8204dd1791b5b",
+   "source_sha256": "c3c509ae973b42673419e63b60986acb5f0b752dac6511d5f7b77765f9002101",
    "base": "00574440",
    "size": 1776,
    "alignment": 16,
@@ -64188,7 +64272,7 @@
   "0041a244": {
    "tu": "src/main/traverse.c",
    "public": "find_arenaname_",
-   "source_sha256": "53061980f774185839fbb07ac4aaf9e4e822e87174173079aff8204dd1791b5b",
+   "source_sha256": "c3c509ae973b42673419e63b60986acb5f0b752dac6511d5f7b77765f9002101",
    "base": "00574440",
    "size": 1776,
    "alignment": 16,
@@ -64209,7 +64293,7 @@
   "0041accc": {
    "tu": "src/main/traverse.c",
    "public": "trav_init_sounds_",
-   "source_sha256": "53061980f774185839fbb07ac4aaf9e4e822e87174173079aff8204dd1791b5b",
+   "source_sha256": "c3c509ae973b42673419e63b60986acb5f0b752dac6511d5f7b77765f9002101",
    "base": "00574440",
    "size": 1776,
    "alignment": 16,
@@ -64230,7 +64314,7 @@
   "0041b0c0": {
    "tu": "src/main/traverse.c",
    "public": "traversal_load_",
-   "source_sha256": "53061980f774185839fbb07ac4aaf9e4e822e87174173079aff8204dd1791b5b",
+   "source_sha256": "c3c509ae973b42673419e63b60986acb5f0b752dac6511d5f7b77765f9002101",
    "base": "00574440",
    "size": 1776,
    "alignment": 16,
@@ -64251,7 +64335,7 @@
   "0041ba68": {
    "tu": "src/main/traverse.c",
    "public": "traversal_init_",
-   "source_sha256": "53061980f774185839fbb07ac4aaf9e4e822e87174173079aff8204dd1791b5b",
+   "source_sha256": "c3c509ae973b42673419e63b60986acb5f0b752dac6511d5f7b77765f9002101",
    "base": "00574440",
    "size": 1776,
    "alignment": 16,
@@ -64272,7 +64356,7 @@
   "0041bc98": {
    "tu": "src/main/traverse.c",
    "public": "traversal_resume_",
-   "source_sha256": "53061980f774185839fbb07ac4aaf9e4e822e87174173079aff8204dd1791b5b",
+   "source_sha256": "c3c509ae973b42673419e63b60986acb5f0b752dac6511d5f7b77765f9002101",
    "base": "00574440",
    "size": 1776,
    "alignment": 16,
@@ -64293,7 +64377,7 @@
   "0041bce4": {
    "tu": "src/main/traverse.c",
    "public": "force_teleport_",
-   "source_sha256": "53061980f774185839fbb07ac4aaf9e4e822e87174173079aff8204dd1791b5b",
+   "source_sha256": "c3c509ae973b42673419e63b60986acb5f0b752dac6511d5f7b77765f9002101",
    "base": "00574440",
    "size": 1776,
    "alignment": 16,
@@ -64314,7 +64398,7 @@
   "0041bf1c": {
    "tu": "src/main/traverse.c",
    "public": "check_hot_",
-   "source_sha256": "53061980f774185839fbb07ac4aaf9e4e822e87174173079aff8204dd1791b5b",
+   "source_sha256": "c3c509ae973b42673419e63b60986acb5f0b752dac6511d5f7b77765f9002101",
    "base": "00574440",
    "size": 1776,
    "alignment": 16,
@@ -64335,7 +64419,7 @@
   "0041c22c": {
    "tu": "src/main/traverse.c",
    "public": "fix_connect_",
-   "source_sha256": "53061980f774185839fbb07ac4aaf9e4e822e87174173079aff8204dd1791b5b",
+   "source_sha256": "c3c509ae973b42673419e63b60986acb5f0b752dac6511d5f7b77765f9002101",
    "base": "00574440",
    "size": 1776,
    "alignment": 16,
@@ -64356,7 +64440,7 @@
   "0041c550": {
    "tu": "src/main/traverse.c",
    "public": "check_connect_",
-   "source_sha256": "53061980f774185839fbb07ac4aaf9e4e822e87174173079aff8204dd1791b5b",
+   "source_sha256": "c3c509ae973b42673419e63b60986acb5f0b752dac6511d5f7b77765f9002101",
    "base": "00574440",
    "size": 1776,
    "alignment": 16,
@@ -64377,7 +64461,7 @@
   "0041d4a8": {
    "tu": "src/main/traverse.c",
    "public": "current_scope_bitmap_",
-   "source_sha256": "53061980f774185839fbb07ac4aaf9e4e822e87174173079aff8204dd1791b5b",
+   "source_sha256": "c3c509ae973b42673419e63b60986acb5f0b752dac6511d5f7b77765f9002101",
    "base": "00574440",
    "size": 1776,
    "alignment": 16,
@@ -64398,7 +64482,7 @@
   "0041d4d8": {
    "tu": "src/main/traverse.c",
    "public": "traversal_action_",
-   "source_sha256": "53061980f774185839fbb07ac4aaf9e4e822e87174173079aff8204dd1791b5b",
+   "source_sha256": "c3c509ae973b42673419e63b60986acb5f0b752dac6511d5f7b77765f9002101",
    "base": "00574440",
    "size": 1776,
    "alignment": 16,
@@ -64419,7 +64503,7 @@
   "0041e128": {
    "tu": "src/main/traverse.c",
    "public": "draw_view_",
-   "source_sha256": "53061980f774185839fbb07ac4aaf9e4e822e87174173079aff8204dd1791b5b",
+   "source_sha256": "c3c509ae973b42673419e63b60986acb5f0b752dac6511d5f7b77765f9002101",
    "base": "00574440",
    "size": 1776,
    "alignment": 16,
@@ -64440,7 +64524,7 @@
   "0041e3a4": {
    "tu": "src/main/traverse.c",
    "public": "draw_sniper_overlay_",
-   "source_sha256": "53061980f774185839fbb07ac4aaf9e4e822e87174173079aff8204dd1791b5b",
+   "source_sha256": "c3c509ae973b42673419e63b60986acb5f0b752dac6511d5f7b77765f9002101",
    "base": "00574440",
    "size": 1776,
    "alignment": 16,
@@ -64461,7 +64545,7 @@
   "0041e5a0": {
    "tu": "src/main/traverse.c",
    "public": "traverse_free_all_aliens_",
-   "source_sha256": "53061980f774185839fbb07ac4aaf9e4e822e87174173079aff8204dd1791b5b",
+   "source_sha256": "c3c509ae973b42673419e63b60986acb5f0b752dac6511d5f7b77765f9002101",
    "base": "00574440",
    "size": 1776,
    "alignment": 16,
@@ -64482,7 +64566,7 @@
   "0041e658": {
    "tu": "src/main/traverse.c",
    "public": "traversal_finit_",
-   "source_sha256": "53061980f774185839fbb07ac4aaf9e4e822e87174173079aff8204dd1791b5b",
+   "source_sha256": "c3c509ae973b42673419e63b60986acb5f0b752dac6511d5f7b77765f9002101",
    "base": "00574440",
    "size": 1776,
    "alignment": 16,
@@ -64503,7 +64587,7 @@
   "0041e8f4": {
    "tu": "src/main/traverse.c",
    "public": "create_ricochet_",
-   "source_sha256": "53061980f774185839fbb07ac4aaf9e4e822e87174173079aff8204dd1791b5b",
+   "source_sha256": "c3c509ae973b42673419e63b60986acb5f0b752dac6511d5f7b77765f9002101",
    "base": "00574440",
    "size": 1776,
    "alignment": 16,
@@ -64524,7 +64608,7 @@
   "0041eb10": {
    "tu": "src/main/traverse.c",
    "public": "draw_sniper_bullets_",
-   "source_sha256": "53061980f774185839fbb07ac4aaf9e4e822e87174173079aff8204dd1791b5b",
+   "source_sha256": "c3c509ae973b42673419e63b60986acb5f0b752dac6511d5f7b77765f9002101",
    "base": "00574440",
    "size": 1776,
    "alignment": 16,
@@ -64545,7 +64629,7 @@
   "0041f398": {
    "tu": "src/main/traverse.c",
    "public": "CreateBonesEffectLuts_",
-   "source_sha256": "53061980f774185839fbb07ac4aaf9e4e822e87174173079aff8204dd1791b5b",
+   "source_sha256": "c3c509ae973b42673419e63b60986acb5f0b752dac6511d5f7b77765f9002101",
    "base": "00574440",
    "size": 1776,
    "alignment": 16,
@@ -65553,7 +65637,7 @@
   "00427a60": {
    "tu": "src/main/optkey.c",
    "public": "open_keyboard_",
-   "source_sha256": "318a9e1312ce3d2aa4b36a3e0bed54a51f99d81f1e48bec1c66b0ced76de2d6c",
+   "source_sha256": "bec165a74f9867fe8535a4a0cb89125104a80aa0c12b30507f45f66ef76e27a9",
    "base": "0057f1a8",
    "size": 8,
    "alignment": 4,
@@ -65574,7 +65658,7 @@
   "00427a98": {
    "tu": "src/main/optkey.c",
    "public": "map_item_",
-   "source_sha256": "318a9e1312ce3d2aa4b36a3e0bed54a51f99d81f1e48bec1c66b0ced76de2d6c",
+   "source_sha256": "bec165a74f9867fe8535a4a0cb89125104a80aa0c12b30507f45f66ef76e27a9",
    "base": "0057f1a8",
    "size": 8,
    "alignment": 4,
@@ -65595,7 +65679,7 @@
   "00427bbc": {
    "tu": "src/main/optkey.c",
    "public": "optkey_action_",
-   "source_sha256": "318a9e1312ce3d2aa4b36a3e0bed54a51f99d81f1e48bec1c66b0ced76de2d6c",
+   "source_sha256": "bec165a74f9867fe8535a4a0cb89125104a80aa0c12b30507f45f66ef76e27a9",
    "base": "0057f1a8",
    "size": 8,
    "alignment": 4,
@@ -66078,7 +66162,7 @@
   "0042b4d0": {
    "tu": "src/main/optsave.c",
    "public": "draw_save_item_",
-   "source_sha256": "bb912d5cde101962b383eba2f42a4178b329a0223d4b6b7323c72bea2e08d2a5",
+   "source_sha256": "03c6417f09072334a348a1ba3b1f19eb299b879ee9290e7d3795131064dd30f2",
    "base": "0057f2b0",
    "size": 28,
    "alignment": 16,
@@ -66099,7 +66183,7 @@
   "0042b520": {
    "tu": "src/main/optsave.c",
    "public": "optsave_init_",
-   "source_sha256": "bb912d5cde101962b383eba2f42a4178b329a0223d4b6b7323c72bea2e08d2a5",
+   "source_sha256": "03c6417f09072334a348a1ba3b1f19eb299b879ee9290e7d3795131064dd30f2",
    "base": "0057f2b0",
    "size": 28,
    "alignment": 16,
@@ -66120,7 +66204,7 @@
   "0042b68c": {
    "tu": "src/main/optsave.c",
    "public": "optsave_finit_",
-   "source_sha256": "bb912d5cde101962b383eba2f42a4178b329a0223d4b6b7323c72bea2e08d2a5",
+   "source_sha256": "03c6417f09072334a348a1ba3b1f19eb299b879ee9290e7d3795131064dd30f2",
    "base": "0057f2b0",
    "size": 28,
    "alignment": 16,
@@ -66141,7 +66225,7 @@
   "0042b6f4": {
    "tu": "src/main/optsave.c",
    "public": "write_save_",
-   "source_sha256": "bb912d5cde101962b383eba2f42a4178b329a0223d4b6b7323c72bea2e08d2a5",
+   "source_sha256": "03c6417f09072334a348a1ba3b1f19eb299b879ee9290e7d3795131064dd30f2",
    "base": "0057f2b0",
    "size": 28,
    "alignment": 16,
@@ -66162,7 +66246,7 @@
   "0042b75c": {
    "tu": "src/main/optsave.c",
    "public": "optsave_action_",
-   "source_sha256": "bb912d5cde101962b383eba2f42a4178b329a0223d4b6b7323c72bea2e08d2a5",
+   "source_sha256": "03c6417f09072334a348a1ba3b1f19eb299b879ee9290e7d3795131064dd30f2",
    "base": "0057f2b0",
    "size": 28,
    "alignment": 16,
@@ -67548,7 +67632,7 @@
   "0046fc94": {
    "tu": "src/share/window.c",
    "public": "_window_proc@16",
-   "source_sha256": "5dd5dddde8d3179a379305b4c97d6888724cb82345d2c9f7f8289353748b85f0",
+   "source_sha256": "88ac2cab7d46324fb812c6ce6e2e60dc45d866937b164af6a4b8e85d395e4900",
    "base": "00581800",
    "size": 28,
    "alignment": 4,
@@ -67569,7 +67653,7 @@
   "0046ffec": {
    "tu": "src/share/window.c",
    "public": "init_instance_",
-   "source_sha256": "5dd5dddde8d3179a379305b4c97d6888724cb82345d2c9f7f8289353748b85f0",
+   "source_sha256": "88ac2cab7d46324fb812c6ce6e2e60dc45d866937b164af6a4b8e85d395e4900",
    "base": "00581800",
    "size": 28,
    "alignment": 4,
@@ -68655,6 +68739,682 @@
      "reader": "00479160",
      "site": "0047917c",
      "offset": 32
+    }
+   ]
+  },
+  "00403c70": {
+   "tu": "src/main/abortcon.c",
+   "public": "options_item_",
+   "source_sha256": "7df5d28a43accb0401e17d19899d4d63cff1a4060aa664ccc4e1946e1c24f608",
+   "base": "004d3a30",
+   "size": 4,
+   "alignment": 16,
+   "proof": "three independent starts and unique aligned fit",
+   "witnesses": [
+    {
+     "reader": "00402b40",
+     "site": "00402b50",
+     "offset": 0
+    },
+    {
+     "reader": "00403cf8",
+     "site": "00403d23",
+     "offset": 0
+    },
+    {
+     "reader": "00404540",
+     "site": "0040454b",
+     "offset": 0
+    }
+   ]
+  },
+  "00403cf8": {
+   "tu": "src/main/abortcon.c",
+   "public": "abortconfirm_init_",
+   "source_sha256": "7df5d28a43accb0401e17d19899d4d63cff1a4060aa664ccc4e1946e1c24f608",
+   "base": "004d3a30",
+   "size": 4,
+   "alignment": 16,
+   "proof": "three independent starts and unique aligned fit",
+   "witnesses": [
+    {
+     "reader": "00402b40",
+     "site": "00402b50",
+     "offset": 0
+    },
+    {
+     "reader": "00403c70",
+     "site": "00403c9c",
+     "offset": 0
+    },
+    {
+     "reader": "00404540",
+     "site": "0040454b",
+     "offset": 0
+    }
+   ]
+  },
+  "00403eb4": {
+   "tu": "src/main/abortcon.c",
+   "public": "abortconfirm_action_",
+   "source_sha256": "7df5d28a43accb0401e17d19899d4d63cff1a4060aa664ccc4e1946e1c24f608",
+   "base": "004d3a30",
+   "size": 4,
+   "alignment": 16,
+   "proof": "three independent starts and unique aligned fit",
+   "witnesses": [
+    {
+     "reader": "00402b40",
+     "site": "00402b50",
+     "offset": 0
+    },
+    {
+     "reader": "00403c70",
+     "site": "00403c9c",
+     "offset": 0
+    },
+    {
+     "reader": "00404540",
+     "site": "0040454b",
+     "offset": 0
+    }
+   ]
+  },
+  "00404540": {
+   "tu": "src/main/bni.c",
+   "public": "open_archive_",
+   "source_sha256": "36ec383450609e7868c42667204b6cee0598599ccdb8795c4823e816140129ed",
+   "base": "004d3a40",
+   "size": 4,
+   "alignment": 16,
+   "proof": "three independent starts and unique aligned fit",
+   "witnesses": [
+    {
+     "reader": "00403c70",
+     "site": "00403c9c",
+     "offset": 0
+    },
+    {
+     "reader": "0040455c",
+     "site": "00404567",
+     "offset": 0
+    },
+    {
+     "reader": "00404e88",
+     "site": "00404ec2",
+     "offset": 0
+    }
+   ]
+  },
+  "0040455c": {
+   "tu": "src/main/bni.c",
+   "public": "open_local_archive_",
+   "source_sha256": "36ec383450609e7868c42667204b6cee0598599ccdb8795c4823e816140129ed",
+   "base": "004d3a40",
+   "size": 4,
+   "alignment": 16,
+   "proof": "three independent starts and unique aligned fit",
+   "witnesses": [
+    {
+     "reader": "00403c70",
+     "site": "00403c9c",
+     "offset": 0
+    },
+    {
+     "reader": "00404540",
+     "site": "0040454b",
+     "offset": 0
+    },
+    {
+     "reader": "00404e88",
+     "site": "00404ec2",
+     "offset": 0
+    }
+   ]
+  },
+  "00404578": {
+   "tu": "src/main/bni.c",
+   "public": "binfile_init_level_",
+   "source_sha256": "36ec383450609e7868c42667204b6cee0598599ccdb8795c4823e816140129ed",
+   "base": "004d3a40",
+   "size": 4,
+   "alignment": 16,
+   "proof": "three independent starts and unique aligned fit",
+   "witnesses": [
+    {
+     "reader": "00403c70",
+     "site": "00403c9c",
+     "offset": 0
+    },
+    {
+     "reader": "00404540",
+     "site": "0040454b",
+     "offset": 0
+    },
+    {
+     "reader": "00404e88",
+     "site": "00404ec2",
+     "offset": 0
+    }
+   ]
+  },
+  "00404594": {
+   "tu": "src/main/bni.c",
+   "public": "binfile_finit_",
+   "source_sha256": "36ec383450609e7868c42667204b6cee0598599ccdb8795c4823e816140129ed",
+   "base": "004d3a40",
+   "size": 4,
+   "alignment": 16,
+   "proof": "three independent starts and unique aligned fit",
+   "witnesses": [
+    {
+     "reader": "00403c70",
+     "site": "00403c9c",
+     "offset": 0
+    },
+    {
+     "reader": "00404540",
+     "site": "0040454b",
+     "offset": 0
+    },
+    {
+     "reader": "00404e88",
+     "site": "00404ec2",
+     "offset": 0
+    }
+   ]
+  },
+  "004045a8": {
+   "tu": "src/main/bni.c",
+   "public": "binfile_check_",
+   "source_sha256": "36ec383450609e7868c42667204b6cee0598599ccdb8795c4823e816140129ed",
+   "base": "004d3a40",
+   "size": 4,
+   "alignment": 16,
+   "proof": "three independent starts and unique aligned fit",
+   "witnesses": [
+    {
+     "reader": "00403c70",
+     "site": "00403c9c",
+     "offset": 0
+    },
+    {
+     "reader": "00404540",
+     "site": "0040454b",
+     "offset": 0
+    },
+    {
+     "reader": "00404e88",
+     "site": "00404ec2",
+     "offset": 0
+    }
+   ]
+  },
+  "0040a9e0": {
+   "tu": "src/main/endlev.c",
+   "public": "ENDLEV_Init_",
+   "source_sha256": "29c5a10c9bf366ee2ac1fd8d05e944340d3a35f6b1df7de4eb668875d50cc0e0",
+   "base": "004d51d0",
+   "size": 384,
+   "alignment": 16,
+   "proof": "three independent starts and unique aligned fit",
+   "witnesses": [
+    {
+     "reader": "0040a51c",
+     "site": "0040a609",
+     "offset": 0
+    },
+    {
+     "reader": "0040af9c",
+     "site": "0040b1b0",
+     "offset": 0
+    },
+    {
+     "reader": "0040c828",
+     "site": "0040c8e6",
+     "offset": 0
+    }
+   ]
+  },
+  "0040af9c": {
+   "tu": "src/main/endlev.c",
+   "public": "splitPoly_",
+   "source_sha256": "29c5a10c9bf366ee2ac1fd8d05e944340d3a35f6b1df7de4eb668875d50cc0e0",
+   "base": "004d51d0",
+   "size": 384,
+   "alignment": 16,
+   "proof": "three independent starts and unique aligned fit",
+   "witnesses": [
+    {
+     "reader": "0040a51c",
+     "site": "0040a609",
+     "offset": 0
+    },
+    {
+     "reader": "0040a9e0",
+     "site": "0040aa2e",
+     "offset": 0
+    },
+    {
+     "reader": "0040c828",
+     "site": "0040c8e6",
+     "offset": 0
+    }
+   ]
+  },
+  "0040b438": {
+   "tu": "src/main/endlev.c",
+   "public": "ENDLEV_PlacePolys_",
+   "source_sha256": "29c5a10c9bf366ee2ac1fd8d05e944340d3a35f6b1df7de4eb668875d50cc0e0",
+   "base": "004d51d0",
+   "size": 384,
+   "alignment": 16,
+   "proof": "three independent starts and unique aligned fit",
+   "witnesses": [
+    {
+     "reader": "0040a51c",
+     "site": "0040a609",
+     "offset": 0
+    },
+    {
+     "reader": "0040a9e0",
+     "site": "0040aa2e",
+     "offset": 0
+    },
+    {
+     "reader": "0040c828",
+     "site": "0040c8e6",
+     "offset": 0
+    }
+   ]
+  },
+  "004162c0": {
+   "tu": "src/main/gfx_rle.c",
+   "public": "screen_plot_",
+   "source_sha256": "4a25a2e9b644ca5e5062735d2699d1882f28911faf5936ec7dbbff8fc16060ce",
+   "base": "00574430",
+   "size": 4,
+   "alignment": 16,
+   "proof": "three independent starts and unique aligned fit",
+   "witnesses": [
+    {
+     "reader": "0041576c",
+     "site": "0041578a",
+     "offset": 0
+    },
+    {
+     "reader": "00401010",
+     "site": "00401093",
+     "offset": 0
+    },
+    {
+     "reader": "0041accc",
+     "site": "0041ace5",
+     "offset": 0
+    }
+   ]
+  },
+  "004162ec": {
+   "tu": "src/main/gfx_rle.c",
+   "public": "alloc_screen_",
+   "source_sha256": "4a25a2e9b644ca5e5062735d2699d1882f28911faf5936ec7dbbff8fc16060ce",
+   "base": "00574430",
+   "size": 4,
+   "alignment": 16,
+   "proof": "three independent starts and unique aligned fit",
+   "witnesses": [
+    {
+     "reader": "0041576c",
+     "site": "0041578a",
+     "offset": 0
+    },
+    {
+     "reader": "00401010",
+     "site": "00401093",
+     "offset": 0
+    },
+    {
+     "reader": "0041accc",
+     "site": "0041ace5",
+     "offset": 0
+    }
+   ]
+  },
+  "00416340": {
+   "tu": "src/main/gfx_rle.c",
+   "public": "gfx_finit_",
+   "source_sha256": "4a25a2e9b644ca5e5062735d2699d1882f28911faf5936ec7dbbff8fc16060ce",
+   "base": "00574430",
+   "size": 4,
+   "alignment": 16,
+   "proof": "three independent starts and unique aligned fit",
+   "witnesses": [
+    {
+     "reader": "0041576c",
+     "site": "0041578a",
+     "offset": 0
+    },
+    {
+     "reader": "00401010",
+     "site": "00401093",
+     "offset": 0
+    },
+    {
+     "reader": "0041accc",
+     "site": "0041ace5",
+     "offset": 0
+    }
+   ]
+  },
+  "004166ac": {
+   "tu": "src/main/gfx_rle.c",
+   "public": "rle_blit_indexed_",
+   "source_sha256": "4a25a2e9b644ca5e5062735d2699d1882f28911faf5936ec7dbbff8fc16060ce",
+   "base": "00574430",
+   "size": 4,
+   "alignment": 16,
+   "proof": "three independent starts and unique aligned fit",
+   "witnesses": [
+    {
+     "reader": "0041576c",
+     "site": "0041578a",
+     "offset": 0
+    },
+    {
+     "reader": "00401010",
+     "site": "00401093",
+     "offset": 0
+    },
+    {
+     "reader": "0041accc",
+     "site": "0041ace5",
+     "offset": 0
+    }
+   ]
+  },
+  "00416854": {
+   "tu": "src/main/gfx_rle.c",
+   "public": "rle_blit_flipped_",
+   "source_sha256": "4a25a2e9b644ca5e5062735d2699d1882f28911faf5936ec7dbbff8fc16060ce",
+   "base": "00574430",
+   "size": 4,
+   "alignment": 16,
+   "proof": "three independent starts and unique aligned fit",
+   "witnesses": [
+    {
+     "reader": "0041576c",
+     "site": "0041578a",
+     "offset": 0
+    },
+    {
+     "reader": "00401010",
+     "site": "00401093",
+     "offset": 0
+    },
+    {
+     "reader": "0041accc",
+     "site": "0041ace5",
+     "offset": 0
+    }
+   ]
+  },
+  "00416b4c": {
+   "tu": "src/main/gfx_rle.c",
+   "public": "rle_blit_indexed_flipped_",
+   "source_sha256": "4a25a2e9b644ca5e5062735d2699d1882f28911faf5936ec7dbbff8fc16060ce",
+   "base": "00574430",
+   "size": 4,
+   "alignment": 16,
+   "proof": "three independent starts and unique aligned fit",
+   "witnesses": [
+    {
+     "reader": "0041576c",
+     "site": "0041578a",
+     "offset": 0
+    },
+    {
+     "reader": "00401010",
+     "site": "00401093",
+     "offset": 0
+    },
+    {
+     "reader": "0041accc",
+     "site": "0041ace5",
+     "offset": 0
+    }
+   ]
+  },
+  "00424748": {
+   "tu": "src/main/mem.c",
+   "public": "MemCheckAll_",
+   "source_sha256": "511f8ece19867f5b0f098f1d8851b2c93b477ad1cffb12dc96ec22012c3e04bc",
+   "base": "0057ec48",
+   "size": 72,
+   "alignment": 4,
+   "proof": "three independent starts and unique aligned fit",
+   "witnesses": [
+    {
+     "reader": "004232bc",
+     "site": "004232fa",
+     "offset": 0
+    },
+    {
+     "reader": "004247b8",
+     "site": "004247fd",
+     "offset": 0
+    },
+    {
+     "reader": "00425474",
+     "site": "004254dd",
+     "offset": 0
+    }
+   ]
+  },
+  "004247b8": {
+   "tu": "src/main/mem.c",
+   "public": "MemInit_",
+   "source_sha256": "511f8ece19867f5b0f098f1d8851b2c93b477ad1cffb12dc96ec22012c3e04bc",
+   "base": "0057ec48",
+   "size": 72,
+   "alignment": 4,
+   "proof": "three independent starts and unique aligned fit",
+   "witnesses": [
+    {
+     "reader": "004232bc",
+     "site": "004232fa",
+     "offset": 0
+    },
+    {
+     "reader": "004248e4",
+     "site": "004249d5",
+     "offset": 0
+    },
+    {
+     "reader": "00425474",
+     "site": "004254dd",
+     "offset": 0
+    }
+   ]
+  },
+  "00424844": {
+   "tu": "src/main/mem.c",
+   "public": "MemTerm_",
+   "source_sha256": "511f8ece19867f5b0f098f1d8851b2c93b477ad1cffb12dc96ec22012c3e04bc",
+   "base": "0057ec48",
+   "size": 72,
+   "alignment": 4,
+   "proof": "three independent starts and unique aligned fit",
+   "witnesses": [
+    {
+     "reader": "004232bc",
+     "site": "004232fa",
+     "offset": 0
+    },
+    {
+     "reader": "004247b8",
+     "site": "004247fd",
+     "offset": 0
+    },
+    {
+     "reader": "00425474",
+     "site": "004254dd",
+     "offset": 0
+    }
+   ]
+  },
+  "004248e4": {
+   "tu": "src/main/mem.c",
+   "public": "MemStats_",
+   "source_sha256": "511f8ece19867f5b0f098f1d8851b2c93b477ad1cffb12dc96ec22012c3e04bc",
+   "base": "0057ec48",
+   "size": 72,
+   "alignment": 4,
+   "proof": "three independent starts and unique aligned fit",
+   "witnesses": [
+    {
+     "reader": "004232bc",
+     "site": "004232fa",
+     "offset": 0
+    },
+    {
+     "reader": "004247b8",
+     "site": "004247fd",
+     "offset": 0
+    },
+    {
+     "reader": "00425474",
+     "site": "004254dd",
+     "offset": 0
+    }
+   ]
+  },
+  "00424af0": {
+   "tu": "src/main/mem.c",
+   "public": "MemAlloc_",
+   "source_sha256": "511f8ece19867f5b0f098f1d8851b2c93b477ad1cffb12dc96ec22012c3e04bc",
+   "base": "0057ec48",
+   "size": 72,
+   "alignment": 4,
+   "proof": "three independent starts and unique aligned fit",
+   "witnesses": [
+    {
+     "reader": "004232bc",
+     "site": "004232fa",
+     "offset": 0
+    },
+    {
+     "reader": "004247b8",
+     "site": "004247fd",
+     "offset": 0
+    },
+    {
+     "reader": "00425474",
+     "site": "004254dd",
+     "offset": 0
+    }
+   ]
+  },
+  "00424c68": {
+   "tu": "src/main/mem.c",
+   "public": "MemAllocLevel_",
+   "source_sha256": "511f8ece19867f5b0f098f1d8851b2c93b477ad1cffb12dc96ec22012c3e04bc",
+   "base": "0057ec48",
+   "size": 72,
+   "alignment": 4,
+   "proof": "three independent starts and unique aligned fit",
+   "witnesses": [
+    {
+     "reader": "004232bc",
+     "site": "004232fa",
+     "offset": 0
+    },
+    {
+     "reader": "004247b8",
+     "site": "004247fd",
+     "offset": 0
+    },
+    {
+     "reader": "00425474",
+     "site": "004254dd",
+     "offset": 0
+    }
+   ]
+  },
+  "00424de0": {
+   "tu": "src/main/mem.c",
+   "public": "mem_free_",
+   "source_sha256": "511f8ece19867f5b0f098f1d8851b2c93b477ad1cffb12dc96ec22012c3e04bc",
+   "base": "0057ec48",
+   "size": 72,
+   "alignment": 4,
+   "proof": "three independent starts and unique aligned fit",
+   "witnesses": [
+    {
+     "reader": "004232bc",
+     "site": "004232fa",
+     "offset": 0
+    },
+    {
+     "reader": "004247b8",
+     "site": "004247fd",
+     "offset": 0
+    },
+    {
+     "reader": "00425474",
+     "site": "004254dd",
+     "offset": 0
+    }
+   ]
+  },
+  "00424f78": {
+   "tu": "src/main/mem.c",
+   "public": "MemDump_",
+   "source_sha256": "511f8ece19867f5b0f098f1d8851b2c93b477ad1cffb12dc96ec22012c3e04bc",
+   "base": "0057ec48",
+   "size": 72,
+   "alignment": 4,
+   "proof": "three independent starts and unique aligned fit",
+   "witnesses": [
+    {
+     "reader": "004232bc",
+     "site": "004232fa",
+     "offset": 0
+    },
+    {
+     "reader": "004247b8",
+     "site": "004247fd",
+     "offset": 0
+    },
+    {
+     "reader": "00425474",
+     "site": "004254dd",
+     "offset": 0
+    }
+   ]
+  },
+  "0046eeb0": {
+   "tu": "src/share/winsound.c",
+   "public": "SoundInit_",
+   "source_sha256": "e807bda9fa9427b96c430248849aecbd83b2fffa6698224ff2a380738dc6e3ef",
+   "base": "00580000",
+   "size": 6144,
+   "alignment": 4,
+   "proof": "three independent starts and unique aligned fit",
+   "witnesses": [
+    {
+     "reader": "0046e4b0",
+     "site": "0046e620",
+     "offset": 0
+    },
+    {
+     "reader": "0046ec98",
+     "site": "0046ecc4",
+     "offset": 0
+    },
+    {
+     "reader": "0046e908",
+     "site": "0046e9d0",
+     "offset": 0
     }
    ]
   }

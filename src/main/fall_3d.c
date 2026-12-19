@@ -19,16 +19,11 @@ void explosion_textures_finit(void);
 void sound_free_base1(void);
 void options_init_fx(void);
 
-
 extern ColourTree bones_palette_tree;
 extern byte *light_luts;
 extern int stereo_offset;
 #include "blit.h"
 #include "world.h"
-
-
-
-
 
 void FALL3D_Init(void);
 int FALL3D_Action(void);
@@ -39,11 +34,13 @@ alien_data *FALL3D_HandleRadar(alien_data *me);
 alien_data *FALL3D_HandlePlayer(alien_data *me);
 void FALL3D_RenderLandscape(void);
 
-
 extern char *hud_bitmap_names[];
 /* PC enemy slots selected by the fall model table and the clone callers. */
 #define fall_radar_model enemies[2]
-extern byte named_parts[];
+byte named_parts[23] = {
+    129, 131, 132, 133, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
+    146, 147, 148, 149, 150, 23, 24
+};
 typedef char *ModelName;
 static ModelName oba_names[] = {
     "KURT", "MISSILE", "CHUTE", "BONES", "SW_BONES", "SW_GATT", "SW_HGREN",
@@ -1250,7 +1247,10 @@ void FALL3D_GetRadarTarget(alien_data *me)
 
 
 /* Six unit hexagon vertices starting at (0.5, 0.866), clockwise. */
-extern TexUV radar_ring[6];
+TexUV radar_ring[6] = {
+    { .5f, .866f }, { 1, 0 }, { .5f, -.866f },
+    { -.5f, -.866f }, { -1, 0 }, { -.5f, .866f }
+};
 alien_data *FALL3D_HandleRadar(alien_data *me)
 {
     Point3D *vert = me->model->objlist->verts;

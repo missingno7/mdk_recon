@@ -6,6 +6,8 @@
 ; The second entry uses EAX to select a 256-byte lighting table.
 .386
 .387
+_DATA segment para public use32 'DATA'
+_DATA ends
 .model flat
 extrn _screen:dword
 extrn _light_luts:dword

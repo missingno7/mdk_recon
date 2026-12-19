@@ -1,0 +1,66 @@
+va,public,tu,bytes,after,evidence_or_failure,surviving_sites
+00402b40,SOUND_Init_,src/main/3d_sound.c,220,pending,no second PUBDEF or full span,
+00403c70,options_item_,src/main/abortcon.c,136,closed,three independent starts and unique aligned fit,00402b50 00403d23 0040454b
+00403cf8,abortconfirm_init_,src/main/abortcon.c,124,closed,three independent starts and unique aligned fit,00402b50 00403c9c 0040454b
+00403eb4,abortconfirm_action_,src/main/abortcon.c,454,closed,three independent starts and unique aligned fit,00402b50 00403c9c 0040454b
+00404540,open_archive_,src/main/bni.c,28,closed,three independent starts and unique aligned fit,00403c9c 00404567 00404ec2
+0040455c,open_local_archive_,src/main/bni.c,28,closed,three independent starts and unique aligned fit,00403c9c 0040454b 00404ec2
+00404578,binfile_init_level_,src/main/bni.c,28,closed,three independent starts and unique aligned fit,00403c9c 0040454b 00404ec2
+00404594,binfile_finit_,src/main/bni.c,20,closed,three independent starts and unique aligned fit,00403c9c 0040454b 00404ec2
+004045a8,binfile_check_,src/main/bni.c,76,closed,three independent starts and unique aligned fit,00403c9c 0040454b 00404ec2
+00404e88,CHUNK_InitBlits_,src/main/chunks.c,204,pending,missing offset-zero PUBDEF witness,
+00407f00,COL_Init_,src/main/col_lut.c,56,pending,missing offset-zero PUBDEF witness,
+00407f38,COL_Reset_,src/main/col_lut.c,80,pending,missing offset-zero PUBDEF witness,
+00407f88,free_colour_tree_,src/main/col_lut.c,24,pending,missing offset-zero PUBDEF witness,
+00408114,free_colour_node_,src/main/col_lut.c,68,pending,missing offset-zero PUBDEF witness,
+00408158,COL_GetNode_,src/main/col_lut.c,76,pending,missing offset-zero PUBDEF witness,
+0040a51c,nextDemo_,src/main/demo.c,436,pending,self-witness only,
+0040a9e0,ENDLEV_Init_,src/main/endlev.c,684,closed,three independent starts and unique aligned fit,0040a609 0040b1b0 0040c8e6
+0040af9c,splitPoly_,src/main/endlev.c,668,closed,three independent starts and unique aligned fit,0040a609 0040aa2e 0040c8e6
+0040b438,ENDLEV_PlacePolys_,src/main/endlev.c,176,closed,three independent starts and unique aligned fit,0040a609 0040aa2e 0040c8e6
+0040e770,draw_tri_,src/main/draw_tri.c,3880,pending,single site,
+004114a4,FALL3D_Action_,src/main/fall_3d.c,1352,pending,missing offset-zero PUBDEF witness,
+00413158,FALL3D_HandlePlayer_,src/main/fall_3d.c,608,pending,missing offset-zero PUBDEF witness,
+004144c0,find_hit2_,src/share/findhit.c,424,pending,no second PUBDEF or full span,
+00414668,find_hit_,src/share/findhit.c,576,pending,no second PUBDEF or full span,
+004162c0,screen_plot_,src/main/gfx_rle.c,44,closed,three independent starts and unique aligned fit,0041578a 00401093 0041ace5
+004162ec,alloc_screen_,src/main/gfx_rle.c,84,closed,three independent starts and unique aligned fit,0041578a 00401093 0041ace5
+00416340,gfx_finit_,src/main/gfx_rle.c,24,closed,three independent starts and unique aligned fit,0041578a 00401093 0041ace5
+004166ac,rle_blit_indexed_,src/main/gfx_rle.c,424,closed,three independent starts and unique aligned fit,0041578a 00401093 0041ace5
+00416854,rle_blit_flipped_,src/main/gfx_rle.c,760,closed,three independent starts and unique aligned fit,0041578a 00401093 0041ace5
+00416b4c,rle_blit_indexed_flipped_,src/main/gfx_rle.c,425,closed,three independent starts and unique aligned fit,0041578a 00401093 0041ace5
+004200d0,gif_flush_block_,src/share/gifwrite.c,96,pending,missing offset-zero PUBDEF witness,
+004210ac,HUD_ReadBitmaps_,src/main/hud.c,124,pending,missing offset-zero PUBDEF witness,
+004217a0,intro_init_,src/main/intro.c,100,pending,no second PUBDEF or full span,
+00421804,intro_finit_,src/main/intro.c,32,pending,no second PUBDEF or full span,
+00421824,intro_frame_,src/main/intro.c,212,pending,no second PUBDEF or full span,
+00421af4,key_history_,src/main/keys.c,148,pending,missing offset-zero PUBDEF witness,
+00424748,MemCheckAll_,src/main/mem.c,56,closed,three independent starts and unique aligned fit,004232fa 004247fd 004254dd
+004247b8,MemInit_,src/main/mem.c,140,closed,three independent starts and unique aligned fit,004232fa 004249d5 004254dd
+00424844,MemTerm_,src/main/mem.c,160,closed,three independent starts and unique aligned fit,004232fa 004247fd 004254dd
+004248e4,MemStats_,src/main/mem.c,368,closed,three independent starts and unique aligned fit,004232fa 004247fd 004254dd
+00424af0,MemAlloc_,src/main/mem.c,376,closed,three independent starts and unique aligned fit,004232fa 004247fd 004254dd
+00424c68,MemAllocLevel_,src/main/mem.c,376,closed,three independent starts and unique aligned fit,004232fa 004247fd 004254dd
+00424de0,mem_free_,src/main/mem.c,156,closed,three independent starts and unique aligned fit,004232fa 004247fd 004254dd
+00424f78,MemDump_,src/main/mem.c,308,closed,three independent starts and unique aligned fit,004232fa 004247fd 004254dd
+0042c374,options_get_zoom_,src/main/optutil.c,236,pending,self-witness only,
+0042d71c,measure_speed_,src/main/perfchec.c,674,pending,self-witness only,
+004328a4,stats_runstats_,src/main/stats.c,720,pending,missing offset-zero PUBDEF witness,
+00433940,save_stereo_camera_,src/main/state_scale.c,48,pending,no second PUBDEF or full span,
+00433970,restore_stereo_camera_,src/main/state_scale.c,48,pending,no second PUBDEF or full span,
+0043fa0c,GenerateBonesAirstrike_,src/main/tr_alien.c,1480,pending,single site,
+00440bc8,tcmd_alien_,src/main/tr_alcmd.c,103868,pending,missing offset-zero PUBDEF witness,
+00465e34,push_damp_,src/main/tr_damp.c,1292,pending,_collide_aliens,
+0046e310,update_scan_code_,src/share/winkeys.c,104,pending,no direct STRICT field,
+0046e378,poll_keyboard_,src/share/winkeys.c,300,pending,no direct STRICT field,
+0046eeb0,SoundInit_,src/share/winsound.c,200,closed,three independent starts and unique aligned fit,0046e620 0046ecc4 0046e9d0
+00470dc0,d3d_reset_batch_,src/d3d/d3d_execute.c,744,pending,self-witness only,
+0047291c,create_device_,src/d3d/d3d_device.c,968,pending,inconsistent link order or fill src/d3d/d3d_device.c -> src/d3d/d3d_init.c (+4),
+00472ce4,init_background_material_,src/d3d/d3d_device.c,144,pending,inconsistent link order or fill src/d3d/d3d_device.c -> src/d3d/d3d_init.c (+4),
+00472df0,_enum_device@24,src/d3d/d3d_init.c,256,pending,inconsistent link order or fill src/d3d/d3d_device.c -> src/d3d/d3d_init.c (+4),
+00472ef0,enumerate_devices_,src/d3d/d3d_init.c,452,pending,inconsistent link order or fill src/d3d/d3d_device.c -> src/d3d/d3d_init.c (+4),
+0047312c,init_d3d_,src/d3d/d3d_init.c,112,pending,inconsistent link order or fill src/d3d/d3d_device.c -> src/d3d/d3d_init.c (+4),
+00473c90,suspend_scene_,src/d3d/d3d_init.c,60,pending,inconsistent link order or fill src/d3d/d3d_device.c -> src/d3d/d3d_init.c (+4),
+00473ccc,resume_scene_,src/d3d/d3d_init.c,63,pending,inconsistent link order or fill src/d3d/d3d_device.c -> src/d3d/d3d_init.c (+4),
+00485c70,_movie_mode,src/movie/mve_setup.c,159,pending,_movie_display_width _movie_display_height,
+00487360,_movie_apply_gradient,src/movie/mve_player.c,34,pending,_movie_gradient_palette,

@@ -67,7 +67,47 @@ def message_store(img, tu, mod, d):
     return True
 
 
+def save_store(img, tu, mod, d):
+    """The indexed store to save_name[name_pos++] in optsave_action_."""
+    seg = mod.segments[d]
+    if (tu!="src/main/optsave.c" or img.name!="mdkd3d" or mod.dialect!="intel"
+            or seg.name!="_DATA" or seg.size!=9
+            or [(n,x,l) for n,i,x,l in mod.publics if i==d]!=[("_save_name",0,False)]):
+        return False
+    owners = [i for n,i,x,_ in mod.publics if n=="optsave_action_" and x==0x28c]
+    if len(owners)!=1:
+        return False
+    si, = owners
+    text = mod.segments[si]
+    # mov eax,[name_pos] / inc eax / mov [eax+save_name-1],bl / mov [name_pos],eax
+    if (text.name!="_TEXT" or img.read_va(0x42b8a7,17).hex()!="a1b4f2570040889893134900a3b4f25700"
+            or text.data[0x42b8ac-0x42b4d0:0x42b8af-0x42b4d0].hex()!="408898"):
+        return False
+    # Neither the negative operand nor the +1 can bootstrap the base.
+    relocs = Counter(v for v,t in img.relocs() if t==3)
+    for site in (0x42b5c4,0x42b5d1,0x42b7a7,0x42b7e7,0x42b821,0x42b82a,0x42b85e,
+                 0x42b899,0x42b8a3,0x42b8af,0x42b8cb,0x42b904,0x42b90c):
+        k = site-0x42b4d0
+        fields = [f for f in mod.fixups if f.seg==si and f.off==k]
+        if len(fields)!=1:
+            return False
+        f, = fields
+        add = {0x42b8a3:1,0x42b8af:-1}.get(site,0)
+        if (f.self_rel or f.loc!=9 or f.target[0]!=6 or f.disp or mod.target_name(f)!="_save_name"
+                or not f.frame or f.frame[0]!=1 or mod.groups[f.frame[1]][0]!="FLAT"
+                or not all(text.covered[k:k+4]) or int.from_bytes(text.data[k:k+4],"little",signed=True)!=add
+                or relocs[site]!=1 or img.u32_va(site)!=0x491394+add):
+            return False
+    return True
+
+
 def indexed(c, f, d, offset, va, site):
+    if site==0x42b8af:
+        if (va==0x42b75c and c.placed.get("optsave_action_")==va and offset==0xffffffff
+                and f.off==site-0x42b4d0 and c.m.target_name(f)=="_save_name"
+                and save_store(c.img,c.tu,c.m,d)):
+            return -1
+        return None
     if site==MSG_STORE:
         if (va==0x425474 and c.placed.get("HandleMessages_")==va and offset==0xffffffff
                 and f.off==site-0x425400 and c.m.target_name(f)=="_msg"
@@ -256,7 +296,11 @@ def infer(c, anchors, retry=None):
             if b-a<4:
                 errors[d] = f"duplicate incoming sites {a:08x}, {b:08x}"
         for si,pos,off,n in fields:
-            if off<0 and not any(i is None and p==(0x425829 if pos==MSG_STORE else INDEXED[pos][-1]) and o==0
+            if off<0:
+                anchor = {MSG_STORE:0x425829,0x42b8af:0x42b5c4}.get(pos)
+                if anchor is None:
+                    anchor = INDEXED[pos][-1]
+            if off<0 and not any(i is None and p==anchor and o==0
                                  for i,p,o,_ in fields):
                 errors[d] = f"missing independent indexed base for {pos:08x}"
         if excluded[d] and (any(si==d for si,_,_,_ in fields) or
@@ -649,6 +693,53 @@ def bss_order(objects, groups, strict, parts):
     return order
 
 
+# Reviewed single-start contributions only. Both neighbouring starts must
+# be re-established independently of the consumer. No chain of discharges.
+BOUNDED = {
+    # unit: (preceding unit, following unit, base, size, alignment)
+    "abortcon": ("3d_sound", "bni", 0x4d3a30, 4, 16),
+    "bni": ("abortcon", "chunks", 0x4d3a40, 4, 16),
+    "endlev": ("demo", "drawbsp", 0x4d51d0, 384, 16),
+    "gfx_rle": ("gf_text", "traverse", 0x574430, 4, 16),
+    "mem": ("loadmto", "message", 0x57ec48, 72, 4),
+    "winsound": ("wininput", "window", 0x580000, 6144, 4),
+}
+
+
+def bounded_witness(parts, order, tu, omit, evidence):
+    """Three observed starts and only one aligned location for the middle object.
+
+    Called after shape, reservation, all-field agreement and order vetoes,
+    before marking any witness failure. No inferred fill counts as evidence.
+    """
+    spec = BOUNDED.get(Path(tu).stem)
+    i = order.index(tu)
+    if not spec or not 0<i<len(order)-1:
+        raise ValueError("unreviewed interval")
+    left,_,right = order[i-1:i+2]
+    lo,r,hi = parts[left],parts[tu],parts[right]
+    if (spec!=(Path(left).stem,Path(right).stem,r["base"],r["size"],r["alignment"])
+            or any(p["errors"] for p in (lo,r,hi))
+            or any(p.get("open_interval",True) or p.get("excess")!=0 for p in (r,hi))):
+        raise ValueError("unproven boundaries")
+    a = r["alignment"]
+    first = (lo["base"]+lo["size"]+a-1)//a*a
+    last = (hi["base"]-r["size"])//a*a
+    if first!=last or first!=r["base"]:
+        raise ValueError("non-unique fit")
+    triplet = []
+    for p in (lo,r,hi):
+        starts = [f for f in p["fields"] if f["reader"]!=omit and f.get("anchor")
+                  and f["offset"]==0 and f["supported"]]
+        if not starts:
+            raise ValueError("missing independent start")
+        triplet.append(min(starts,key=lambda f:f["site"]))
+    if len({f["reader"] for f in triplet})!=3:
+        raise ValueError("shared reader")
+    evidence.extend(triplet)
+    return "three independent starts and unique aligned fit"
+
+
 def d39(img, db, state, objects, strict, groups):
     """Derive every discharge from this replay, without reading saved D39 evidence."""
     parts = {}
@@ -683,13 +774,19 @@ def d39(img, db, state, objects, strict, groups):
         except ValueError as exc:
             part["errors"].append(str(exc))
     order = bss_order(objects,groups,strict,parts)
+    # Freeze all pre-witness vetoes. A failed two-start test is not a
+    # failed agreement check, and can never be used to hide a veto.
+    eligible = {tu:dict(r,errors=list(r["errors"])) for tu,r in parts.items()}
     for tu in order:
         r = parts[tu]
         if not r["errors"]:
             try:
                 r["proof"] = bss_witness(r["fields"],r["span"])
             except ValueError as exc:
-                r["errors"].append(str(exc))
+                try:
+                    r["proof"] = bounded_witness(eligible,order,tu,None,[])
+                except ValueError:
+                    r["errors"].append(str(exc))
 
     if GAMEVARS in parts:
         r = parts[GAMEVARS]
@@ -715,8 +812,11 @@ def d39(img, db, state, objects, strict, groups):
                 pair = []
                 user["proof"] = bss_witness(r["fields"],r["span"],va,pair)
             except ValueError as exc:
-                user["failure"] = str(exc)
-                continue
+                try:
+                    user["proof"] = bounded_witness(eligible,order,tu,va,pair)
+                except ValueError:
+                    user["failure"] = str(exc)
+                    continue
             records[f"{va:08x}"] = dict(tu=tu,public=row["name"],
                 source_sha256=state["tus"][tu]["source_sha256"],
                 base=f"{r['base']:08x}",size=r["size"],alignment=r["alignment"],

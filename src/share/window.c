@@ -41,7 +41,8 @@ int di_keyboard_acquired = 0;
 int di_mouse_acquired = 0;
 int cursor_buttons;
 
-extern char window_class[4], window_title[4];
+char window_class[4] = "MDK";
+char window_title[4] = "MDK";
 extern int init_direct_draw(void);
 extern int init_direct_draw_palette(void);
 extern int init_d3d(void);
