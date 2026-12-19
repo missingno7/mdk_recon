@@ -111,12 +111,12 @@ VIEW(stereo,          GAME_STATE.stereo,         186);
 VIEW(super_chain_ticks, player.bullets[0], 203);
 VIEW(town_flags,        player.savedflags, 235);
 
-/* st2.c, arena_list at 574ae0. traverse.c loads the data used by
- * strikean.c and password.c. savegame.c checks the CMI size. */
-VIEW(scope_main,     LEVEL_DATA.scope_main,      4);
-VIEW(g_base_palette, LEVEL_DATA.g_base_palette,  8);
-VIEW(g_dti,          LEVEL_DATA.g_dti,          12);
-VIEW(command_size,   LEVEL_DATA.command_size,   16);
+extern byte *scope_main_bitmap, *map_palette, *level_dti;
+/* traverse.c defines the level tables under the names their storage order requires (research/bind1);
+ * the readers in main.c, strikean.c and password.c still use the catalog names. Delta 0: two names, one object. */
+VIEW(scope_main,     scope_main_bitmap, 0);
+VIEW(g_base_palette, map_palette,       0);
+VIEW(g_dti,          level_dti,         0);
 
 /* timer.c at 491e14. tr_bull.c, tr_alien.c and fan.c read the Timing
  * prefix of the initialized FrameTimer, before its remainder. */

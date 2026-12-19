@@ -103,7 +103,8 @@ def field_views(table):
                 and f and f.kind() == "off32" and not f.self_rel and f.target[0] & 3 == 2
                 and off + 8 <= data.size, f"invalid field view: {name}")
         addend, expected = struct.unpack_from("<II", data.data, off)
-        require(addend + f.disp == expected > 0, f"field offset drift: {name}")
+        # expected 0 is a second name for a whole object (a reader still spells it the old way), not a field
+        require(addend + f.disp == expected >= 0, f"field offset drift: {name}")
         views.setdefault(mod.target_name(f), []).append((name.removeprefix("_view"), expected))
     return views
 
