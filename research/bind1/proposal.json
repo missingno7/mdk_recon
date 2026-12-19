@@ -1,0 +1,227 @@
+[
+ {
+  "name": "air_radius",
+  "expect": "hypothesis",
+  "kind": "data",
+  "va": "004920b4",
+  "status": "confirmed",
+  "provenance": "bind1 / proposed only",
+  "evidence": "src/main/tr_damp.c _DATA +0x184, base 00491f30 from 161 incoming fields. tr_damp.c initialized contribution 491f30..4920dc, collision vectors then two sample pointers. See research/bind1/REPORT.md."
+ },
+ {
+  "name": "ground_radius",
+  "expect": "hypothesis",
+  "kind": "data",
+  "va": "004920c0",
+  "status": "confirmed",
+  "provenance": "bind1 / proposed only",
+  "evidence": "src/main/tr_damp.c _DATA +0x190, base 00491f30 from 161 incoming fields. tr_damp.c initialized contribution 491f30..4920dc, collision vectors then two sample pointers. See research/bind1/REPORT.md."
+ },
+ {
+  "name": "slide_sample",
+  "expect": "hypothesis",
+  "kind": "data",
+  "va": "004920cc",
+  "status": "confirmed",
+  "provenance": "bind1 / proposed only",
+  "evidence": "src/main/tr_damp.c _DATA +0x19c, base 00491f30 from 161 incoming fields. tr_damp.c initialized contribution 491f30..4920dc, collision vectors then two sample pointers. See research/bind1/REPORT.md."
+ },
+ {
+  "name": "brake_sample",
+  "expect": "hypothesis",
+  "kind": "data",
+  "va": "004920d0",
+  "status": "confirmed",
+  "provenance": "bind1 / proposed only",
+  "evidence": "src/main/tr_damp.c _DATA +0x1a0, base 00491f30 from 161 incoming fields. tr_damp.c initialized contribution 491f30..4920dc, collision vectors then two sample pointers. See research/bind1/REPORT.md."
+ },
+ {
+  "name": "slide_heading",
+  "expect": "hypothesis",
+  "kind": "data",
+  "va": "0057ff94",
+  "status": "confirmed",
+  "provenance": "bind1 / proposed only",
+  "evidence": "DAMP_HandleSliding static locals at +24h,+1ch,+20h in tr_damp BSS. Requires D39 for this reader. See research/bind1/REPORT.md."
+ },
+ {
+  "name": "slide_slope_x",
+  "expect": "hypothesis",
+  "kind": "data",
+  "va": "0057ff8c",
+  "status": "confirmed",
+  "provenance": "bind1 / proposed only",
+  "evidence": "DAMP_HandleSliding static locals at +24h,+1ch,+20h in tr_damp BSS. Requires D39 for this reader. See research/bind1/REPORT.md."
+ },
+ {
+  "name": "slide_slope_y",
+  "expect": "hypothesis",
+  "kind": "data",
+  "va": "0057ff90",
+  "status": "confirmed",
+  "provenance": "bind1 / proposed only",
+  "evidence": "DAMP_HandleSliding static locals at +24h,+1ch,+20h in tr_damp BSS. Requires D39 for this reader. See research/bind1/REPORT.md."
+ },
+ {
+  "name": "bullet_overlay_centre",
+  "expect": "hypothesis",
+  "kind": "data",
+  "va": "00491efc",
+  "status": "confirmed",
+  "provenance": "bind1 / proposed only",
+  "evidence": "src/main/tr_bull.c _DATA +0xc, base 00491ef0 from 10 incoming fields. tr_bull.c initialized contribution 491ef0..491f30, three size pairs and a collision vector. See research/bind1/REPORT.md."
+ },
+ {
+  "name": "bullet_overlay_left",
+  "expect": "hypothesis",
+  "kind": "data",
+  "va": "00491ef4",
+  "status": "confirmed",
+  "provenance": "bind1 / proposed only",
+  "evidence": "src/main/tr_bull.c _DATA +0x4, base 00491ef0 from 10 incoming fields. tr_bull.c initialized contribution 491ef0..491f30, three size pairs and a collision vector. See research/bind1/REPORT.md."
+ },
+ {
+  "name": "bullet_overlay_right",
+  "expect": "hypothesis",
+  "kind": "data",
+  "va": "00491f04",
+  "status": "confirmed",
+  "provenance": "bind1 / proposed only",
+  "evidence": "src/main/tr_bull.c _DATA +0x14, base 00491ef0 from 10 incoming fields. tr_bull.c initialized contribution 491ef0..491f30, three size pairs and a collision vector. See research/bind1/REPORT.md."
+ },
+ {
+  "name": "mortar_extents",
+  "expect": "hypothesis",
+  "kind": "data",
+  "va": "00491f24",
+  "status": "confirmed",
+  "provenance": "bind1 / proposed only",
+  "evidence": "src/main/tr_bull.c _DATA +0x34, base 00491ef0 from 10 incoming fields. tr_bull.c initialized contribution 491ef0..491f30, three size pairs and a collision vector. See research/bind1/REPORT.md."
+ },
+ {
+  "name": "camera_radius",
+  "expect": "hypothesis",
+  "kind": "data",
+  "va": "00490e20",
+  "status": "confirmed",
+  "provenance": "bind1 / proposed only",
+  "evidence": "src/main/traverse.c _DATA +0x70, base 00490db0 from 65 incoming fields. traverse.c initialized contribution, .1f collision vector at 490e20. See research/bind1/REPORT.md."
+ },
+ {
+  "name": "force_edge_color",
+  "expect": "hypothesis",
+  "kind": "data",
+  "va": "00490c68",
+  "status": "confirmed",
+  "provenance": "bind1 / proposed only",
+  "evidence": "src/main/drawbsp.c _DATA +0x0, base 00490c68 from 15 incoming fields. Owner PUBLIC in proven initialized contribution, see crosspub.json. See research/bind1/REPORT.md."
+ },
+ {
+  "name": "thudnames",
+  "expect": "hypothesis",
+  "kind": "data",
+  "va": "00490f00",
+  "status": "confirmed",
+  "provenance": "bind1 / proposed only",
+  "evidence": "src/main/hud.c _DATA +0x0, base 00490f00 from 12 incoming fields. Owner PUBLIC in proven initialized contribution, see crosspub.json. See research/bind1/REPORT.md."
+ },
+ {
+  "name": "traversal_timer",
+  "expect": "hypothesis",
+  "kind": "data",
+  "va": "00491f30",
+  "status": "confirmed",
+  "provenance": "bind1 / proposed only",
+  "evidence": "src/main/tr_damp.c _DATA +0x0, base 00491f30 from 161 incoming fields. Owner PUBLIC in proven initialized contribution, see crosspub.json. See research/bind1/REPORT.md."
+ },
+ {
+  "name": "bullet_camera_anim",
+  "expect": "hypothesis",
+  "kind": "data",
+  "va": "00574adc",
+  "status": "confirmed",
+  "provenance": "bind1 / proposed only",
+  "evidence": "src/main/traverse.c _BSS +0x69c, base 00574440 from 217 incoming fields. Unique owner PUBLIC at offset of independently D39-placed contribution, see crosspub.json. See research/bind1/REPORT.md."
+ },
+ {
+  "name": "secondary_bottom",
+  "expect": "hypothesis",
+  "kind": "data",
+  "va": "00599204",
+  "status": "confirmed",
+  "provenance": "bind1 / proposed only",
+  "evidence": "src/d3d/gfxtback.c _BSS +0x24, base 005991e0 from 43 incoming fields. Unique owner PUBLIC at offset of independently D39-placed contribution, see crosspub.json. See research/bind1/REPORT.md."
+ },
+ {
+  "name": "secondary_top",
+  "expect": "hypothesis",
+  "kind": "data",
+  "va": "005991f4",
+  "status": "confirmed",
+  "provenance": "bind1 / proposed only",
+  "evidence": "src/d3d/gfxtback.c _BSS +0x14, base 005991e0 from 43 incoming fields. Unique owner PUBLIC at offset of independently D39-placed contribution, see crosspub.json. See research/bind1/REPORT.md."
+ },
+ {
+  "name": "movie_current_mode",
+  "expect": "hypothesis",
+  "kind": "data",
+  "va": "00499ef8",
+  "status": "confirmed",
+  "provenance": "bind1 / proposed only",
+  "evidence": "src/movie/mve_setup.c .data +0x28, base 00499ed0 from 5 incoming fields. Movie setup state .data 499ed0..499f0c with callback pointers and setup readers. See research/bind1/REPORT.md."
+ },
+ {
+  "name": "movie_drop_frame",
+  "expect": "hypothesis",
+  "kind": "data",
+  "va": "00499ed8",
+  "status": "confirmed",
+  "provenance": "bind1 / proposed only",
+  "evidence": "src/movie/mve_setup.c .data +0x8, base 00499ed0 from 5 incoming fields. Movie setup state .data 499ed0..499f0c with callback pointers and setup readers. See research/bind1/REPORT.md."
+ },
+ {
+  "name": "movie_previous_frame_dropped",
+  "expect": "hypothesis",
+  "kind": "data",
+  "va": "00499edc",
+  "status": "confirmed",
+  "provenance": "bind1 / proposed only",
+  "evidence": "src/movie/mve_setup.c .data +0xc, base 00499ed0 from 5 incoming fields. Movie setup state .data 499ed0..499f0c with callback pointers and setup readers. See research/bind1/REPORT.md."
+ },
+ {
+  "name": "damp_fadedout",
+  "expect": "hypothesis",
+  "kind": "data",
+  "va": "00573c38",
+  "status": "confirmed",
+  "provenance": "bind1 / proposed only",
+  "evidence": "Confirmed damp_loc + 278h is Damp.fadedout, verified by play/views.c and muse5_plane member access. See research/bind1/REPORT.md."
+ },
+ {
+  "name": "fp_mode",
+  "expect": "hypothesis",
+  "kind": "data",
+  "va": "004d1b54",
+  "status": "confirmed",
+  "provenance": "bind1 / proposed only",
+  "evidence": "src/main/main.c _BSS +0xf44, base 004d0c10 from 3 incoming fields. main.c BSS +f44h, unsigned short mode mask. Requires D39 for event_loop. See research/bind1/REPORT.md."
+ },
+ {
+  "name": "healthIdle",
+  "expect": "hypothesis",
+  "kind": "data",
+  "va": "00574b14",
+  "status": "confirmed",
+  "provenance": "bind1 / proposed only",
+  "evidence": "src/main/traverse.c _BSS +0x6d4, base 00574440 from 217 incoming fields. traverse.c _BSS +0x6d4, traversal_load reads H150_I into this AlienAnim pointer, trun_pickup consumes it. See research/bind1/REPORT.md."
+ },
+ {
+  "name": "healthRun",
+  "expect": "hypothesis",
+  "kind": "data",
+  "va": "00574b20",
+  "status": "confirmed",
+  "provenance": "bind1 / proposed only",
+  "evidence": "src/main/traverse.c _BSS +0x6e0, base 00574440 from 217 incoming fields. traverse.c _BSS +0x6e0, traversal_load reads H150_R into this AlienAnim pointer, trun_pickup consumes it. See research/bind1/REPORT.md."
+ }
+]

@@ -148,7 +148,7 @@ void airstrike_anim(int opt)
     xform_set_scr(1);
     if (!opt) {
         write_palette(0,256,menu_palette);
-        present_indexed_frame(LEVEL_DATA.scope_main);
+        present_indexed_frame(FIELD(scope_main));
         damp_loc.snipergo = 2;
     }
     SOUND_Resume();

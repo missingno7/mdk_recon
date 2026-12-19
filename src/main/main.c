@@ -39,7 +39,7 @@ extern int cheat_mask, code_pending, force_hel;
 Thumbnail save_preview;
 char diagnostic_buffer[256];
 byte *gameInitialized;
-extern unsigned short fp_mode;
+unsigned short fp_mode;
 
 void nextDemo(void);
 void pause_message_clear(void);
@@ -135,7 +135,7 @@ void event_loop(void)
             else if (keys.brightness_key) {
                 cycle_brightness();
                 if (state.game_state == ModeTraversal && damp_loc.sniper && damp_loc.snipergo > 1)
-                    present_indexed_frame(LEVEL_DATA.scope_main);
+                    present_indexed_frame(FIELD(scope_main));
             } else if (keys.options_key)
                 optmenu_init();
         }

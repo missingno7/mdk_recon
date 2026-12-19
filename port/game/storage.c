@@ -50,21 +50,6 @@ unsigned char *fontsml;
 unsigned char *fontbig;
 unsigned char *font8;
 
-struct LevelData level_record;
-byte *scope_overlay;
-int hole_width;
-int hole_height;
-int hole_pixels;
-byte *hole_bitmap;
-struct AlienAnim *holodamp_inflate_anim;
-struct AlienAnim *wmibAnim;
-struct AlienAnim *strikeAnim;
-struct AlienAnim *healthIdle;
-struct AlienAnim *nukeAnim;
-struct AlienAnim *holoAnim;
-struct AlienAnim *healthRun;
-struct AlienAnim *thumperAnim;
-byte *command_table;
 
 #include "traverse.h"
 #include "3d_snd2.h"
@@ -94,11 +79,6 @@ TexUV radar_ring[6] = {
     { -.5f, -.866f }, { -1, 0 }, { -.5f, .866f }
 };
 TexUV null_uv = { 0, 0 };
-int detail_toggle = 1;
-int camera_arena = 0;
-float climb = 0;
-float fall_pitch = 0;
-Point3D camera_radius = { .1f, .1f, .1f };
 char bsp_message[32] = "";
 CameraKey camera_keys[4] = {
     { { -225, -242, 65 }, { -30, 180, 90 }, 4 },
@@ -142,26 +122,14 @@ int mortar_frames[15] = {
     97, 102, 107, 112, 117, 122, 127
 };
 Point3D strikeCylinder = { 3, 3, 1.5f };
-Bullet *current_mortar = 0;
-int bullet_overlay_left[2] = { 140, 70 };
-int bullet_overlay_centre[2] = { 140, 70 };
-int bullet_overlay_right[2] = { 140, 70 };
-Point3D mortar_extents = { .5f, .5f, .5f };
 float jump_speeds[17] = {
     25, 26, 27, 20, 15, 13, 9, 6.6f, 4, .2f, -3, -6.3f, -10, -14, -17, -20, 0
 };
 float jump_speeds_2[16] = {
     25, 26, 27, 20, 15, 13, 9, 6.6f, 4, .2f, -3, -6.3f, -10, -14, -17, -20
 };
-Point3D air_radius = { .4f, .4f, 2.5f };
-Point3D ground_radius = { .6f, .6f, 2.5f };
-ssam *slide_sample = 0;
-ssam *brake_sample = 0;
-int board_airtime = 0;
-char *bomb_sound_name = "DROP";
 
 #include "message.h"
-unsigned short fp_mode;
 
 MESSAGES msg;
 int display_row;

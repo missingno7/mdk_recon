@@ -6,7 +6,6 @@ int g_sky_bottom_color, secondary_bottom;
 int backdrop_origin_x, sky_top, secondary_top;
 int sky_texture_offset, sky_texture_shifted;
 int g_sky_top_color, g_sky_height, g_sky_wrap_width;
-byte *g_sky_pixels;
 static unsigned short *backdrop;
 
 void backdrop_setup(void)

@@ -93,9 +93,9 @@ void cinematic_init(void)
 void muse5_plane(alien_data *alien)
 {
     airstrike_anim(1);
-    if (FIELD(damp_fadedout)) {
+    if (damp_loc.fadedout) {
         strike_fade_in(8, menu_palette);
-        FIELD(damp_fadedout) = 0;
+        damp_loc.fadedout = 0;
     }
     camera_alien = alien;
     damp_loc.pos = MOTION(alien).pos;

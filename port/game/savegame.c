@@ -230,7 +230,7 @@ void SAVE_WriteTravData(void)
         for (a = arena->alive_alien; a; a = a->next)
             a->saveId = id++;
     }
-    more.version = LEVEL_DATA.command_size;
+    more.version = cmi_bytes;
     more.ticks = GAME_STATE.town_ticks;
     more.duration = GAME_STATE.town_duration;
     more.last_time_left = GAME_STATE.last_time_left;
@@ -339,7 +339,7 @@ int SAVE_ReadTravData(void)
         return 0;
     MDK_SetupLevel(GAME_STATE.level_index);
     traversal_init(2);
-    if (more.version != LEVEL_DATA.command_size) {
+    if (more.version != cmi_bytes) {
         show_error("Mismatch Version on Save File");
         return 0;
     }

@@ -122,7 +122,7 @@ static void *read_script(SaveRecord *r, int offset)
 {
     uint32_t value = mdk_u32le(r->bytes + offset);
     if (value == UINT32_MAX) return NULL;
-    if (value >= (unsigned)LEVEL_DATA.command_size) {
+    if (value >= (unsigned)cmi_bytes) {
         r->valid = 0;
         return NULL;
     }
@@ -132,7 +132,7 @@ static void *read_script(SaveRecord *r, int offset)
 static void write_script(SaveRecord *r, int offset, const void *ptr)
 {
     uintptr_t delta = (uintptr_t)ptr - (uintptr_t)command_table;
-    put32(r->bytes + offset, delta < (unsigned)LEVEL_DATA.command_size ? (uint32_t)delta : UINT32_MAX);
+    put32(r->bytes + offset, delta < (unsigned)cmi_bytes ? (uint32_t)delta : UINT32_MAX);
 }
 
 #define ARENA(off, field) do { \

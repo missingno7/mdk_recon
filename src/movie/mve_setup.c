@@ -129,3 +129,19 @@ void __cdecl movie_program_vga(byte sync, unsigned vTotal, unsigned vDisplay,
     crtc[0x16] = (byte)(vTotal - vBlankLength - 2);
     movie_write_vga(sync, crtc);
 }
+
+typedef struct IDirectDrawSurface IDirectDrawSurface;
+typedef struct IDirectSoundBuffer IDirectSoundBuffer;
+void __cdecl movie_write_palette(const byte *colors, unsigned first, unsigned count);
+
+IDirectDraw *movie_direct_draw = 0;
+int movie_timer_started = 0;
+int movie_drop_frame = 0, movie_previous_frame_dropped = 0;
+IDirectSound *movie_direct_sound = 0;
+IDirectSoundBuffer *movie_sound_buffer = 0;
+IDirectDrawSurface *movie_surface = 0, *movie_previous_surface = 0;
+MovieShow movie_show_callback = (MovieShow)movie_setup_noop;
+int movie_mode_initialized = 1;
+int movie_current_mode = 0;
+MoviePalette movie_palette_callback = movie_write_palette;
+int movie_held = 0, movie_prepared = 0, movie_decoder_unprotected = 0;

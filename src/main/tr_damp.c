@@ -32,6 +32,20 @@ byte *anim_slide = NULL, *anim_slip = NULL, *anim_spwep = NULL;
 byte *anim_still = NULL, *anim_surf = NULL, *anim_surfj = NULL;
 byte *anim_takeof = NULL, *anim_trn45 = NULL;
 int muzzle_frame = 0;
+/* PS1 jumprate and rjmprate: seventeen steps each. Step 0 is never read. */
+float jumprate[17] = {
+    0.0f, 25.0f, 26.0f, 27.0f, 20.0f, 15.0f, 13.0f, 9.0f, 6.6f,
+    4.0f, .2f, -3.0f, -6.3f, -10.0f, -14.0f, -17.0f, -20.0f
+};
+float rjmprate[17] = {
+    0.0f, 25.0f, 26.0f, 27.0f, 20.0f, 15.0f, 13.0f, 9.0f, 6.6f,
+    4.0f, .2f, -3.0f, -6.3f, -10.0f, -14.0f, -17.0f, -20.0f
+};
+/* PS1 defaultcollcyl[2] (in the air, on the ground), butslide and butbrake. */
+Point3D air_radius = { .4f, .4f, 2.5f }, ground_radius = { .6f, .6f, 2.5f };
+ssam *slide_sample = NULL, *brake_sample = NULL;
+int board_airtime = 0;
+char *bomb_sound_name = "DROP";
 #include "fields.h"
 #include "game.h"
 void sniper_forceout(void)
@@ -247,9 +261,8 @@ void draw_damp(BspObject *object)
             } else if (damp_loc.animframe < 10) {
                 damp_loc.animframe++;
             } else {
-                int step;
-                while (damp_loc.zvel <= jump_speeds[step = damp_loc.animframe] && step < 16)
-                    damp_loc.animframe = step + 1;
+                while (damp_loc.zvel <= jumprate[damp_loc.animframe + 1] && damp_loc.animframe < 16)
+                    damp_loc.animframe++;
                 if (damp_loc.animframe == 16) {
                     damp_loc.anim = 700;
                     damp_loc.animpri = 7;
@@ -277,9 +290,8 @@ void draw_damp(BspObject *object)
             } else if (damp_loc.animframe < 7) {
                 damp_loc.animframe++;
             } else {
-                int step;
-                while (damp_loc.zvel <= jump_speeds_2[step = damp_loc.animframe] && step < 12)
-                    damp_loc.animframe = step + 1;
+                while (damp_loc.zvel <= rjmprate[damp_loc.animframe + 1] && damp_loc.animframe < 12)
+                    damp_loc.animframe++;
                 if (damp_loc.animframe == 12) {
                     damp_loc.anim = 700;
                     damp_loc.animpri = 7;
@@ -1545,6 +1557,7 @@ void update_slide_speed(float slope, float side_slope)
 }
 void DAMP_HandleSliding(void)
 {
+    static float slide_slope_x, slide_slope_y, slide_heading;
     float angle, sinta, speed, costa;
 
     if (!damp_loc.sliding) {

@@ -8,6 +8,7 @@ Camera camera;
 int game_paused;
 GlassColours glass_rgba_or_stream_alpha;
 struct MaterialLists materials;
+byte *g_sky_pixels; /* defined by traverse.c in the game */
 
 int strmatch(char *a, char *b)
 {

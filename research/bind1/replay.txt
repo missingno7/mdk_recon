@@ -1,0 +1,46 @@
+src/main/tr_bull.c [('CONST', '0049742c', 352, 70), ('_DATA', '00491ef0', 64, 10)]
+src/main/tr_damp.c [('_BSS', '0057ff70', 40, 160), ('CONST', '0049758c', 1592, 211), ('_DATA', '00491f30', 428, 161)]
+src/main/traverse.c [('_DATA', '00490db0', 124, 65), ('CONST', '00494068', 1788, 224), ('_BSS', '00574440', 1776, 217)]
+src/main/muse5.c [('_BSS', '00599920', 36, 69), ('CONST', '00499378', 280, 61)]
+src/main/main.c [('_BSS', '004d0c10', 3910, 3), ('_DATA', '00490050', 8, 6), ('CONST', '00492f20', 382, 36)]
+src/movie/mve_setup.c [('.data', '00499ed0', 60, 5)]
+STRICT 1261 pending 75 D39 277
+00401cb8 event_loop_ ['_fp_control']
+00417ee8 camera_check_walls_ closed
+0041b0c0 traversal_load_ ['_fans']
+0041ba68 traversal_init_ closed
+0041bf1c check_hot_ closed
+0041c550 check_connect_ closed
+0041d4a8 current_scope_bitmap_ closed
+0041d4d8 traversal_action_ closed
+0041e3a4 draw_sniper_overlay_ closed
+0043daf4 trun_pickup_ closed
+00461bcc do_bullet_camera_ closed
+00461d80 draw_bullet_views_ closed
+00462708 tmove_bullet_ closed
+00465e34 push_damp_ ['_collide_aliens']
+00466368 tmove_damp_ ['DAMP_ControlSnowBoard_']
+00467a70 damp_debug_keys_ closed
+00468db8 DAMP_HandleSliding_ closed
+004779e0 muse5_plane_ closed
+00485c70 _movie_mode ['_movie_display_height', '_movie_display_width']
+src/main/main.c [] {}
+src/main/main.c 00401cb8 [{'reader': '00429100', 'site': '0042954f', 'offset': 0}, {'reader': '0041d4d8', 'site': '0041da80', 'offset': 3648}]
+src/main/traverse.c [] {}
+src/main/traverse.c 00419158 [{'reader': '0041accc', 'site': '0041ace5', 'offset': 0}, {'reader': '00410874', 'site': '004108e7', 'offset': 152}]
+src/main/tr_damp.c [] {}
+src/main/tr_damp.c 00468db8 [{'reader': '00466368', 'site': '004663a0', 'offset': 0}, {'reader': '00466368', 'site': '00466386', 'offset': 4}]
+src/d3d/gfxtback.c [] {}
+src/d3d/gfxtback.c 00475868 [{'reader': '0041b0c0', 'site': '0041b319', 'offset': 0}, {'reader': '0041b0c0', 'site': '0041b325', 'offset': 4}]
+_rmstepmovie closed
+_movie_sync_audio closed
+_movie_use_default_mode closed
+event_loop_ pending-binding
+push_damp_ pending-binding
+independent pair healthIdle [('0x41ace5', 0), ('0x4108e7', 152)]
+independent pair healthRun [('0x41ace5', 0), ('0x4108e7', 152)]
+independent pair bullet_camera_anim [('0x41ace5', 0), ('0x4108e7', 152)]
+independent pair secondary_top [('0x474699', 0), ('0x4746a6', 4)]
+independent pair secondary_bottom [('0x474699', 0), ('0x4746a6', 4)]
+25 original witness fields rechecked
+DRY RUN ONLY

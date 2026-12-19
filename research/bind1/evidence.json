@@ -1,0 +1,905 @@
+[
+ {
+  "symbol": {
+   "name": "air_radius",
+   "aliases": [],
+   "kind": "data",
+   "va": "004920b4",
+   "status": "hypothesis",
+   "tu": "src/main/tr_damp.c",
+   "provenance": "promote / src/main/tr_damp.c",
+   "evidence": "src/main/tr_damp.c push_damp_ field 00465e66, addend 00000000",
+   "witness": {
+    "public": "push_damp_",
+    "site": 4611686,
+    "target": 4792500
+   },
+   "external": "_air_radius"
+  },
+  "sites": {
+   "00465e66": "00465e34"
+  },
+  "original": "cdcccc3ecdcccc3e000020409a99193f9a99193f00002040",
+  "reader": "00465e34"
+ },
+ {
+  "symbol": {
+   "name": "brake_sample",
+   "aliases": [],
+   "kind": "data",
+   "va": "004920d0",
+   "status": "hypothesis",
+   "tu": "src/main/tr_damp.c",
+   "provenance": "promote / src/main/tr_damp.c",
+   "evidence": "src/main/tr_damp.c DAMP_HandleSliding_ field 00468ddc, addend 00000000",
+   "witness": {
+    "public": "DAMP_HandleSliding_",
+    "site": 4623836,
+    "target": 4792528
+   },
+   "external": "_brake_sample"
+  },
+  "sites": {
+   "00468ddc": "00468db8",
+   "00468def": "00468db8",
+   "00468e1d": "00468db8",
+   "00468e2f": "00468db8",
+   "00468ff2": "00468db8",
+   "0046942d": "00468db8",
+   "0046943c": "00468db8"
+  },
+  "original": "00000000000000008c75490000000000c47b4900cc7b4900",
+  "reader": "00468db8"
+ },
+ {
+  "symbol": {
+   "name": "bullet_camera_anim",
+   "aliases": [],
+   "kind": "data",
+   "va": "00574adc",
+   "status": "hypothesis",
+   "tu": "src/main/tr_bull.c",
+   "provenance": "promote / src/main/tr_bull.c",
+   "evidence": "src/main/tr_bull.c do_bullet_camera_ field 00461c4d, addend 00000000",
+   "witness": {
+    "public": "do_bullet_camera_",
+    "site": 4594765,
+    "target": 5720796
+   },
+   "external": "_bullet_camera_anim"
+  },
+  "sites": {
+   "0041b838": "0041b0c0",
+   "00461c4d": "00461bcc",
+   "00461c91": "00461bcc"
+  },
+  "original": "BSS",
+  "reader": "00461bcc"
+ },
+ {
+  "symbol": {
+   "name": "bullet_overlay_centre",
+   "aliases": [],
+   "kind": "data",
+   "va": "00491efc",
+   "status": "hypothesis",
+   "tu": "src/main/tr_bull.c",
+   "provenance": "promote / src/main/tr_bull.c",
+   "evidence": "src/main/tr_bull.c draw_bullet_views_ field 00461e0a, addend 00000000",
+   "witness": {
+    "public": "draw_bullet_views_",
+    "site": 4595210,
+    "target": 4792060
+   },
+   "external": "_bullet_overlay_centre"
+  },
+  "sites": {
+   "00461e0a": "00461d80"
+  },
+  "original": "8c000000460000008c00000046000000480000000a000000",
+  "reader": "00461d80"
+ },
+ {
+  "symbol": {
+   "name": "bullet_overlay_left",
+   "aliases": [],
+   "kind": "data",
+   "va": "00491ef4",
+   "status": "hypothesis",
+   "tu": "src/main/tr_bull.c",
+   "provenance": "promote / src/main/tr_bull.c",
+   "evidence": "src/main/tr_bull.c draw_bullet_views_ field 00461dc4, addend 00000000",
+   "witness": {
+    "public": "draw_bullet_views_",
+    "site": 4595140,
+    "target": 4792052
+   },
+   "external": "_bullet_overlay_left"
+  },
+  "sites": {
+   "00461dc4": "00461d80"
+  },
+  "original": "8c000000460000008c000000460000008c00000046000000",
+  "reader": "00461d80"
+ },
+ {
+  "symbol": {
+   "name": "bullet_overlay_right",
+   "aliases": [],
+   "kind": "data",
+   "va": "00491f04",
+   "status": "hypothesis",
+   "tu": "src/main/tr_bull.c",
+   "provenance": "promote / src/main/tr_bull.c",
+   "evidence": "src/main/tr_bull.c draw_bullet_views_ field 00461e2d, addend 00000000",
+   "witness": {
+    "public": "draw_bullet_views_",
+    "site": 4595245,
+    "target": 4792068
+   },
+   "external": "_bullet_overlay_right"
+  },
+  "sites": {
+   "00461e2d": "00461d80"
+  },
+  "original": "8c00000046000000480000000a000000e400000000000000",
+  "reader": "00461d80"
+ },
+ {
+  "symbol": {
+   "name": "camera_radius",
+   "aliases": [],
+   "kind": "data",
+   "va": "00490e20",
+   "status": "hypothesis",
+   "tu": "src/main/traverse.c",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c camera_check_walls_ field 00417f45, addend 00000000",
+   "witness": {
+    "public": "camera_check_walls_",
+    "site": 4292421,
+    "target": 4787744
+   },
+   "external": "_camera_radius"
+  },
+  "sites": {
+   "00417f45": "00417ee8",
+   "00417f88": "00417ee8",
+   "00418356": "00417ee8"
+  },
+  "original": "cdcccc3dcdcccc3dcdcccc3d000000000000000000000000",
+  "reader": "00417ee8"
+ },
+ {
+  "symbol": {
+   "name": "collide_aliens",
+   "aliases": [],
+   "kind": "data",
+   "va": "0049001c",
+   "status": "hypothesis",
+   "tu": "src/main/tr_damp.c",
+   "provenance": "promote / src/main/tr_damp.c",
+   "evidence": "src/main/tr_damp.c push_damp_ field 00465fce, addend 00000000",
+   "witness": {
+    "public": "push_damp_",
+    "site": 4612046,
+    "target": 4784156
+   },
+   "external": "_collide_aliens"
+  },
+  "sites": {
+   "00465fce": "00465e34"
+  },
+  "original": "01000000312e310000000000000000000000000007000000",
+  "reader": "00465e34"
+ },
+ {
+  "symbol": {
+   "name": "damp_fadedout",
+   "kind": "data",
+   "va": "00573c38",
+   "aliases": [],
+   "status": "hypothesis",
+   "provenance": "promote / src/main/muse5.c",
+   "evidence": "src/main/muse5.c muse5_plane_ field 004779f6, addend 00000000",
+   "name_class": "original-candidate",
+   "tu": "src/main/muse5.c",
+   "previous": {
+    "kind": "data",
+    "va": "00573c38",
+    "aliases": [],
+    "status": "original-candidate",
+    "provenance": "original-candidate",
+    "evidence": "research/crosswalk/globals.csv#00573c38 damp_fadedout medium",
+    "name_class": "original-candidate"
+   },
+   "witness": {
+    "public": "muse5_plane_",
+    "site": 4684278,
+    "target": 5717048
+   },
+   "external": "_damp_fadedout"
+  },
+  "sites": {
+   "0041d527": "0041d4d8",
+   "00439905": "004398f0",
+   "00439967": "004398f0",
+   "00439d4e": "004398f0",
+   "004645ee": "004645c8",
+   "00464606": "004645c8",
+   "00465af4": "004646a4",
+   "00466ea5": "00466368",
+   "00466ebf": "00466368",
+   "004676f4": "00467384",
+   "00467723": "00467384",
+   "004779f6": "004779e0",
+   "00477aba": "004779e0"
+  },
+  "original": "BSS",
+  "reader": "004779e0"
+ },
+ {
+  "symbol": {
+   "name": "fall_intro_view",
+   "aliases": [],
+   "kind": "data",
+   "va": "00490d34",
+   "status": "hypothesis",
+   "tu": "src/main/fall_3d.c",
+   "provenance": "promote / src/main/fall_3d.c",
+   "evidence": "src/main/fall_3d.c FALL3D_Intro_ field 004110e0, addend 00000000",
+   "witness": {
+    "public": "FALL3D_Intro_",
+    "site": 4264160,
+    "target": 4787508
+   },
+   "external": "_fall_intro_view"
+  },
+  "sites": {
+   "004110e0": "0041106c"
+  },
+  "original": "00000000000000000000000000000000000000000000803f",
+  "reader": "0041106c"
+ },
+ {
+  "symbol": {
+   "name": "fall_world_up",
+   "aliases": [],
+   "kind": "data",
+   "va": "00490d40",
+   "status": "hypothesis",
+   "tu": "src/main/fall_3d.c",
+   "provenance": "promote / src/main/fall_3d.c",
+   "evidence": "src/main/fall_3d.c los2mat_ field 004123f8, addend 00000000",
+   "witness": {
+    "public": "los2mat_",
+    "site": 4269048,
+    "target": 4787520
+   },
+   "external": "_fall_world_up"
+  },
+  "sites": {
+   "004123f8": "004123e8"
+  },
+  "original": "00000000000000000000803f0000003f2db25d3f0000803f",
+  "reader": "004123e8"
+ },
+ {
+  "symbol": {
+   "name": "fans",
+   "va": "00572ce4",
+   "kind": "data",
+   "status": "hypothesis",
+   "evidence": "src/main/traverse.c traversal_load_ field 0041b62b, addend 00000000",
+   "provenance": "promote / src/main/traverse.c",
+   "aliases": [],
+   "previous": {
+    "va": "00572ce4",
+    "kind": "data",
+    "status": "label",
+    "evidence": "research/crosswalk/globals.csv#00572ce4 fans high | MAIN.SYM fans via research/crosswalk/ | 0041b625..0041b662 links 0x900/0x48 = 32, PS 32 x 64 | shared users 1 (of 1 PS and 1 PC mapped) traversal_load",
+    "provenance": "original",
+    "aliases": [],
+    "previous": {
+     "va": "00572ce4",
+     "kind": "data",
+     "status": "original-candidate",
+     "evidence": "MAIN.SYM fans via research/crosswalk/ | 0041b625..0041b662 links 0x900/0x48 = 32, PS 32 x 64 | shared users 1 (of 1 PS and 1 PC mapped) traversal_load",
+     "provenance": "research/crosswalk high",
+     "aliases": []
+    },
+    "name_class": "original"
+   },
+   "name_class": "original",
+   "tu": "src/main/traverse.c",
+   "witness": {
+    "public": "traversal_load_",
+    "site": 4306475,
+    "target": 5713124
+   },
+   "external": "_fans"
+  },
+  "sites": {
+   "0041b62b": "0041b0c0",
+   "0041b637": "0041b0c0",
+   "0041b642": "0041b0c0",
+   "0041b654": "0041b0c0"
+  },
+  "original": "BSS",
+  "reader": "0041b0c0"
+ },
+ {
+  "symbol": {
+   "name": "force_edge_color",
+   "aliases": [],
+   "kind": "data",
+   "va": "00490c68",
+   "status": "hypothesis",
+   "tu": "src/main/tr_damp.c",
+   "provenance": "promote / src/main/tr_damp.c",
+   "evidence": "src/main/tr_damp.c damp_debug_keys_ field 00467da9, addend 00000000",
+   "witness": {
+    "public": "damp_debug_keys_",
+    "site": 4619689,
+    "target": 4787304
+   },
+   "external": "_force_edge_color"
+  },
+  "sites": {
+   "0040b8dd": "0040b7f0",
+   "0040b8f8": "0040b7f0",
+   "0040b909": "0040b7f0",
+   "00467da9": "00467a70",
+   "00467dba": "00467a70"
+  },
+  "original": "0000000000000000000000000000000040944e0000000000",
+  "reader": "00467a70"
+ },
+ {
+  "symbol": {
+   "name": "fp_control",
+   "aliases": [],
+   "kind": "data",
+   "va": "004d3a3c",
+   "status": "hypothesis",
+   "tu": "src/main/main.c",
+   "provenance": "promote / src/main/main.c",
+   "evidence": "src/main/main.c event_loop_ field 00401cc8, addend 00000000",
+   "witness": {
+    "public": "event_loop_",
+    "site": 4201672,
+    "target": 5061180
+   },
+   "external": "_fp_control"
+  },
+  "sites": {
+   "00401cc8": "00401cb8",
+   "00401ccd": "00401cb8",
+   "00401ce9": "00401cb8",
+   "00401cef": "00401cb8",
+   "00401cf5": "00401cb8",
+   "00401cfb": "00401cb8",
+   "00401d05": "00401cb8"
+  },
+  "original": "BSS",
+  "reader": "00401cb8"
+ },
+ {
+  "symbol": {
+   "name": "fp_mode",
+   "aliases": [],
+   "kind": "data",
+   "va": "004d1b54",
+   "status": "hypothesis",
+   "tu": "src/main/main.c",
+   "provenance": "promote / src/main/main.c",
+   "evidence": "src/main/main.c event_loop_ field 00401ce4, addend 00000000",
+   "witness": {
+    "public": "event_loop_",
+    "site": 4201700,
+    "target": 5053268
+   },
+   "external": "_fp_mode"
+  },
+  "sites": {
+   "00401ce4": "00401cb8"
+  },
+  "original": "BSS",
+  "reader": "00401cb8"
+ },
+ {
+  "symbol": {
+   "name": "ground_radius",
+   "aliases": [],
+   "kind": "data",
+   "va": "004920c0",
+   "status": "hypothesis",
+   "tu": "src/main/tr_damp.c",
+   "provenance": "promote / src/main/tr_damp.c",
+   "evidence": "src/main/tr_damp.c push_damp_ field 004660e8, addend 00000000",
+   "witness": {
+    "public": "push_damp_",
+    "site": 4612328,
+    "target": 4792512
+   },
+   "external": "_ground_radius"
+  },
+  "sites": {
+   "004660e8": "00465e34"
+  },
+  "original": "9a99193f9a99193f00002040000000000000000000000000",
+  "reader": "00465e34"
+ },
+ {
+  "symbol": {
+   "name": "healthIdle",
+   "aliases": [],
+   "kind": "data",
+   "va": "00574b14",
+   "status": "hypothesis",
+   "tu": "src/main/tr_alien.c",
+   "provenance": "promote / src/main/tr_alien.c",
+   "evidence": "src/main/tr_alien.c trun_pickup_ field 0043dd5a, addend 00000000",
+   "witness": {
+    "public": "trun_pickup_",
+    "site": 4447578,
+    "target": 5720852
+   },
+   "external": "_healthIdle"
+  },
+  "sites": {
+   "0041b896": "0041b0c0",
+   "0043dd5a": "0043daf4",
+   "0043ddc8": "0043daf4"
+  },
+  "original": "BSS",
+  "reader": "0043daf4"
+ },
+ {
+  "symbol": {
+   "name": "healthRun",
+   "aliases": [],
+   "kind": "data",
+   "va": "00574b20",
+   "status": "hypothesis",
+   "tu": "src/main/tr_alien.c",
+   "provenance": "promote / src/main/tr_alien.c",
+   "evidence": "src/main/tr_alien.c trun_pickup_ field 0043dc83, addend 00000000",
+   "witness": {
+    "public": "trun_pickup_",
+    "site": 4447363,
+    "target": 5720864
+   },
+   "external": "_healthRun"
+  },
+  "sites": {
+   "0041b8a5": "0041b0c0",
+   "0043dc83": "0043daf4",
+   "0043de3c": "0043daf4"
+  },
+  "original": "BSS",
+  "reader": "0043daf4"
+ },
+ {
+  "symbol": {
+   "name": "mortar_extents",
+   "va": "00491f24",
+   "kind": "data",
+   "status": "hypothesis",
+   "evidence": "src/main/tr_bull.c tmove_bullet_ field 004628a9, addend 00000000",
+   "provenance": "promote / src/main/tr_bull.c",
+   "aliases": [],
+   "tu": "src/main/tr_bull.c",
+   "previous": {
+    "va": "00491f24",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; guessed from godot_notes (docs/bsp.md:273)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "tmove_bullet_",
+    "site": 4597929,
+    "target": 4792100
+   },
+   "external": "_mortar_extents"
+  },
+  "sites": {
+   "004628a9": "00462708",
+   "004628e7": "00462708"
+  },
+  "original": "0000003f0000003f0000003f00000000ee7cbf3e79e9a63e",
+  "reader": "00462708"
+ },
+ {
+  "symbol": {
+   "name": "mortar_frames",
+   "va": "00491e4c",
+   "kind": "data",
+   "status": "hypothesis",
+   "evidence": "src/main/tr_alien.c trun_thumper_ field 0043e6d0, addend 00000000",
+   "provenance": "promote / src/main/tr_alien.c",
+   "aliases": [],
+   "tu": "src/main/tr_alien.c",
+   "previous": {
+    "va": "00491e4c",
+    "kind": "data",
+    "status": "label",
+    "evidence": "working label proposal; guessed from godot_notes (docs/engine.md:725)",
+    "provenance": "research/labels",
+    "aliases": []
+   },
+   "witness": {
+    "public": "trun_thumper_",
+    "site": 4450000,
+    "target": 4791884
+   },
+   "external": "_mortar_frames"
+  },
+  "sites": {
+   "0043e6d0": "0043e690"
+  },
+  "original": "1c0000003600000040000000470000004d00000052000000",
+  "reader": "0043e690"
+ },
+ {
+  "symbol": {
+   "name": "movie_current_mode",
+   "aliases": [],
+   "kind": "data",
+   "va": "00499ef8",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _rmstepmovie field 00486422, addend 00000000",
+   "witness": {
+    "public": "_rmstepmovie",
+    "site": 4744226,
+    "target": 4824824
+   },
+   "external": "_movie_current_mode"
+  },
+  "sites": {
+   "00485e8c": "00485e80",
+   "00486422": "004861b0",
+   "00486445": "004861b0"
+  },
+  "original": "0000000071de4800000000000000000000000000496e7465",
+  "reader": "004861b0"
+ },
+ {
+  "symbol": {
+   "name": "movie_display_height",
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a278",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_setup.c",
+   "provenance": "promote / src/movie/mve_setup.c",
+   "evidence": "src/movie/mve_setup.c _movie_mode field 00485c8f, addend 00000000",
+   "witness": {
+    "public": "_movie_mode",
+    "site": 4742287,
+    "target": 5874296
+   },
+   "external": "_movie_display_height"
+  },
+  "sites": {
+   "00485c8f": "00485c70"
+  },
+  "original": "BSS",
+  "reader": "00485c70"
+ },
+ {
+  "symbol": {
+   "name": "movie_display_width",
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a69c",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_setup.c",
+   "provenance": "promote / src/movie/mve_setup.c",
+   "evidence": "src/movie/mve_setup.c _movie_mode field 00485c85, addend 00000000",
+   "witness": {
+    "public": "_movie_mode",
+    "site": 4742277,
+    "target": 5875356
+   },
+   "external": "_movie_display_width"
+  },
+  "sites": {
+   "00485c85": "00485c70"
+  },
+  "original": "BSS",
+  "reader": "00485c70"
+ },
+ {
+  "symbol": {
+   "name": "movie_drop_frame",
+   "aliases": [],
+   "kind": "data",
+   "va": "00499ed8",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _rmstepmovie field 004866f1, addend 00000000",
+   "witness": {
+    "public": "_rmstepmovie",
+    "site": 4744945,
+    "target": 4824792
+   },
+   "external": "_movie_drop_frame"
+  },
+  "sites": {
+   "004866f1": "004861b0",
+   "00486a00": "004869d0",
+   "00486a0c": "004869d0"
+  },
+  "original": "000000000000000000000000000000000000000000000000",
+  "reader": "004861b0"
+ },
+ {
+  "symbol": {
+   "name": "movie_gradient_palette",
+   "aliases": [],
+   "kind": "data",
+   "va": "0059a280",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _movie_apply_gradient field 00487374, addend 00000000",
+   "witness": {
+    "public": "_movie_apply_gradient",
+    "site": 4748148,
+    "target": 5874304
+   },
+   "external": "_movie_gradient_palette"
+  },
+  "sites": {
+   "00487374": "00487360"
+  },
+  "original": "BSS",
+  "reader": "00487360"
+ },
+ {
+  "symbol": {
+   "name": "movie_previous_frame_dropped",
+   "aliases": [],
+   "kind": "data",
+   "va": "00499edc",
+   "status": "hypothesis",
+   "tu": "src/movie/mve_player.c",
+   "provenance": "promote / src/movie/mve_player.c",
+   "evidence": "src/movie/mve_player.c _rmstepmovie field 00486701, addend 00000000",
+   "witness": {
+    "public": "_rmstepmovie",
+    "site": 4744961,
+    "target": 4824796
+   },
+   "external": "_movie_previous_frame_dropped"
+  },
+  "sites": {
+   "00486701": "004861b0",
+   "004869f7": "004869d0",
+   "00486a18": "004869d0"
+  },
+  "original": "0000000000000000000000000000000000000000205d4800",
+  "reader": "004861b0"
+ },
+ {
+  "symbol": {
+   "name": "secondary_bottom",
+   "aliases": [],
+   "kind": "data",
+   "va": "00599204",
+   "status": "hypothesis",
+   "tu": "src/main/traverse.c",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c traversal_load_ field 0041b340, addend 00000000",
+   "witness": {
+    "public": "traversal_load_",
+    "site": 4305728,
+    "target": 5870084
+   },
+   "external": "_secondary_bottom"
+  },
+  "sites": {
+   "0041b340": "0041b0c0",
+   "0041b411": "0041b0c0",
+   "0041b417": "0041b0c0",
+   "0041b435": "0041b0c0",
+   "0041b443": "0041b0c0"
+  },
+  "original": "BSS",
+  "reader": "0041b0c0"
+ },
+ {
+  "symbol": {
+   "name": "secondary_top",
+   "aliases": [],
+   "kind": "data",
+   "va": "005991f4",
+   "status": "hypothesis",
+   "tu": "src/main/traverse.c",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c traversal_load_ field 0041b334, addend 00000000",
+   "witness": {
+    "public": "traversal_load_",
+    "site": 4305716,
+    "target": 5870068
+   },
+   "external": "_secondary_top"
+  },
+  "sites": {
+   "0041b334": "0041b0c0",
+   "0041b3d1": "0041b0c0",
+   "0041b428": "0041b0c0",
+   "0041b43d": "0041b0c0"
+  },
+  "original": "BSS",
+  "reader": "0041b0c0"
+ },
+ {
+  "symbol": {
+   "name": "slide_heading",
+   "aliases": [],
+   "kind": "data",
+   "va": "0057ff94",
+   "status": "hypothesis",
+   "tu": "src/main/tr_damp.c",
+   "provenance": "promote / src/main/tr_damp.c",
+   "evidence": "src/main/tr_damp.c DAMP_HandleSliding_ field 00468e95, addend 00000000",
+   "witness": {
+    "public": "DAMP_HandleSliding_",
+    "site": 4624021,
+    "target": 5767060
+   },
+   "external": "_slide_heading"
+  },
+  "sites": {
+   "00468e95": "00468db8",
+   "00468eb7": "00468db8",
+   "00468eda": "00468db8",
+   "00468ee2": "00468db8",
+   "00468efc": "00468db8",
+   "004690fb": "00468db8"
+  },
+  "original": "BSS",
+  "reader": "00468db8"
+ },
+ {
+  "symbol": {
+   "name": "slide_sample",
+   "aliases": [],
+   "kind": "data",
+   "va": "004920cc",
+   "status": "hypothesis",
+   "tu": "src/main/tr_damp.c",
+   "provenance": "promote / src/main/tr_damp.c",
+   "evidence": "src/main/tr_damp.c DAMP_HandleSliding_ field 00468dcd, addend 00000000",
+   "witness": {
+    "public": "DAMP_HandleSliding_",
+    "site": 4623821,
+    "target": 4792524
+   },
+   "external": "_slide_sample"
+  },
+  "sites": {
+   "00468dcd": "00468db8",
+   "00468df5": "00468db8",
+   "00468e05": "00468db8",
+   "00468e17": "00468db8",
+   "00469003": "00468db8",
+   "00469421": "00468db8"
+  },
+  "original": "0000000000000000000000008c75490000000000c47b4900",
+  "reader": "00468db8"
+ },
+ {
+  "symbol": {
+   "name": "slide_slope_x",
+   "aliases": [],
+   "kind": "data",
+   "va": "0057ff8c",
+   "status": "hypothesis",
+   "tu": "src/main/tr_damp.c",
+   "provenance": "promote / src/main/tr_damp.c",
+   "evidence": "src/main/tr_damp.c DAMP_HandleSliding_ field 00468e79, addend 00000000",
+   "witness": {
+    "public": "DAMP_HandleSliding_",
+    "site": 4623993,
+    "target": 5767052
+   },
+   "external": "_slide_slope_x"
+  },
+  "sites": {
+   "00468e79": "00468db8",
+   "00469299": "00468db8",
+   "004692ab": "00468db8"
+  },
+  "original": "BSS",
+  "reader": "00468db8"
+ },
+ {
+  "symbol": {
+   "name": "slide_slope_y",
+   "aliases": [],
+   "kind": "data",
+   "va": "0057ff90",
+   "status": "hypothesis",
+   "tu": "src/main/tr_damp.c",
+   "provenance": "promote / src/main/tr_damp.c",
+   "evidence": "src/main/tr_damp.c DAMP_HandleSliding_ field 00468e73, addend 00000000",
+   "witness": {
+    "public": "DAMP_HandleSliding_",
+    "site": 4623987,
+    "target": 5767056
+   },
+   "external": "_slide_slope_y"
+  },
+  "sites": {
+   "00468e73": "00468db8",
+   "004692b1": "00468db8",
+   "004692c3": "00468db8"
+  },
+  "original": "BSS",
+  "reader": "00468db8"
+ },
+ {
+  "symbol": {
+   "name": "thudnames",
+   "aliases": [],
+   "kind": "data",
+   "va": "00490f00",
+   "status": "hypothesis",
+   "tu": "src/main/traverse.c",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c traversal_load_ field 0041b84a, addend 00000000",
+   "witness": {
+    "public": "traversal_load_",
+    "site": 4307018,
+    "target": 4787968
+   },
+   "external": "_thudnames"
+  },
+  "sites": {
+   "0041b84a": "0041b0c0"
+  },
+  "original": "0000000000000000ac474900b447490000000000c0474900",
+  "reader": "0041b0c0"
+ },
+ {
+  "symbol": {
+   "name": "traversal_timer",
+   "aliases": [],
+   "kind": "data",
+   "va": "00491f30",
+   "status": "hypothesis",
+   "tu": "src/main/traverse.c",
+   "provenance": "promote / src/main/traverse.c",
+   "evidence": "src/main/traverse.c traversal_init_ field 0041baae, addend 00000000",
+   "witness": {
+    "public": "traversal_init_",
+    "site": 4307630,
+    "target": 4792112
+   },
+   "external": "_traversal_timer"
+  },
+  "sites": {
+   "0041baae": "0041ba68",
+   "00464cc8": "004646a4",
+   "00464d00": "004646a4",
+   "00464d17": "004646a4",
+   "00464d28": "004646a4",
+   "00465011": "004646a4",
+   "00465049": "004646a4",
+   "00465060": "004646a4",
+   "00465071": "004646a4",
+   "0046531b": "004646a4",
+   "0046533b": "004646a4"
+  },
+  "original": "00000000ee7cbf3e79e9a63e0681953e643b9f3edf4f2d3f",
+  "reader": "0041ba68"
+ }
+]

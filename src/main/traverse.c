@@ -1,11 +1,18 @@
 #include "glass.h"
+byte *command_table;
 #include "traverse.h"
+byte *g_sky_pixels;
+struct AlienAnim *thumperAnim;
 #include "menu.h"
+struct AlienAnim *healthRun;
 #include "video.h"
 #include "level.h"
+struct AlienAnim *wmibAnim, *strikeAnim, *healthIdle, *nukeAnim, *holoAnim;
 #include "mdkmem.h"
 #include "xform3d.h"
 #include <math.h>
+byte *hole_bitmap;
+struct AlienAnim *holodamp_inflate_anim;
 /* DISTANCE, DISTANCESQ and DISTANCE2 in the Mac symbols. */
 #include "palette.h"
 float DISTANCE(Point3D *a, Point3D *b)
@@ -39,9 +46,15 @@ float DISTANCE2(Point3D *a, Point3D *b)
     sum = sqrt(sum);
     return sum;
 }
+int hole_pixels;
 #include "3d_snd2.h"
 #include "chunks.h"
 #include "world.h"
+arena_struct *arena_list;
+byte *scope_main_bitmap, *map_palette, *level_dti;
+int cmi_bytes;
+int hole_width, hole_height;
+byte *scope_overlay;
 #include "mdkstate.h"
 #include <stddef.h>
 #include <stdio.h>
@@ -55,6 +68,8 @@ typedef char ArenaCenterCheck[(sizeof(void *) != 4 || (offsetof(arena_struct, co
 
 /* The PS1 traversal globals retain the same timer, view and loading groups.
  * The six profiling slots share tempdraw until TIMER_GetTimer installs them. */
+int detail_toggle = 1, camera_arena = 0;
+float climb = 0, fall_pitch = 0;
 arena_struct *draw_arena_current = NULL;
 static unsigned tempdraw = 0;
 unsigned *draw_time = &tempdraw, *clip_time = &tempdraw, *bg_time = &tempdraw;
@@ -75,9 +90,6 @@ int num_arenas;
 Animation *bullet_camera_anim;
 extern alien_data *alternate_target;
 
-
-
-
 #include "tr_sounds.h"
 TraverseSounds traverse_sounds;
 GlassColours glass_rgba_or_stream_alpha;
@@ -95,20 +107,11 @@ void continue_material_load(void);  /* continue_material_load at 0041983c */
 void continue_corr_load(void);
 void profile_display(int, int, int);
 
-
-
-
-
 extern badguy enemies[80];
 #include "camera.h"
 #include "motion.h"
 
-extern int detail_toggle, camera_arena;
-extern float climb, fall_pitch;
-
-
-
-extern Point3D camera_radius;
+Point3D camera_radius = { .1f, .1f, .1f };
 arena_struct *check_connect(arena_struct *, Point3D *, Point3D *);
 void camera_check_walls(Point3D *pos, Point3D *vpn);
 void BirdsEyeView(void);
@@ -255,7 +258,6 @@ void calc_camera(void)
     }
 }
 
-
 #include "inasm.h"
 Plane3D *cyl_bsp_col_plane(void);
 Triangle *cyl_bsp_coll(Point3D *, Point3D *, Point3D *, Point3D *, int, BspNode *,
@@ -399,7 +401,6 @@ void BirdsEyeView(void)
     VIEW.vrp.z = height;
 }
 
-
 #include "mdkio.h"
 
 #include "bsp_object.h"
@@ -412,7 +413,6 @@ void BirdsEyeView(void)
 extern matdef **materials;
 #define ACTIVE_TEXTURES materials
 #endif
-
 
 
 
@@ -1914,7 +1914,7 @@ float tfire_score(BoundBox *box, Point3D *centre, float best, Point3D *hit,
 
 
 
-extern byte *scope_overlay;
+
 
 
 
@@ -2026,17 +2026,17 @@ void traversal_setdefaults(void)
 #include "keys.h"
 #include <stdlib.h>
 
-extern byte *command_table, *g_sky_pixels;
+
 extern int g_sky_top_color, g_sky_bottom_color, g_sky_height, g_sky_wrap_width;
 extern int g_sky_horizon_row, g_sky_offset, sky_texture_offset;
 extern int secondary_top, secondary_bottom, sky_texture_shifted;
 extern alien_data aliens[400], *free_alien;
 extern Fan fans[32], *free_fan;
-extern struct AlienAnim *healthIdle, *healthRun;
-extern struct AlienAnim *thumperAnim, *holoAnim, *holodamp_inflate_anim;
-extern struct AlienAnim *wmibAnim, *nukeAnim, *strikeAnim;
-extern int hole_width, hole_height, hole_pixels;
-extern byte *hole_bitmap;
+
+
+
+
+
 extern char *thudnames[21];
 void load_mats_levelx_mem(char *, char *, Allocate);
 void load_overlay_init(char *name, char *alias);
@@ -2057,7 +2057,7 @@ void read_pickup_anims(void);
 
 
 
-#define DTI_SECTION(i) (LEVEL_DATA.g_dti + ((int *)LEVEL_DATA.g_dti)[i])
+#define DTI_SECTION(i) (level_dti + ((int *)level_dti)[i])
 #define EXTEND_COLOUR(v) do { (v) |= (v) << 8; (v) |= (v) << 16; } while (0)
 /* Reads the DTI sections through one cursor; workptr, an and hn are the PS1 locals' names. */
 static void traversal_load(void)
@@ -2096,21 +2096,21 @@ static void traversal_load(void)
     binfile_init_level(path);
     loading_update_one(++step, total);
     sprintf(path, "%s\\LEVEL%d\\LEVEL%d.CMI", FIELD(travname), level, level);
-    read_bin_file_levelx_mem_size(path, "TLEVEL.CMI", &command_table, (Allocate)memblock_level, &LEVEL_DATA.command_size);
+    read_bin_file_levelx_mem_size(path, "TLEVEL.CMI", &command_table, (Allocate)memblock_level, &cmi_bytes);
     loading_update_one(++step, total);
     trav_init_sounds();
     loading_update_one(++step, total);
     sprintf(path, "%s\\LEVEL%d\\LEVEL%d.DTI", FIELD(travname), level, level);
-    read_bin_file_levelx_mem(path, "TLEVEL.DTI", &LEVEL_DATA.g_dti, (Allocate)memblock_level);
+    read_bin_file_levelx_mem(path, "TLEVEL.DTI", &level_dti, (Allocate)memblock_level);
     loading_update_one(++step, total);
     sprintf(path, "%s\\LEVEL%d\\LEVEL%dO.MTO", FIELD(travname), level, level);
     load_overlay_init(path, "TLEVEL.mto");
     loading_update_one(++step, total);
 
     workptr = DTI_SECTION(7);
-    FIELD(g_arena_palette_count) = *(int *)workptr;
-    FIELD(g_base_palette) = workptr + 4;
-    FIELD(g_base_palette)[0] = FIELD(g_base_palette)[1] = FIELD(g_base_palette)[2] = 0;
+    damp_loc.palette_count = *(int *)workptr;
+    map_palette = workptr + 4;
+    map_palette[0] = map_palette[1] = map_palette[2] = 0;
 
     workptr = DTI_SECTION(4);
     an = *(int *)workptr; workptr += 4;
@@ -2164,7 +2164,7 @@ static void traversal_load(void)
         record += 8;
         arena->tfvertbase = NULL;
         arena->palette = NULL;
-        workptr = LEVEL_DATA.g_dti + *(int *)record;
+        workptr = level_dti + *(int *)record;
         record += 4;
         arena->nhot = *(int *)workptr;
         arena->hotlist = (struct hotspot_struct *)(workptr + 4);
@@ -2235,7 +2235,7 @@ static void traversal_load(void)
     }
     loading_update_one(++step, total);
 
-    binfile_get_raw("SNIPERS1", &FIELD(scope_main));
+    binfile_get_raw("SNIPERS1", &scope_main_bitmap);
     binfile_get_file("SNIPERS2", &scope_overlay);
     binfile_get_abb("SNIPERGA", (byte **)&bullet_camera_anim);
     HUD_ReadBitmaps(thudnames);
@@ -2641,7 +2641,7 @@ void traversal_init(int flags)
     zap_framerate(&g_timing);
     if (flags & 1) gfx_fadeout(32);
     clearVideo();
-    memcpy(menu_palette + 64 * 3, FIELD(g_base_palette) + 192, 576);
+    memcpy(menu_palette + 64 * 3, map_palette + 192, 576);
     resetPalette();
     COL_GeneratePaletteTree(&bones_palette_tree, palette_rgb);
     COL_GenerateTransparencyLUT(&bones_palette_tree, glass_rgba_or_stream_alpha.glass[0], glass_rgba_or_stream_alpha.glass[0][3], light_luts + 0);
@@ -2673,7 +2673,7 @@ void traversal_resume(void)
 {
     if (damp_loc.sniper && damp_loc.snipergo) {
         write_palette(0, 256, menu_palette);
-        present_indexed_frame(FIELD(scope_main));
+        present_indexed_frame(scope_main_bitmap);
         SOUND_SpotEffectOne(traverse_sounds.breath_sample, 0);
     }
 }
@@ -2841,7 +2841,7 @@ static void fix_connect(void)
 
 /* check_connect (Mac, PS1 TRAVERSE.CPP:3886). Locals and their order are those of the PS1 symbols; the loop and the
    `if (...) continue;` statements are those of the Aug-1996 demo and of the PS1 line table. */
-/* UNRESOLVED: same-size */ arena_struct *check_connect(arena_struct *arena, Point3D *start, Point3D *end)
+arena_struct *check_connect(arena_struct *arena, Point3D *start, Point3D *end)
 {
     struct hotspot_struct *hot;
     int nhot;
@@ -2941,7 +2941,7 @@ void draw_target(void)
 /* Canonical hold 0041d4a8. No recorded caller. */
 byte *current_scope_bitmap(void)
 {
-    if (FIELD(game_state) == 3 && damp_loc.snipergo && FIELD(scope_view)) return FIELD(scope_main);
+    if (FIELD(game_state) == 3 && damp_loc.snipergo && FIELD(scope_view)) return scope_main_bitmap;
     return NULL;
 }
 
@@ -2997,12 +2997,12 @@ void traversal_action(void)
     run_timers();
     if (damp_loc.sniper && damp_loc.snipergo == 2) {
         strike_fade_in(8, menu_palette);
-        FIELD(damp_fadedout) = 0;
+        damp_loc.fadedout = 0;
         damp_loc.snipergo = 3;
     }
     if (damp_loc.sniper && damp_loc.snipergo == 1) {
         write_palette(0, 256, menu_palette);
-        present_indexed_frame(FIELD(scope_main));
+        present_indexed_frame(scope_main_bitmap);
         FIELD(scope_view) = 1;
         VIEW.vpn_zang = 0; damp_loc.lookud = 0;
         damp_loc.lock_offset.x = 0; damp_loc.lock_offset.y = 0; damp_loc.lock_offset.z = 0;
@@ -3012,7 +3012,7 @@ void traversal_action(void)
         damp_loc.scope_scale_x = damp_loc.scope_scale_y = 1;
     }
     if (damp_loc.mat_loading) continue_material_load();
-    else if (damp_loc.corr_loading) continue_corr_load();
+    else if (FIELD(corridor_loading)) continue_corr_load();
     else if (damp_loc.song_loading) continue_song_load();
     tmove_damp();
     if (FIELD(game_state) != 3) return;
@@ -3099,7 +3099,7 @@ void traversal_action(void)
         gf_text(10, 4, 16, text);
         if (damp_loc.standface && (((Triangle *)damp_loc.standface)->extra.flags & 4))
             gf_text(1, 0, 200, "SLIPPY");
-        if (damp_loc.song_loading || damp_loc.mat_loading || damp_loc.corr_loading) {
+        if (damp_loc.song_loading || damp_loc.mat_loading || FIELD(corridor_loading)) {
             total = song_bytes_left + material_bytes_left;
             left = sound_load_getleft() + overlay_load_getleft();
             width = total > 0 ? (int)(580.0f - left * 380.0f / total) : 0;

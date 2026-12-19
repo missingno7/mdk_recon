@@ -12449,14 +12449,28 @@
    "aliases": [],
    "kind": "data",
    "va": "004920b4",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/tr_damp.c",
-   "provenance": "promote / src/main/tr_damp.c",
-   "evidence": "src/main/tr_damp.c push_damp_ field 00465e66, addend 00000000",
+   "provenance": "bind1 / proposed only",
+   "evidence": "src/main/tr_damp.c _DATA +0x184, base 00491f30 from 161 incoming fields. tr_damp.c initialized contribution 491f30..4920dc, collision vectors then two sample pointers. See research/bind1/REPORT.md.",
    "witness": {
     "public": "push_damp_",
     "site": 4611686,
     "target": 4792500
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "004920b4",
+    "status": "hypothesis",
+    "tu": "src/main/tr_damp.c",
+    "provenance": "promote / src/main/tr_damp.c",
+    "evidence": "src/main/tr_damp.c push_damp_ field 00465e66, addend 00000000",
+    "witness": {
+     "public": "push_damp_",
+     "site": 4611686,
+     "target": 4792500
+    }
    }
   },
   "air_strike": {
@@ -15485,14 +15499,28 @@
    "aliases": [],
    "kind": "data",
    "va": "004920d0",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/tr_damp.c",
-   "provenance": "promote / src/main/tr_damp.c",
-   "evidence": "src/main/tr_damp.c DAMP_HandleSliding_ field 00468ddc, addend 00000000",
+   "provenance": "bind1 / proposed only",
+   "evidence": "src/main/tr_damp.c _DATA +0x1a0, base 00491f30 from 161 incoming fields. tr_damp.c initialized contribution 491f30..4920dc, collision vectors then two sample pointers. See research/bind1/REPORT.md.",
    "witness": {
     "public": "DAMP_HandleSliding_",
     "site": 4623836,
     "target": 4792528
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "004920d0",
+    "status": "hypothesis",
+    "tu": "src/main/tr_damp.c",
+    "provenance": "promote / src/main/tr_damp.c",
+    "evidence": "src/main/tr_damp.c DAMP_HandleSliding_ field 00468ddc, addend 00000000",
+    "witness": {
+     "public": "DAMP_HandleSliding_",
+     "site": 4623836,
+     "target": 4792528
+    }
    }
   },
   "brightness": {
@@ -15877,14 +15905,28 @@
    "aliases": [],
    "kind": "data",
    "va": "00574adc",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/tr_bull.c",
-   "provenance": "promote / src/main/tr_bull.c",
-   "evidence": "src/main/tr_bull.c do_bullet_camera_ field 00461c4d, addend 00000000",
+   "provenance": "bind1 / proposed only",
+   "evidence": "src/main/traverse.c _BSS +0x69c, base 00574440 from 217 incoming fields. Unique owner PUBLIC at offset of independently D39-placed contribution, see crosspub.json. See research/bind1/REPORT.md.",
    "witness": {
     "public": "do_bullet_camera_",
     "site": 4594765,
     "target": 5720796
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00574adc",
+    "status": "hypothesis",
+    "tu": "src/main/tr_bull.c",
+    "provenance": "promote / src/main/tr_bull.c",
+    "evidence": "src/main/tr_bull.c do_bullet_camera_ field 00461c4d, addend 00000000",
+    "witness": {
+     "public": "do_bullet_camera_",
+     "site": 4594765,
+     "target": 5720796
+    }
    }
   },
   "bullet_camera_centre": {
@@ -16032,42 +16074,84 @@
    "aliases": [],
    "kind": "data",
    "va": "00491efc",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/tr_bull.c",
-   "provenance": "promote / src/main/tr_bull.c",
-   "evidence": "src/main/tr_bull.c draw_bullet_views_ field 00461e0a, addend 00000000",
+   "provenance": "bind1 / proposed only",
+   "evidence": "src/main/tr_bull.c _DATA +0xc, base 00491ef0 from 10 incoming fields. tr_bull.c initialized contribution 491ef0..491f30, three size pairs and a collision vector. See research/bind1/REPORT.md.",
    "witness": {
     "public": "draw_bullet_views_",
     "site": 4595210,
     "target": 4792060
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00491efc",
+    "status": "hypothesis",
+    "tu": "src/main/tr_bull.c",
+    "provenance": "promote / src/main/tr_bull.c",
+    "evidence": "src/main/tr_bull.c draw_bullet_views_ field 00461e0a, addend 00000000",
+    "witness": {
+     "public": "draw_bullet_views_",
+     "site": 4595210,
+     "target": 4792060
+    }
    }
   },
   "bullet_overlay_left": {
    "aliases": [],
    "kind": "data",
    "va": "00491ef4",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/tr_bull.c",
-   "provenance": "promote / src/main/tr_bull.c",
-   "evidence": "src/main/tr_bull.c draw_bullet_views_ field 00461dc4, addend 00000000",
+   "provenance": "bind1 / proposed only",
+   "evidence": "src/main/tr_bull.c _DATA +0x4, base 00491ef0 from 10 incoming fields. tr_bull.c initialized contribution 491ef0..491f30, three size pairs and a collision vector. See research/bind1/REPORT.md.",
    "witness": {
     "public": "draw_bullet_views_",
     "site": 4595140,
     "target": 4792052
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00491ef4",
+    "status": "hypothesis",
+    "tu": "src/main/tr_bull.c",
+    "provenance": "promote / src/main/tr_bull.c",
+    "evidence": "src/main/tr_bull.c draw_bullet_views_ field 00461dc4, addend 00000000",
+    "witness": {
+     "public": "draw_bullet_views_",
+     "site": 4595140,
+     "target": 4792052
+    }
    }
   },
   "bullet_overlay_right": {
    "aliases": [],
    "kind": "data",
    "va": "00491f04",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/tr_bull.c",
-   "provenance": "promote / src/main/tr_bull.c",
-   "evidence": "src/main/tr_bull.c draw_bullet_views_ field 00461e2d, addend 00000000",
+   "provenance": "bind1 / proposed only",
+   "evidence": "src/main/tr_bull.c _DATA +0x14, base 00491ef0 from 10 incoming fields. tr_bull.c initialized contribution 491ef0..491f30, three size pairs and a collision vector. See research/bind1/REPORT.md.",
    "witness": {
     "public": "draw_bullet_views_",
     "site": 4595245,
     "target": 4792068
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00491f04",
+    "status": "hypothesis",
+    "tu": "src/main/tr_bull.c",
+    "provenance": "promote / src/main/tr_bull.c",
+    "evidence": "src/main/tr_bull.c draw_bullet_views_ field 00461e2d, addend 00000000",
+    "witness": {
+     "public": "draw_bullet_views_",
+     "site": 4595245,
+     "target": 4792068
+    }
    }
   },
   "bullet_trace_airstrike_target": {
@@ -16454,14 +16538,28 @@
    "aliases": [],
    "kind": "data",
    "va": "00490e20",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/traverse.c",
-   "provenance": "promote / src/main/traverse.c",
-   "evidence": "src/main/traverse.c camera_check_walls_ field 00417f45, addend 00000000",
+   "provenance": "bind1 / proposed only",
+   "evidence": "src/main/traverse.c _DATA +0x70, base 00490db0 from 65 incoming fields. traverse.c initialized contribution, .1f collision vector at 490e20. See research/bind1/REPORT.md.",
    "witness": {
     "public": "camera_check_walls_",
     "site": 4292421,
     "target": 4787744
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00490e20",
+    "status": "hypothesis",
+    "tu": "src/main/traverse.c",
+    "provenance": "promote / src/main/traverse.c",
+    "evidence": "src/main/traverse.c camera_check_walls_ field 00417f45, addend 00000000",
+    "witness": {
+     "public": "camera_check_walls_",
+     "site": 4292421,
+     "target": 4787744
+    }
    }
   },
   "camera_roll": {
@@ -16837,27 +16935,27 @@
   "check_connect": {
    "va": "0041c550",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "mac/pc_names high Mac +00007090 check_connect(arena_struct *, Point3D *, Point3D *), crosswalk/names.csv medium. Callers CHUNK_CheckMoveAndChangeArenas 00407ee0, calc_camera 00417caf, traversal_action_ 0041d743 and tinertia_alien_ 0045ec02 pass an arena and two positions and use the returned arena.",
-   "provenance": "original",
+   "status": "matched",
+   "evidence": "src/main/traverse.c check_connect_ full extent 3444",
+   "provenance": "promote / src/main/traverse.c",
    "aliases": [
     "arena_name"
    ],
    "previous": {
     "va": "0041c550",
     "kind": "func",
-    "status": "hypothesis",
-    "evidence": "src/main/tr_alops.c tinertia_alien_ field 0045ec03, addend 00000000",
-    "provenance": "promote / src/main/tr_alops.c",
+    "status": "confirmed",
+    "evidence": "mac/pc_names high Mac +00007090 check_connect(arena_struct *, Point3D *, Point3D *), crosswalk/names.csv medium. Callers CHUNK_CheckMoveAndChangeArenas 00407ee0, calc_camera 00417caf, traversal_action_ 0041d743 and tinertia_alien_ 0045ec02 pass an arena and two positions and use the returned arena.",
+    "provenance": "original",
     "aliases": [
      "arena_name"
     ],
     "previous": {
      "va": "0041c550",
      "kind": "func",
-     "status": "label",
-     "evidence": "research/mac/pc_names.csv#0041c550 check_connect high | research/crosswalk/names.csv#0041c550 check_connect medium | working label proposal; reconstructed-label from godot_notes (game/scripts/script_runtime.gd:466 | docs/engine.md:290)",
-     "provenance": "original",
+     "status": "hypothesis",
+     "evidence": "src/main/tr_alops.c tinertia_alien_ field 0045ec03, addend 00000000",
+     "provenance": "promote / src/main/tr_alops.c",
      "aliases": [
       "arena_name"
      ],
@@ -16865,11 +16963,28 @@
       "va": "0041c550",
       "kind": "func",
       "status": "label",
-      "evidence": "working label proposal; reconstructed-label from godot_notes (game/scripts/script_runtime.gd:466 | docs/engine.md:290)",
-      "provenance": "research/labels",
-      "aliases": []
+      "evidence": "research/mac/pc_names.csv#0041c550 check_connect high | research/crosswalk/names.csv#0041c550 check_connect medium | working label proposal; reconstructed-label from godot_notes (game/scripts/script_runtime.gd:466 | docs/engine.md:290)",
+      "provenance": "original",
+      "aliases": [
+       "arena_name"
+      ],
+      "previous": {
+       "va": "0041c550",
+       "kind": "func",
+       "status": "label",
+       "evidence": "working label proposal; reconstructed-label from godot_notes (game/scripts/script_runtime.gd:466 | docs/engine.md:290)",
+       "provenance": "research/labels",
+       "aliases": []
+      },
+      "name_class": "original"
      },
-     "name_class": "original"
+     "name_class": "original",
+     "tu": "src/main/tr_alops.c",
+     "witness": {
+      "public": "tinertia_alien_",
+      "site": 4582403,
+      "target": 4310352
+     }
     },
     "name_class": "original",
     "tu": "src/main/tr_alops.c",
@@ -16880,12 +16995,7 @@
     }
    },
    "name_class": "original",
-   "tu": "src/main/tr_alops.c",
-   "witness": {
-    "public": "tinertia_alien_",
-    "site": 4582403,
-    "target": 4310352
-   }
+   "tu": "src/main/traverse.c"
   },
   "check_hot": {
    "aliases": [],
@@ -20096,19 +20206,34 @@
    "kind": "data",
    "va": "00573c38",
    "aliases": [],
-   "status": "hypothesis",
-   "provenance": "promote / src/main/muse5.c",
-   "evidence": "src/main/muse5.c muse5_plane_ field 004779f6, addend 00000000",
+   "status": "confirmed",
+   "provenance": "bind1 / proposed only",
+   "evidence": "Confirmed damp_loc + 278h is Damp.fadedout, verified by play/views.c and muse5_plane member access. See research/bind1/REPORT.md.",
    "name_class": "original-candidate",
    "tu": "src/main/muse5.c",
    "previous": {
     "kind": "data",
     "va": "00573c38",
     "aliases": [],
-    "status": "original-candidate",
-    "provenance": "original-candidate",
-    "evidence": "research/crosswalk/globals.csv#00573c38 damp_fadedout medium",
-    "name_class": "original-candidate"
+    "status": "hypothesis",
+    "provenance": "promote / src/main/muse5.c",
+    "evidence": "src/main/muse5.c muse5_plane_ field 004779f6, addend 00000000",
+    "name_class": "original-candidate",
+    "tu": "src/main/muse5.c",
+    "previous": {
+     "kind": "data",
+     "va": "00573c38",
+     "aliases": [],
+     "status": "original-candidate",
+     "provenance": "original-candidate",
+     "evidence": "research/crosswalk/globals.csv#00573c38 damp_fadedout medium",
+     "name_class": "original-candidate"
+    },
+    "witness": {
+     "public": "muse5_plane_",
+     "site": 4684278,
+     "target": 5717048
+    }
    },
    "witness": {
     "public": "muse5_plane_",
@@ -26207,14 +26332,28 @@
    "aliases": [],
    "kind": "data",
    "va": "00490c68",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/tr_damp.c",
-   "provenance": "promote / src/main/tr_damp.c",
-   "evidence": "src/main/tr_damp.c damp_debug_keys_ field 00467da9, addend 00000000",
+   "provenance": "bind1 / proposed only",
+   "evidence": "src/main/drawbsp.c _DATA +0x0, base 00490c68 from 15 incoming fields. Owner PUBLIC in proven initialized contribution, see crosspub.json. See research/bind1/REPORT.md.",
    "witness": {
     "public": "damp_debug_keys_",
     "site": 4619689,
     "target": 4787304
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00490c68",
+    "status": "hypothesis",
+    "tu": "src/main/tr_damp.c",
+    "provenance": "promote / src/main/tr_damp.c",
+    "evidence": "src/main/tr_damp.c damp_debug_keys_ field 00467da9, addend 00000000",
+    "witness": {
+     "public": "damp_debug_keys_",
+     "site": 4619689,
+     "target": 4787304
+    }
    }
   },
   "force_hel": {
@@ -26435,14 +26574,28 @@
    "aliases": [],
    "kind": "data",
    "va": "004d1b54",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/main.c",
-   "provenance": "promote / src/main/main.c",
-   "evidence": "src/main/main.c event_loop_ field 00401ce4, addend 00000000",
+   "provenance": "bind1 / proposed only",
+   "evidence": "src/main/main.c _BSS +0xf44, base 004d0c10 from 3 incoming fields. main.c BSS +f44h, unsigned short mode mask. Requires D39 for event_loop. See research/bind1/REPORT.md.",
    "witness": {
     "public": "event_loop_",
     "site": 4201700,
     "target": 5053268
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "004d1b54",
+    "status": "hypothesis",
+    "tu": "src/main/main.c",
+    "provenance": "promote / src/main/main.c",
+    "evidence": "src/main/main.c event_loop_ field 00401ce4, addend 00000000",
+    "witness": {
+     "public": "event_loop_",
+     "site": 4201700,
+     "target": 5053268
+    }
    }
   },
   "fprintf": {
@@ -29499,14 +29652,28 @@
    "aliases": [],
    "kind": "data",
    "va": "004920c0",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/tr_damp.c",
-   "provenance": "promote / src/main/tr_damp.c",
-   "evidence": "src/main/tr_damp.c push_damp_ field 004660e8, addend 00000000",
+   "provenance": "bind1 / proposed only",
+   "evidence": "src/main/tr_damp.c _DATA +0x190, base 00491f30 from 161 incoming fields. tr_damp.c initialized contribution 491f30..4920dc, collision vectors then two sample pointers. See research/bind1/REPORT.md.",
    "witness": {
     "public": "push_damp_",
     "site": 4612328,
     "target": 4792512
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "004920c0",
+    "status": "hypothesis",
+    "tu": "src/main/tr_damp.c",
+    "provenance": "promote / src/main/tr_damp.c",
+    "evidence": "src/main/tr_damp.c push_damp_ field 004660e8, addend 00000000",
+    "witness": {
+     "public": "push_damp_",
+     "site": 4612328,
+     "target": 4792512
+    }
    }
   },
   "gunt10_gunta_leave": {
@@ -29721,28 +29888,56 @@
    "aliases": [],
    "kind": "data",
    "va": "00574b14",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/tr_alien.c",
-   "provenance": "promote / src/main/tr_alien.c",
-   "evidence": "src/main/tr_alien.c trun_pickup_ field 0043dd5a, addend 00000000",
+   "provenance": "bind1 / proposed only",
+   "evidence": "src/main/traverse.c _BSS +0x6d4, base 00574440 from 217 incoming fields. traverse.c _BSS +0x6d4, traversal_load reads H150_I into this AlienAnim pointer, trun_pickup consumes it. See research/bind1/REPORT.md.",
    "witness": {
     "public": "trun_pickup_",
     "site": 4447578,
     "target": 5720852
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00574b14",
+    "status": "hypothesis",
+    "tu": "src/main/tr_alien.c",
+    "provenance": "promote / src/main/tr_alien.c",
+    "evidence": "src/main/tr_alien.c trun_pickup_ field 0043dd5a, addend 00000000",
+    "witness": {
+     "public": "trun_pickup_",
+     "site": 4447578,
+     "target": 5720852
+    }
    }
   },
   "healthRun": {
    "aliases": [],
    "kind": "data",
    "va": "00574b20",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/tr_alien.c",
-   "provenance": "promote / src/main/tr_alien.c",
-   "evidence": "src/main/tr_alien.c trun_pickup_ field 0043dc83, addend 00000000",
+   "provenance": "bind1 / proposed only",
+   "evidence": "src/main/traverse.c _BSS +0x6e0, base 00574440 from 217 incoming fields. traverse.c _BSS +0x6e0, traversal_load reads H150_R into this AlienAnim pointer, trun_pickup consumes it. See research/bind1/REPORT.md.",
    "witness": {
     "public": "trun_pickup_",
     "site": 4447363,
     "target": 5720864
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00574b20",
+    "status": "hypothesis",
+    "tu": "src/main/tr_alien.c",
+    "provenance": "promote / src/main/tr_alien.c",
+    "evidence": "src/main/tr_alien.c trun_pickup_ field 0043dc83, addend 00000000",
+    "witness": {
+     "public": "trun_pickup_",
+     "site": 4447363,
+     "target": 5720864
+    }
    }
   },
   "health_bar_object": {
@@ -34712,18 +34907,32 @@
   "mortar_extents": {
    "va": "00491f24",
    "kind": "data",
-   "status": "hypothesis",
-   "evidence": "src/main/tr_bull.c tmove_bullet_ field 004628a9, addend 00000000",
-   "provenance": "promote / src/main/tr_bull.c",
+   "status": "confirmed",
+   "evidence": "src/main/tr_bull.c _DATA +0x34, base 00491ef0 from 10 incoming fields. tr_bull.c initialized contribution 491ef0..491f30, three size pairs and a collision vector. See research/bind1/REPORT.md.",
+   "provenance": "bind1 / proposed only",
    "aliases": [],
    "tu": "src/main/tr_bull.c",
    "previous": {
     "va": "00491f24",
     "kind": "data",
-    "status": "label",
-    "evidence": "working label proposal; guessed from godot_notes (docs/bsp.md:273)",
-    "provenance": "research/labels",
-    "aliases": []
+    "status": "hypothesis",
+    "evidence": "src/main/tr_bull.c tmove_bullet_ field 004628a9, addend 00000000",
+    "provenance": "promote / src/main/tr_bull.c",
+    "aliases": [],
+    "tu": "src/main/tr_bull.c",
+    "previous": {
+     "va": "00491f24",
+     "kind": "data",
+     "status": "label",
+     "evidence": "working label proposal; guessed from godot_notes (docs/bsp.md:273)",
+     "provenance": "research/labels",
+     "aliases": []
+    },
+    "witness": {
+     "public": "tmove_bullet_",
+     "site": 4597929,
+     "target": 4792100
+    }
    },
    "witness": {
     "public": "tmove_bullet_",
@@ -36602,14 +36811,28 @@
    "aliases": [],
    "kind": "data",
    "va": "00499ef8",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/movie/mve_player.c",
-   "provenance": "promote / src/movie/mve_player.c",
-   "evidence": "src/movie/mve_player.c _rmstepmovie field 00486422, addend 00000000",
+   "provenance": "bind1 / proposed only",
+   "evidence": "src/movie/mve_setup.c .data +0x28, base 00499ed0 from 5 incoming fields. Movie setup state .data 499ed0..499f0c with callback pointers and setup readers. See research/bind1/REPORT.md.",
    "witness": {
     "public": "_rmstepmovie",
     "site": 4744226,
     "target": 4824824
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00499ef8",
+    "status": "hypothesis",
+    "tu": "src/movie/mve_player.c",
+    "provenance": "promote / src/movie/mve_player.c",
+    "evidence": "src/movie/mve_player.c _rmstepmovie field 00486422, addend 00000000",
+    "witness": {
+     "public": "_rmstepmovie",
+     "site": 4744226,
+     "target": 4824824
+    }
    }
   },
   "movie_decode_dpcm_mono": {
@@ -37057,14 +37280,28 @@
    "aliases": [],
    "kind": "data",
    "va": "00499ed8",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/movie/mve_player.c",
-   "provenance": "promote / src/movie/mve_player.c",
-   "evidence": "src/movie/mve_player.c _rmstepmovie field 004866f1, addend 00000000",
+   "provenance": "bind1 / proposed only",
+   "evidence": "src/movie/mve_setup.c .data +0x8, base 00499ed0 from 5 incoming fields. Movie setup state .data 499ed0..499f0c with callback pointers and setup readers. See research/bind1/REPORT.md.",
    "witness": {
     "public": "_rmstepmovie",
     "site": 4744945,
     "target": 4824792
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00499ed8",
+    "status": "hypothesis",
+    "tu": "src/movie/mve_player.c",
+    "provenance": "promote / src/movie/mve_player.c",
+    "evidence": "src/movie/mve_player.c _rmstepmovie field 004866f1, addend 00000000",
+    "witness": {
+     "public": "_rmstepmovie",
+     "site": 4744945,
+     "target": 4824792
+    }
    }
   },
   "movie_dst_x": {
@@ -37835,14 +38072,28 @@
    "aliases": [],
    "kind": "data",
    "va": "00499edc",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/movie/mve_player.c",
-   "provenance": "promote / src/movie/mve_player.c",
-   "evidence": "src/movie/mve_player.c _rmstepmovie field 00486701, addend 00000000",
+   "provenance": "bind1 / proposed only",
+   "evidence": "src/movie/mve_setup.c .data +0xc, base 00499ed0 from 5 incoming fields. Movie setup state .data 499ed0..499f0c with callback pointers and setup readers. See research/bind1/REPORT.md.",
    "witness": {
     "public": "_rmstepmovie",
     "site": 4744961,
     "target": 4824796
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00499edc",
+    "status": "hypothesis",
+    "tu": "src/movie/mve_player.c",
+    "provenance": "promote / src/movie/mve_player.c",
+    "evidence": "src/movie/mve_player.c _rmstepmovie field 00486701, addend 00000000",
+    "witness": {
+     "public": "_rmstepmovie",
+     "site": 4744961,
+     "target": 4824796
+    }
    }
   },
   "movie_previous_pixels": {
@@ -46652,28 +46903,56 @@
    "aliases": [],
    "kind": "data",
    "va": "00599204",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/traverse.c",
-   "provenance": "promote / src/main/traverse.c",
-   "evidence": "src/main/traverse.c traversal_load_ field 0041b340, addend 00000000",
+   "provenance": "bind1 / proposed only",
+   "evidence": "src/d3d/gfxtback.c _BSS +0x24, base 005991e0 from 43 incoming fields. Unique owner PUBLIC at offset of independently D39-placed contribution, see crosspub.json. See research/bind1/REPORT.md.",
    "witness": {
     "public": "traversal_load_",
     "site": 4305728,
     "target": 5870084
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00599204",
+    "status": "hypothesis",
+    "tu": "src/main/traverse.c",
+    "provenance": "promote / src/main/traverse.c",
+    "evidence": "src/main/traverse.c traversal_load_ field 0041b340, addend 00000000",
+    "witness": {
+     "public": "traversal_load_",
+     "site": 4305728,
+     "target": 5870084
+    }
    }
   },
   "secondary_top": {
    "aliases": [],
    "kind": "data",
    "va": "005991f4",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/traverse.c",
-   "provenance": "promote / src/main/traverse.c",
-   "evidence": "src/main/traverse.c traversal_load_ field 0041b334, addend 00000000",
+   "provenance": "bind1 / proposed only",
+   "evidence": "src/d3d/gfxtback.c _BSS +0x14, base 005991e0 from 43 incoming fields. Unique owner PUBLIC at offset of independently D39-placed contribution, see crosspub.json. See research/bind1/REPORT.md.",
    "witness": {
     "public": "traversal_load_",
     "site": 4305716,
     "target": 5870068
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "005991f4",
+    "status": "hypothesis",
+    "tu": "src/main/traverse.c",
+    "provenance": "promote / src/main/traverse.c",
+    "evidence": "src/main/traverse.c traversal_load_ field 0041b334, addend 00000000",
+    "witness": {
+     "public": "traversal_load_",
+     "site": 4305716,
+     "target": 5870068
+    }
    }
   },
   "select_next": {
@@ -48085,14 +48364,28 @@
    "aliases": [],
    "kind": "data",
    "va": "0057ff94",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/tr_damp.c",
-   "provenance": "promote / src/main/tr_damp.c",
-   "evidence": "src/main/tr_damp.c DAMP_HandleSliding_ field 00468e95, addend 00000000",
+   "provenance": "bind1 / proposed only",
+   "evidence": "DAMP_HandleSliding static locals at +24h,+1ch,+20h in tr_damp BSS. Requires D39 for this reader. See research/bind1/REPORT.md.",
    "witness": {
     "public": "DAMP_HandleSliding_",
     "site": 4624021,
     "target": 5767060
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057ff94",
+    "status": "hypothesis",
+    "tu": "src/main/tr_damp.c",
+    "provenance": "promote / src/main/tr_damp.c",
+    "evidence": "src/main/tr_damp.c DAMP_HandleSliding_ field 00468e95, addend 00000000",
+    "witness": {
+     "public": "DAMP_HandleSliding_",
+     "site": 4624021,
+     "target": 5767060
+    }
    }
   },
   "slide_image": {
@@ -48183,42 +48476,84 @@
    "aliases": [],
    "kind": "data",
    "va": "004920cc",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/tr_damp.c",
-   "provenance": "promote / src/main/tr_damp.c",
-   "evidence": "src/main/tr_damp.c DAMP_HandleSliding_ field 00468dcd, addend 00000000",
+   "provenance": "bind1 / proposed only",
+   "evidence": "src/main/tr_damp.c _DATA +0x19c, base 00491f30 from 161 incoming fields. tr_damp.c initialized contribution 491f30..4920dc, collision vectors then two sample pointers. See research/bind1/REPORT.md.",
    "witness": {
     "public": "DAMP_HandleSliding_",
     "site": 4623821,
     "target": 4792524
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "004920cc",
+    "status": "hypothesis",
+    "tu": "src/main/tr_damp.c",
+    "provenance": "promote / src/main/tr_damp.c",
+    "evidence": "src/main/tr_damp.c DAMP_HandleSliding_ field 00468dcd, addend 00000000",
+    "witness": {
+     "public": "DAMP_HandleSliding_",
+     "site": 4623821,
+     "target": 4792524
+    }
    }
   },
   "slide_slope_x": {
    "aliases": [],
    "kind": "data",
    "va": "0057ff8c",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/tr_damp.c",
-   "provenance": "promote / src/main/tr_damp.c",
-   "evidence": "src/main/tr_damp.c DAMP_HandleSliding_ field 00468e79, addend 00000000",
+   "provenance": "bind1 / proposed only",
+   "evidence": "DAMP_HandleSliding static locals at +24h,+1ch,+20h in tr_damp BSS. Requires D39 for this reader. See research/bind1/REPORT.md.",
    "witness": {
     "public": "DAMP_HandleSliding_",
     "site": 4623993,
     "target": 5767052
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057ff8c",
+    "status": "hypothesis",
+    "tu": "src/main/tr_damp.c",
+    "provenance": "promote / src/main/tr_damp.c",
+    "evidence": "src/main/tr_damp.c DAMP_HandleSliding_ field 00468e79, addend 00000000",
+    "witness": {
+     "public": "DAMP_HandleSliding_",
+     "site": 4623993,
+     "target": 5767052
+    }
    }
   },
   "slide_slope_y": {
    "aliases": [],
    "kind": "data",
    "va": "0057ff90",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/tr_damp.c",
-   "provenance": "promote / src/main/tr_damp.c",
-   "evidence": "src/main/tr_damp.c DAMP_HandleSliding_ field 00468e73, addend 00000000",
+   "provenance": "bind1 / proposed only",
+   "evidence": "DAMP_HandleSliding static locals at +24h,+1ch,+20h in tr_damp BSS. Requires D39 for this reader. See research/bind1/REPORT.md.",
    "witness": {
     "public": "DAMP_HandleSliding_",
     "site": 4623987,
     "target": 5767056
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "0057ff90",
+    "status": "hypothesis",
+    "tu": "src/main/tr_damp.c",
+    "provenance": "promote / src/main/tr_damp.c",
+    "evidence": "src/main/tr_damp.c DAMP_HandleSliding_ field 00468e73, addend 00000000",
+    "witness": {
+     "public": "DAMP_HandleSliding_",
+     "site": 4623987,
+     "target": 5767056
+    }
    }
   },
   "slide_time": {
@@ -51461,14 +51796,28 @@
    "aliases": [],
    "kind": "data",
    "va": "00490f00",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/traverse.c",
-   "provenance": "promote / src/main/traverse.c",
-   "evidence": "src/main/traverse.c traversal_load_ field 0041b84a, addend 00000000",
+   "provenance": "bind1 / proposed only",
+   "evidence": "src/main/hud.c _DATA +0x0, base 00490f00 from 12 incoming fields. Owner PUBLIC in proven initialized contribution, see crosspub.json. See research/bind1/REPORT.md.",
    "witness": {
     "public": "traversal_load_",
     "site": 4307018,
     "target": 4787968
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00490f00",
+    "status": "hypothesis",
+    "tu": "src/main/traverse.c",
+    "provenance": "promote / src/main/traverse.c",
+    "evidence": "src/main/traverse.c traversal_load_ field 0041b84a, addend 00000000",
+    "witness": {
+     "public": "traversal_load_",
+     "site": 4307018,
+     "target": 4787968
+    }
    }
   },
   "thumperAnim": {
@@ -52856,14 +53205,28 @@
    "aliases": [],
    "kind": "data",
    "va": "00491f30",
-   "status": "hypothesis",
+   "status": "confirmed",
    "tu": "src/main/traverse.c",
-   "provenance": "promote / src/main/traverse.c",
-   "evidence": "src/main/traverse.c traversal_init_ field 0041baae, addend 00000000",
+   "provenance": "bind1 / proposed only",
+   "evidence": "src/main/tr_damp.c _DATA +0x0, base 00491f30 from 161 incoming fields. Owner PUBLIC in proven initialized contribution, see crosspub.json. See research/bind1/REPORT.md.",
    "witness": {
     "public": "traversal_init_",
     "site": 4307630,
     "target": 4792112
+   },
+   "previous": {
+    "aliases": [],
+    "kind": "data",
+    "va": "00491f30",
+    "status": "hypothesis",
+    "tu": "src/main/traverse.c",
+    "provenance": "promote / src/main/traverse.c",
+    "evidence": "src/main/traverse.c traversal_init_ field 0041baae, addend 00000000",
+    "witness": {
+     "public": "traversal_init_",
+     "site": 4307630,
+     "target": 4792112
+    }
    }
   },
   "traverse_free_all_aliens": {

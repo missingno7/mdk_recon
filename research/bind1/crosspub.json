@@ -1,0 +1,575 @@
+[
+ {
+  "name": "collide_aliens",
+  "va": "0049001c",
+  "witness": "src/main/tr_damp.c",
+  "definers": [],
+  "readers": [
+   "src/main/tr_damp.c"
+  ],
+  "result": "no unit defines it"
+ },
+ {
+  "name": "force_edge_color",
+  "va": "00490c68",
+  "witness": "src/main/tr_damp.c",
+  "definers": [
+   "src/main/drawbsp.c"
+  ],
+  "readers": [
+   "src/main/tr_damp.c"
+  ],
+  "owner": "src/main/drawbsp.c",
+  "segment": "_DATA",
+  "offset": 0,
+  "base": "00490c68",
+  "size": 8,
+  "sites": 15,
+  "address": "00490c68",
+  "proof": "whole segment STRICT, sha256 af5570f5a1810b7a",
+  "own_readers": [
+   "draw_trilist_"
+  ],
+  "result": "definition proven at the catalog address"
+ },
+ {
+  "name": "fall_intro_view",
+  "va": "00490d34",
+  "witness": "src/main/fall_3d.c",
+  "definers": [],
+  "readers": [
+   "src/main/fall_3d.c"
+  ],
+  "result": "no unit defines it"
+ },
+ {
+  "name": "fall_world_up",
+  "va": "00490d40",
+  "witness": "src/main/fall_3d.c",
+  "definers": [],
+  "readers": [
+   "src/main/fall_3d.c"
+  ],
+  "result": "no unit defines it"
+ },
+ {
+  "name": "camera_radius",
+  "va": "00490e20",
+  "witness": "src/main/traverse.c",
+  "definers": [
+   "src/main/traverse.c"
+  ],
+  "readers": [],
+  "owner": "src/main/traverse.c",
+  "segment": "_DATA",
+  "offset": 112,
+  "base": "00490db0",
+  "size": 124,
+  "sites": 65,
+  "address": "00490e20",
+  "proof": "whole segment STRICT, sha256 b32ae395aa49da19",
+  "own_readers": [
+   "camera_check_walls_"
+  ],
+  "result": "definition proven at the catalog address"
+ },
+ {
+  "name": "thudnames",
+  "va": "00490f00",
+  "witness": "src/main/traverse.c",
+  "definers": [
+   "src/main/hud.c"
+  ],
+  "readers": [
+   "src/main/traverse.c"
+  ],
+  "owner": "src/main/hud.c",
+  "segment": "_DATA",
+  "offset": 0,
+  "base": "00490f00",
+  "size": 272,
+  "sites": 12,
+  "address": "00490f00",
+  "proof": "whole segment STRICT, sha256 953bf46dd7da7293",
+  "own_readers": [],
+  "result": "definition proven at the catalog address"
+ },
+ {
+  "name": "mortar_frames",
+  "va": "00491e4c",
+  "witness": "src/main/tr_alien.c",
+  "definers": [],
+  "readers": [
+   "src/main/tr_alien.c"
+  ],
+  "result": "no unit defines it"
+ },
+ {
+  "name": "bullet_overlay_left",
+  "va": "00491ef4",
+  "witness": "src/main/tr_bull.c",
+  "definers": [
+   "src/main/tr_bull.c"
+  ],
+  "readers": [],
+  "owner": "src/main/tr_bull.c",
+  "segment": "_DATA",
+  "offset": 4,
+  "base": "00491ef0",
+  "size": 64,
+  "sites": 10,
+  "address": "00491ef4",
+  "proof": "whole segment STRICT, sha256 c086007598cc329b",
+  "own_readers": [
+   "draw_bullet_views_"
+  ],
+  "result": "definition proven at the catalog address"
+ },
+ {
+  "name": "bullet_overlay_centre",
+  "va": "00491efc",
+  "witness": "src/main/tr_bull.c",
+  "definers": [
+   "src/main/tr_bull.c"
+  ],
+  "readers": [],
+  "owner": "src/main/tr_bull.c",
+  "segment": "_DATA",
+  "offset": 12,
+  "base": "00491ef0",
+  "size": 64,
+  "sites": 10,
+  "address": "00491efc",
+  "proof": "whole segment STRICT, sha256 c086007598cc329b",
+  "own_readers": [
+   "draw_bullet_views_"
+  ],
+  "result": "definition proven at the catalog address"
+ },
+ {
+  "name": "bullet_overlay_right",
+  "va": "00491f04",
+  "witness": "src/main/tr_bull.c",
+  "definers": [
+   "src/main/tr_bull.c"
+  ],
+  "readers": [],
+  "owner": "src/main/tr_bull.c",
+  "segment": "_DATA",
+  "offset": 20,
+  "base": "00491ef0",
+  "size": 64,
+  "sites": 10,
+  "address": "00491f04",
+  "proof": "whole segment STRICT, sha256 c086007598cc329b",
+  "own_readers": [
+   "draw_bullet_views_"
+  ],
+  "result": "definition proven at the catalog address"
+ },
+ {
+  "name": "mortar_extents",
+  "va": "00491f24",
+  "witness": "src/main/tr_bull.c",
+  "definers": [
+   "src/main/tr_bull.c"
+  ],
+  "readers": [],
+  "owner": "src/main/tr_bull.c",
+  "segment": "_DATA",
+  "offset": 52,
+  "base": "00491ef0",
+  "size": 64,
+  "sites": 10,
+  "address": "00491f24",
+  "proof": "whole segment STRICT, sha256 c086007598cc329b",
+  "own_readers": [
+   "tmove_bullet_"
+  ],
+  "result": "definition proven at the catalog address"
+ },
+ {
+  "name": "traversal_timer",
+  "va": "00491f30",
+  "witness": "src/main/traverse.c",
+  "definers": [
+   "src/main/tr_damp.c"
+  ],
+  "readers": [
+   "src/main/traverse.c"
+  ],
+  "owner": "src/main/tr_damp.c",
+  "segment": "_DATA",
+  "offset": 0,
+  "base": "00491f30",
+  "size": 428,
+  "sites": 161,
+  "address": "00491f30",
+  "proof": "whole segment STRICT, sha256 9cee4fde8756c969",
+  "own_readers": [
+   "draw_damp_"
+  ],
+  "result": "definition proven at the catalog address"
+ },
+ {
+  "name": "air_radius",
+  "va": "004920b4",
+  "witness": "src/main/tr_damp.c",
+  "definers": [
+   "src/main/tr_damp.c"
+  ],
+  "readers": [],
+  "owner": "src/main/tr_damp.c",
+  "segment": "_DATA",
+  "offset": 388,
+  "base": "00491f30",
+  "size": 428,
+  "sites": 161,
+  "address": "004920b4",
+  "proof": "whole segment STRICT, sha256 9cee4fde8756c969",
+  "own_readers": [
+   "push_damp_"
+  ],
+  "result": "definition proven at the catalog address"
+ },
+ {
+  "name": "ground_radius",
+  "va": "004920c0",
+  "witness": "src/main/tr_damp.c",
+  "definers": [
+   "src/main/tr_damp.c"
+  ],
+  "readers": [],
+  "owner": "src/main/tr_damp.c",
+  "segment": "_DATA",
+  "offset": 400,
+  "base": "00491f30",
+  "size": 428,
+  "sites": 161,
+  "address": "004920c0",
+  "proof": "whole segment STRICT, sha256 9cee4fde8756c969",
+  "own_readers": [
+   "push_damp_"
+  ],
+  "result": "definition proven at the catalog address"
+ },
+ {
+  "name": "slide_sample",
+  "va": "004920cc",
+  "witness": "src/main/tr_damp.c",
+  "definers": [
+   "src/main/tr_damp.c"
+  ],
+  "readers": [],
+  "owner": "src/main/tr_damp.c",
+  "segment": "_DATA",
+  "offset": 412,
+  "base": "00491f30",
+  "size": 428,
+  "sites": 161,
+  "address": "004920cc",
+  "proof": "whole segment STRICT, sha256 9cee4fde8756c969",
+  "own_readers": [
+   "DAMP_HandleSliding_"
+  ],
+  "result": "definition proven at the catalog address"
+ },
+ {
+  "name": "brake_sample",
+  "va": "004920d0",
+  "witness": "src/main/tr_damp.c",
+  "definers": [
+   "src/main/tr_damp.c"
+  ],
+  "readers": [],
+  "owner": "src/main/tr_damp.c",
+  "segment": "_DATA",
+  "offset": 416,
+  "base": "00491f30",
+  "size": 428,
+  "sites": 161,
+  "address": "004920d0",
+  "proof": "whole segment STRICT, sha256 9cee4fde8756c969",
+  "own_readers": [
+   "DAMP_HandleSliding_"
+  ],
+  "result": "definition proven at the catalog address"
+ },
+ {
+  "name": "movie_drop_frame",
+  "va": "00499ed8",
+  "witness": "src/movie/mve_player.c",
+  "definers": [
+   "src/movie/mve_setup.c"
+  ],
+  "readers": [
+   "src/movie/mve_player.c"
+  ],
+  "owner": "src/movie/mve_setup.c",
+  "segment": ".data",
+  "offset": 8,
+  "base": "00499ed0",
+  "size": 60,
+  "sites": 5,
+  "address": "00499ed8",
+  "proof": "whole segment STRICT, sha256 9bf6d6d43c3a4ad0",
+  "own_readers": [],
+  "result": "definition proven at the catalog address"
+ },
+ {
+  "name": "movie_previous_frame_dropped",
+  "va": "00499edc",
+  "witness": "src/movie/mve_player.c",
+  "definers": [
+   "src/movie/mve_setup.c"
+  ],
+  "readers": [
+   "src/movie/mve_player.c"
+  ],
+  "owner": "src/movie/mve_setup.c",
+  "segment": ".data",
+  "offset": 12,
+  "base": "00499ed0",
+  "size": 60,
+  "sites": 5,
+  "address": "00499edc",
+  "proof": "whole segment STRICT, sha256 9bf6d6d43c3a4ad0",
+  "own_readers": [],
+  "result": "definition proven at the catalog address"
+ },
+ {
+  "name": "movie_current_mode",
+  "va": "00499ef8",
+  "witness": "src/movie/mve_player.c",
+  "definers": [
+   "src/movie/mve_setup.c"
+  ],
+  "readers": [
+   "src/movie/mve_player.c"
+  ],
+  "owner": "src/movie/mve_setup.c",
+  "segment": ".data",
+  "offset": 40,
+  "base": "00499ed0",
+  "size": 60,
+  "sites": 5,
+  "address": "00499ef8",
+  "proof": "whole segment STRICT, sha256 9bf6d6d43c3a4ad0",
+  "own_readers": [],
+  "result": "definition proven at the catalog address"
+ },
+ {
+  "name": "fp_mode",
+  "va": "004d1b54",
+  "witness": "src/main/main.c",
+  "definers": [
+   "src/main/main.c"
+  ],
+  "readers": [],
+  "owner": "src/main/main.c",
+  "segment": "_BSS",
+  "offset": 3908,
+  "base": "004d0c10",
+  "size": 3910,
+  "sites": 3,
+  "address": "004d1b54",
+  "proof": "_BSS zero range ok, 0 D39 consumers in the ledger",
+  "own_readers": [
+   "event_loop_"
+  ],
+  "result": "see D39 replay"
+ },
+ {
+  "name": "fp_control",
+  "va": "004d3a3c",
+  "witness": "src/main/main.c",
+  "definers": [],
+  "readers": [
+   "src/main/main.c"
+  ],
+  "result": "no unit defines it"
+ },
+ {
+  "name": "fans",
+  "va": "00572ce4",
+  "witness": "src/main/traverse.c",
+  "definers": [],
+  "readers": [
+   "src/main/traverse.c"
+  ],
+  "result": "no unit defines it"
+ },
+ {
+  "name": "damp_fadedout",
+  "va": "00573c38",
+  "witness": "src/main/muse5.c",
+  "definers": [],
+  "readers": [],
+  "result": "no unit defines it"
+ },
+ {
+  "name": "bullet_camera_anim",
+  "va": "00574adc",
+  "witness": "src/main/tr_bull.c",
+  "definers": [
+   "src/main/traverse.c"
+  ],
+  "readers": [
+   "src/main/tr_bull.c"
+  ],
+  "owner": "src/main/traverse.c",
+  "segment": "_BSS",
+  "offset": 1692,
+  "base": "00574440",
+  "size": 1776,
+  "sites": 217,
+  "address": "00574adc",
+  "proof": "_BSS zero range ok, 22 D39 consumers in the ledger",
+  "own_readers": [
+   "traversal_load_"
+  ],
+  "result": "see D39 replay"
+ },
+ {
+  "name": "healthIdle",
+  "va": "00574b14",
+  "witness": "src/main/tr_alien.c",
+  "definers": [
+   "src/main/traverse.c"
+  ],
+  "readers": [
+   "src/main/tr_alien.c"
+  ],
+  "owner": "src/main/traverse.c",
+  "segment": "_BSS",
+  "offset": 1748,
+  "base": "00574440",
+  "size": 1776,
+  "sites": 217,
+  "address": "00574b14",
+  "proof": "_BSS zero range ok, 22 D39 consumers in the ledger",
+  "own_readers": [
+   "traversal_load_"
+  ],
+  "result": "see D39 replay"
+ },
+ {
+  "name": "healthRun",
+  "va": "00574b20",
+  "witness": "src/main/tr_alien.c",
+  "definers": [
+   "src/main/traverse.c"
+  ],
+  "readers": [
+   "src/main/tr_alien.c"
+  ],
+  "owner": "src/main/traverse.c",
+  "segment": "_BSS",
+  "offset": 1760,
+  "base": "00574440",
+  "size": 1776,
+  "sites": 217,
+  "address": "00574b20",
+  "proof": "_BSS zero range ok, 22 D39 consumers in the ledger",
+  "own_readers": [
+   "traversal_load_"
+  ],
+  "result": "see D39 replay"
+ },
+ {
+  "name": "slide_slope_x",
+  "va": "0057ff8c",
+  "witness": "src/main/tr_damp.c",
+  "definers": [],
+  "readers": [],
+  "result": "no unit defines it"
+ },
+ {
+  "name": "slide_slope_y",
+  "va": "0057ff90",
+  "witness": "src/main/tr_damp.c",
+  "definers": [],
+  "readers": [],
+  "result": "no unit defines it"
+ },
+ {
+  "name": "slide_heading",
+  "va": "0057ff94",
+  "witness": "src/main/tr_damp.c",
+  "definers": [],
+  "readers": [],
+  "result": "no unit defines it"
+ },
+ {
+  "name": "secondary_top",
+  "va": "005991f4",
+  "witness": "src/main/traverse.c",
+  "definers": [
+   "src/d3d/gfxtback.c"
+  ],
+  "readers": [
+   "src/main/traverse.c"
+  ],
+  "owner": "src/d3d/gfxtback.c",
+  "segment": "_BSS",
+  "offset": 20,
+  "base": "005991e0",
+  "size": 388,
+  "sites": 43,
+  "address": "005991f4",
+  "proof": "_BSS zero range ok, 4 D39 consumers in the ledger",
+  "own_readers": [],
+  "result": "see D39 replay"
+ },
+ {
+  "name": "secondary_bottom",
+  "va": "00599204",
+  "witness": "src/main/traverse.c",
+  "definers": [
+   "src/d3d/gfxtback.c"
+  ],
+  "readers": [
+   "src/main/traverse.c"
+  ],
+  "owner": "src/d3d/gfxtback.c",
+  "segment": "_BSS",
+  "offset": 36,
+  "base": "005991e0",
+  "size": 388,
+  "sites": 43,
+  "address": "00599204",
+  "proof": "_BSS zero range ok, 4 D39 consumers in the ledger",
+  "own_readers": [],
+  "result": "see D39 replay"
+ },
+ {
+  "name": "movie_display_height",
+  "va": "0059a278",
+  "witness": "src/movie/mve_setup.c",
+  "definers": [],
+  "readers": [
+   "src/movie/mve_setup.c"
+  ],
+  "result": "no unit defines it"
+ },
+ {
+  "name": "movie_gradient_palette",
+  "va": "0059a280",
+  "witness": "src/movie/mve_player.c",
+  "definers": [],
+  "readers": [
+   "src/movie/mve_player.c"
+  ],
+  "result": "no unit defines it"
+ },
+ {
+  "name": "movie_display_width",
+  "va": "0059a69c",
+  "witness": "src/movie/mve_setup.c",
+  "definers": [],
+  "readers": [
+   "src/movie/mve_setup.c"
+  ],
+  "result": "no unit defines it"
+ }
+]

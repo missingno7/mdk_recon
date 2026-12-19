@@ -8,10 +8,13 @@
 extern int stereo_eye;
 #include "animation.h"
 extern Animation *bullet_camera_anim;
+bullet_data *current_mortar = NULL;
+int bullet_overlay_left[2] = { 140, 70 };
+int bullet_overlay_centre[2] = { 140, 70 };
+int bullet_overlay_right[2] = { 140, 70 };
 int bullet_camera_left[2] = { 72, 10 };
 int bullet_camera_centre[2] = { 228, 0 };
 int bullet_camera_right[2] = { 384, 10 };
-extern int bullet_overlay_left[2], bullet_overlay_centre[2], bullet_overlay_right[2];
 extern void set_eye(int);
 extern void sky_draw(int *, int *);
 extern void gf_fillrect(int color, int left, int top, int right, int bottom);
@@ -40,7 +43,6 @@ extern void DRAW_CreatePolyList(Object *, int, float *, matdef **, int);
 #include "motion.h"
 extern float BulletTurn(bullet_data *b, Point3D *target);
 extern void tpath_get_point(void *, float, Point3D *);
-extern bullet_data *current_mortar;
 #include "world.h"
 #define damp_position damp_loc.pos
 
@@ -62,7 +64,7 @@ extern float DISTANCE(Point3D *, Point3D *), DISTANCESQ(Point3D *, Point3D *);
 extern int hit_vec_bbox_ugly(Point3D *p1, Point3D *p2, BoundBox *box);
 extern void find_hit(Point3D *p1, Point3D *p2, alien_data *alien, int *aobjindx, int *atriindx);
 
-extern Point3D mortar_extents;
+Point3D mortar_extents = { .5f, .5f, .5f };
 
 extern Triangle *cyl_bsp_coll(Point3D *,Point3D *,Point3D *,Point3D *,int,BspNode *,Triangle *,Point3D *,float,Plane3D **,void (*)(Plane3D *,Triangle *,Point3D *,int));
 extern void stats_registeralienkill(alien_data *), destroy_alien1(alien_data *);

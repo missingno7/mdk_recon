@@ -48,8 +48,9 @@ static void test_math(void)
 
 Triangle floorFace;
 Plane3D floorPlane;
-struct LevelData level_record;
 int num_arenas;
+arena_struct *arena_list;
+int cmi_bytes;
 byte *command_table;
 
 static void test_records(void)
@@ -57,7 +58,7 @@ static void test_records(void)
     static arena_struct arenas[2];
     static byte commands[256];
     arena_list = arenas;
-    LEVEL_DATA.command_size = sizeof commands;
+    cmi_bytes = sizeof commands;
     command_table = commands;
     num_arenas = 2;
     byte buffer[814] = {0};
