@@ -1,0 +1,51 @@
+ebp,size,kind,source_value,first_write,last_access,accesses,evidence,near_ebp,ps1_probe_ebp
+-18,4,local,"t (float, path block)",086c,09ab,086cW 087cR 0891R 08bcR 08d2W 08d7R 090aR 0919W 091cR 0936W 093bR 096eR 097dW 09a3R 09abR,"PS1 t@1768; dedicated, loop",-1c,-24
+-1c,4,local,"d, coarse pass",08b9,08ff,08b9W 08bfR 08ffW,PS1 d@1778; web 1 of d,-24,-28
+-20,4,split,"d, fine pass",0916,0963,0916W 091fR 0963W,web 2 of d (after d = lastd),-20,-2c
+-24,4,local,"lastd, coarse pass",08c4,090d,08c4W 0902R 090dR,PS1 lastd@1778; read after the loop,-28,-30
+-28,4,local,tvpnz,0588,1066,0588W 05bbW 05c2R 05f7W 0644R 065fR 0667R 104bW 1066R,PS1 tvpnz@0,-2c,-34
+-2c,4,local,onfloor,001b,0ced,001bW 00b9W 011aR 01c4R 0758R 07c1R 0acaR 0c3aR 0cedR,PS1 onfloor@0,-34,-3c
+-30,4,local,hitflags,0021,054e,0021W 0488R 049dW 04f4R 0509W 050cR 054eR,"PS1 hitflags@0. Byte read/modify/write for |=, dword load at +50c for == 3.",-30,-38
+-34,4,local,ucontrol,001e,0e1f,001eW 00adW 00d3R 016dR 072aR 0ca8R 0e1fR,PS1 ucontrol@0,-38,-40
+-38,4,local,oldy,0202,0a4c,0202W 0a25R 0a2eW 0a41R 0a44W 0a4cR,"PS1 oldy@0; web 1 (start position, then velocity)",-44,-48
+-3c,4,local,oldx,01f4,0a47,01f4W 0a19R 0a22W 0a39R 0a3eW 0a47R,PS1 oldx@0; web 1,-3c,-44
+-40,4,local,target_vup,0bc6,1216,0bc6W 0bcfR 0bf3R 0bfbR 1216R,"PS1 target_vup@0, initial zero at +40 eliminated on PC",-40,-4c
+-44,4,local,dotty,0365,038e,0365W 036aR 037aR 037dW 0386R 038eR,PS1 dotty@921,-4c,-54
+-48,4,local,speed (turn speed of the heading),0b10,11ec,0b10W 0b13R 11ecW,PS1 speed@0; last web,-48,-50
+-4c,4,web,speed = newvpn - damp_loc.targetvpn,0add,11b4,0addW 1186R 11b4R,PS1 +2004 subtraction stored as speed at +201c. Separate diff in the near TU.,-58,-18
+-50,4,local,sfx3,0072,115b,0072W 080fR 110eR 115bR,PS1 sfx3@0,-50,-5c
+-54,4,local,sfx,0047,1153,0047W 07e1R 1143R 1153R,PS1 sfx@0,-54,-58
+-58,4,interval,forward*DT*sinta | lastd of the fine pass | (int)t for pathpause | recovery Y,022c,0abf,022cW 022fR 0244R 0924W 0966R 09bfW 09c2R 0a7fW 0a87R 0aaaR 0ab5W 0abfR,"Four intervals. In the PS1 probe only the conversion takes -74, the other three take -20.",-18,-20/-74
+-5c,4,web,"speed, negative input (positive path change)",0d10,0d52,0d10W 0d13R 0d52W,PS1 sp+50 at +3a8 and +3b8. Separate rate in the near TU.,-5c,-60
+-60,4,web,"speed, positive input (negative path change)",0c61,0ca3,0c61W 0c64R 0ca3W,PS1 sp+50 at +25c and +26c. Separate rate in the near TU.,-60,-64
+-64,4,local,newvpn,0a01,0b28,0a01W 0ad4R 0b28R,PS1 newvpn@0; live in at entry on two paths (original bug),-64,-68
+-68,4,temp,SECONDS * 90.f,063b,105d,063bW 0656R 105dR,Watcom hoists this product from the two arms. Named step only in the near TU.,-68,-1c
+-6c,4,local,sine,06c3,10b8,06c3W 06faR 10b8R,PS1 sine@1591,-6c,-6c
+-70,4,local,sfx2,0054,07d9,0054W 07d9R,PS1 sfx2@0,-70,-70
+-74,4,interval,forward*DT*costa | recovery X,021d,0ac2,021dW 0220R 0247R 0a70W 0a82R 0a9cR 0aa7W 0ac2R,two single-block values,-74,-74
+-78,4,local,sinta,,02aa,00c4A 0223R 028eR 02aaR,PS1 sinta@0; address taken,-78,-78
+-7c,4,local,costa,,02b9,00c0A 021aR 0279R 02b9R,PS1 costa@0; address taken,-7c,-7c
+-80,4,local,wall,,025e,0238A 025eA,"PS1 wall@594; address taken, never read",-80,-80
+-84,4,hidden,"no access (dx or dy, on the x87 stack)",,,,"PS1 dx, dy@1778",,
+-88,4,hidden,no access (dx or dy),,,,,,
+-90,8,hidden,no access: interval slot of double temporaries that end on the x87 stack,,,,In both traces non-overlapping doubles share this type of interval. No final instruction reads it in the oracle.,,
+-98,8,temp,"(double)vpnz, wrap after the step",067c,068f,067cW 0684R 068fR,,-d8,-c0
+-a0,8,temp,"(double)pathangle, neutral decay",0d6b,0dc0,0d6bW 0d73R 0d8aR 0dc0R,,-e8,-a0
+-a8,8,temp,"(double)tvpnz, normalisation",05cb,05eb,05cbW 05d4R 05ebR,,-a8,-98
+-b0,8,temp,"(double)forward, uphill arm",10a3,10c7,10a3W 10c7R,,-90,-d8
+-b8,8,temp,"(double)forward, coast to 1.5",0e83,0edc,0e83W 0ea0R 0edcR,,-b8,-b0
+-c0,8,temp,"(double)vpnz, slope test",06cc,108e,06ccW 06d4R 1077R 108eR,read on three paths,-c0,-b8
+-c8,8,temp,"(double)forward, automatic acceleration",017e,019b,017eW 019bR,,-c8,-d0
+-d0,8,temp,"(double)forward, downhill arm",06e9,0709,06e9W 0709R,,-d0,-c8
+-d8,8,temp,"(double)pathangle, side slip",012f,014c,012fW 0135R 013bR 014cR,tested as two dwords,-a0,-e0
+-e0,8,temp,"(double)vpnz, normalisation",0606,0617,0606W 0617R,,-e0,-f0
+-e8,8,temp,"(double)vpnz, clamp 45..180",0591,05a6,0591W 05a6R,,-f0,-90
+-f0,8,temp,"(double)vpnz, clamp 180..315",1021,1036,1021W 1036R,,-98,-e8
+-fc,12,local,frnt,03c5,0fd4,03c5W 03d6W 03f1W 042dA 0475A 048bA 0518R 052aR 053cR 0f33A 0fb6R 0fc5R 0fd4R,PS1 frnt@1057,-fc,-fc
+-108,12,local,inter,,0f78,0436A 0491A 04acA 04fdA 0f2dA 0f78A,PS1 inter@1057,-108,-144
+-114,12,local,rear,0404,1002,0404W 0417W 0444W 04a6A 04b2A 04f7A 051eR 0530R 0542R 0f84A 0ff3R 1002R,PS1 rear@1057,-114,-114
+-120,12,local,pos2,0a53,0aad,098fA 09d2R 09e4R 0a53W 0a64R 0a73R 0a96W 0a9fR 0aadR,PS1 pos2@2063; .z holds the squared speed and the scale,-120,-138
+-12c,12,local,offs,045f,1008,0427A 044aR 045fW 046fA 04a0A 04bcR 04d1W 04e1A 0524W 0536W 0548W 0558R 0560R 056cW 0572R 0578R 0f46A 0f94A 0fbfW 0fceW 0ff9W 1008W,PS1 offs@1057,-12c,-120
+-138,12,local,dvel,01e8,0357,01e8W 01eeW 01fcW 0226W 0232W 02adR 02b3W 02bcR 02c2W 034bR 0357R,"PS1 dvel@594; .z written, never read",-138,-12c
+-144,12,local,pos,09d8,09f6,0888A 0899R 08a5R 08c9A 08dfR 08ebR 092dA 0943R 094fR 09ccR 09d8W 09deR 09eaW 09f0R 09f6R,PS1 pos@1778,-144,-108
+-154,16,local,pl,0319,035d,02e2A 02f4R 02ffR 0305R 030bR 0319W 031fR 0325W 032eW 0334W 033aR 0351R 035dR,PS1 pl@921; sign flips as byte xor,-154,-154

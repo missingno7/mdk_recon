@@ -1,0 +1,28 @@
+source,expanded_access,pc_byte_offset_hex,description,global_access_ids
+TICKS,g_timing.g_frame_ticks,04,elapsed ticks,1
+DT,g_timing.g_frame_dt_ticks,0c,ticks as float,2
+SECONDS,g_timing.g_frame_dt,10,time in seconds,3
+VIEW.vup_ang,camera.state.vup_ang,24,roll,8
+GAME_STATE.no_die,quit_game.no_die,82,packed on PC and +84 on Mac,31
+DIST2_XY(point),damp_loc.pos.x and damp_loc.pos.y,00 04,each twice per expression in src,9 10
+STAND_PLANE,damp_loc.standplane,254,void pointer read as Plane3D pointer and all four floats copied at PC +02ee,26
+damp_loc.standface,damp_loc.standface,250,Triangle pointer tested and cleared,25
+BSP_DATA(ar),ar->nodes ar->tris ar->verts,2c 28 24,ar is damp_loc.arena or damp_loc.arenashow and each supplies both front and rear calls,13 19
+damp_loc.arena->name,ar->name,00,address of first char passed to strmatch,13
+BOARD_STEER,PATH_STATE(damp_loc.controlalien).pathangle,100,float through actor pointer,29
+PATH_STATE(a).pathidx,a->pathidx,f0,float through actor pointer,29
+PATH_PAUSE(a),a->pathpause,e6,short through actor pointer,29
+a->path,damp_loc.controlalien->path,ec,PathData pointer,29
+path->nkeys,path->nkeys,00,int through PathData pointer,29
+path->keys[last].time,path->keys[path->nkeys - 1].time,04 + 28 * last,int through PathData pointer with hexadecimal key stride,29
+TRANSFORM(a).rmat,a->rmat[0] a->rmat[4] a->rmat[8],ac bc cc,three rotation coefficients,29
+MOTION(a).pos,a->pos.x a->pos.y a->pos.z,10 14 18,read and written through actor pointer,29
+MOTION(a).vpn,a->vpn,4c,write float,29
+MOTION(a).tilt,a->tilt,54,read float,29
+a->vpnz,damp_loc.controlalien->vpnz,13c,read and write float,29
+a->flags,damp_loc.controlalien->flags,148,unsigned flags with PC byte operations at +14b,29
+victim->flags,damp_loc.aliencoll->flags,148,unsigned flags,28
+victim->hitpts,damp_loc.aliencoll->hitpts,08,signed int,28
+&MOTION(victim).pos,&damp_loc.aliencoll->pos,10,Point3D address after destroy_alien1,28
+BOARD_GROUND and CONTROLLED,integer masks,,no storage,
+BOARD_MIN and BOARD_MAX and BOARD_TURN,constant expressions,,no global access,

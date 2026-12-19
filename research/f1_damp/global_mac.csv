@@ -1,0 +1,38 @@
+id,expression,base_setup,op,data_base,example,access,data_address
+1,TICKS,+0034,addi,00004214,+0138,r28+04,00004218
+2,DT,+0034,addi,00004214,+01b8,r28+0c,00004220
+3,SECONDS,+0034,addi,00004214,+0664,r28+10,00004224
+4,control.snow_turn_speed,+003c,lwz,00029bb4,+0124,r29+48,00029bfc
+5,control.snow_move_speed,+003c,lwz,00029bb4,+03d4,r29+4c,00029c00
+6,control.jump,+003c,lwz,00029bb4,+0b9c,r29+88,00029c3c
+7,control.fire,+003c,lwz,00029bb4,+0d44,r29+90,00029c44
+8,VIEW.vup_ang,+0040,lwz,00029d74,+1154,r30+24,00029d98
+9,damp_loc.pos.x,+0044,lwz,00010288,+0518,r31+00,00010288
+10,damp_loc.pos.y,+0044,lwz,00010288,+051c,r31+04,0001028c
+11,damp_loc.pos.z,+0044,lwz,00010288,+0be4,r31+08,00010290
+12,damp_loc.vpn,+0044,lwz,00010288,+10cc,r31+30,000102b8
+13,damp_loc.arena,+0044,lwz,00010288,+078c,r31+4c,000102d4
+14,damp_loc.firing,+0044,lwz,00010288,+0d68,r31+78,00010300
+15,damp_loc.zvel,+0044,lwz,00010288,+0668,r31+7c,00010304
+16,damp_loc.jumping,+0044,lwz,00010288,+05c8,r31+8c,00010314
+17,damp_loc.landing,+0044,lwz,00010288,+0bd8,r31+94,0001031c
+18,damp_loc.newturnhyst,+0044,lwz,00010288,+0134,r31+98,00010320
+19,damp_loc.arenashow,+0044,lwz,00010288,+07ac,r31+a8,00010330
+20,damp_loc.animframe,+0044,lwz,00010288,+0c14,r31+b8,00010340
+21,damp_loc.animpri,+0044,lwz,00010288,+0c18,r31+c0,00010348
+22,damp_loc.mat_loading,+0044,lwz,00010288,+07b8,r31+140,000103c8
+23,damp_loc.forward,+0044,lwz,00010288,+0360,r31+14c,000103d4
+24,damp_loc.side,+0044,lwz,00010288,+037c,r31+150,000103d8
+25,damp_loc.standface,+0044,lwz,00010288,+05bc,r31+250,000104d8
+26,STAND_PLANE,+0044,lwz,00010288,+05d4,r31+254,000104dc
+27,damp_loc.targetvpn,+0044,lwz,00010288,+0108,r31+268,000104f0
+28,damp_loc.aliencoll,+0044,lwz,00010288,+11bc,r31+26c,000104f4
+29,damp_loc.controlalien,+0044,lwz,00010288,+0068,r31+270,000104f8
+30,damp_loc.draw_flags,+0044,lwz,00010288,+00f8,r31+274,000104fc
+31,GAME_STATE.no_die,+0058,lwz,0007c624,+005c,r3+84,0007c6a8
+32,player.health,+0028,lwz,00029c84,+0030,r3+00,00029c84
+33,damp_loc.pos,+0044,lwz,00010288,+0518,r31+00,00010288
+34,board_airtime,direct,r2 relative,00008000,+0c64,r2-6588,00001a78
+35,next_damp_animpri,direct,r2 relative,00008000,+00b8,r2-6570,00001a90
+36,roll_set,direct,r2 relative,00008000,+114c,r2-6568,00001a98
+37,next_damp_anim,direct,r2 relative,00008000,+00b4,r2-656c,00001a94

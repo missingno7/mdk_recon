@@ -1,0 +1,183 @@
+code_offset,fixup_offset,id,expression,base,base_va,member_offset,access_va,mode,width,instruction
+0015,0017,32,player.health,player,00574324,000,00574324,read,4,"mov edi, dword ptr [0x574324]"
+0028,002a,31,GAME_STATE.no_die,quit_game,0057425e,082,005742e0,read,4,"cmp dword ptr [0x5742e0], 0"
+0031,0032,29,damp_loc.controlalien,damp_loc,005739c0,270,00573c30,read,4,"mov eax, dword ptr [0x573c30]"
+0066,0068,37,next_damp_anim,next_damp_anim,0057ff78,000,0057ff78,write,4,"mov dword ptr [0x57ff78], ecx"
+006c,006e,29,damp_loc.controlalien,damp_loc,005739c0,270,00573c30,read,4,"mov ecx, dword ptr [0x573c30]"
+0088,008a,35,next_damp_animpri,next_damp_animpri,0057ff70,000,0057ff70,write,4,"mov dword ptr [0x57ff70], ebx"
+00b0,00b2,30,damp_loc.draw_flags,damp_loc,005739c0,274,00573c35,read,1,"test byte ptr [0x573c35], 0x80"
+00c8,00ca,27,damp_loc.targetvpn,damp_loc,005739c0,268,00573c28,read,4,push dword ptr [0x573c28]
+00df,00e1,4,control.snow_turn_speed,control,005014a4,048,005014ec,read,4,fcomp dword ptr [0x5014ec]
+00ee,00ef,1,TICKS,g_timing,00491e14,004,00491e18,read,4,"mov eax, dword ptr [0x491e18]"
+00f3,00f5,18,damp_loc.newturnhyst,damp_loc,005739c0,098,00573a58,read/write,4,"add dword ptr [0x573a58], eax"
+00f9,00fb,29,damp_loc.controlalien,damp_loc,005739c0,270,00573c30,read,4,"mov ecx, dword ptr [0x573c30]"
+0124,0125,29,damp_loc.controlalien,damp_loc,005739c0,270,00573c30,read,4,"mov eax, dword ptr [0x573c30]"
+0158,015a,23,damp_loc.forward,damp_loc,005739c0,14c,00573b0c,read,4,fmul dword ptr [0x573b0c]
+0167,0169,24,damp_loc.side,damp_loc,005739c0,150,00573b10,write,4,fstp dword ptr [0x573b10]
+0178,017a,23,damp_loc.forward,damp_loc,005739c0,14c,00573b0c,read,4,fld dword ptr [0x573b0c]
+018f,0191,2,DT,g_timing,00491e14,00c,00491e20,read,4,fld dword ptr [0x491e20]
+01a1,01a3,23,damp_loc.forward,damp_loc,005739c0,14c,00573b0c,write,4,fst dword ptr [0x573b0c]
+01b2,01b4,23,damp_loc.forward,damp_loc,005739c0,14c,00573b0c,write,4,"mov dword ptr [0x573b0c], 0x40200000"
+01ca,01cb,24,damp_loc.side,damp_loc,005739c0,150,00573b10,address,4,"mov eax, 0x573b10"
+01d9,01db,23,damp_loc.forward,damp_loc,005739c0,14c,00573b0c,read,4,fld dword ptr [0x573b0c]
+01e3,01e4,9,damp_loc.pos.x,damp_loc,005739c0,000,005739c0,read,4,"mov eax, dword ptr [0x5739c0]"
+01f7,01f8,10,damp_loc.pos.y,damp_loc,005739c0,004,005739c4,read,4,"mov eax, dword ptr [0x5739c4]"
+020c,020e,23,damp_loc.forward,damp_loc,005739c0,14c,00573b0c,read,4,fld dword ptr [0x573b0c]
+0212,0214,2,DT,g_timing,00491e14,00c,00491e20,read,4,fmul dword ptr [0x491e20]
+024f,0251,24,damp_loc.side,damp_loc,005739c0,150,00573b10,read,4,fld dword ptr [0x573b10]
+026b,026d,24,damp_loc.side,damp_loc,005739c0,150,00573b10,read,4,fld dword ptr [0x573b10]
+0273,0275,2,DT,g_timing,00491e14,00c,00491e20,read,4,fmul dword ptr [0x491e20]
+0282,0284,24,damp_loc.side,damp_loc,005739c0,150,00573b10,read,4,fld dword ptr [0x573b10]
+0288,028a,2,DT,g_timing,00491e14,00c,00491e20,read,4,fmul dword ptr [0x491e20]
+029c,029e,24,damp_loc.side,damp_loc,005739c0,150,00573b10,read,4,fld dword ptr [0x573b10]
+02a2,02a4,2,DT,g_timing,00491e14,00c,00491e20,read,4,fmul dword ptr [0x491e20]
+02c8,02ca,25,damp_loc.standface,damp_loc,005739c0,250,00573c10,read,4,"cmp dword ptr [0x573c10], 0"
+02d5,02d7,16,damp_loc.jumping,damp_loc,005739c0,08c,00573a4c,read,4,"cmp dword ptr [0x573a4c], 0"
+02e8,02ea,26,STAND_PLANE,damp_loc,005739c0,254,00573c14,read,4,"mov esi, dword ptr [0x573c14]"
+0372,0374,3,SECONDS,g_timing,00491e14,010,00491e24,read,4,fld dword ptr [0x491e24]
+0380,0382,15,damp_loc.zvel,damp_loc,005739c0,07c,00573a3c,read,4,fld dword ptr [0x573a3c]
+0391,0392,15,damp_loc.zvel,damp_loc,005739c0,07c,00573a3c,write,4,"mov dword ptr [0x573a3c], eax"
+039b,039d,25,damp_loc.standface,damp_loc,005739c0,250,00573c10,read,4,"cmp dword ptr [0x573c10], 0"
+03a8,03aa,30,damp_loc.draw_flags,damp_loc,005739c0,274,00573c35,read/write,1,"or byte ptr [0x573c35], 0x80"
+03af,03b0,29,damp_loc.controlalien,damp_loc,005739c0,270,00573c30,read,4,"mov eax, dword ptr [0x573c30]"
+0458,0459,13,damp_loc.arena,damp_loc,005739c0,04c,00573a0c,read,4,"mov eax, dword ptr [0x573a0c]"
+04ca,04cb,13,damp_loc.arena,damp_loc,005739c0,04c,00573a0c,read,4,"mov eax, dword ptr [0x573a0c]"
+0583,0584,29,damp_loc.controlalien,damp_loc,005739c0,270,00573c30,read,4,"mov eax, dword ptr [0x573c30]"
+05c5,05c7,30,damp_loc.draw_flags,damp_loc,005739c0,274,00573c35,read,1,"mov ch, byte ptr [0x573c35]"
+05da,05dc,30,damp_loc.draw_flags,damp_loc,005739c0,274,00573c35,write,1,"mov byte ptr [0x573c35], ch"
+05fa,05fc,29,damp_loc.controlalien,damp_loc,005739c0,270,00573c30,read,4,"mov edx, dword ptr [0x573c30]"
+0629,062b,3,SECONDS,g_timing,00491e14,010,00491e24,read,4,fld dword ptr [0x491e24]
+0635,0637,29,damp_loc.controlalien,damp_loc,005739c0,270,00573c30,read,4,"mov edx, dword ptr [0x573c30]"
+0670,0672,29,damp_loc.controlalien,damp_loc,005739c0,270,00573c30,read,4,"mov edx, dword ptr [0x573c30]"
+06a1,06a3,30,damp_loc.draw_flags,damp_loc,005739c0,274,00573c35,read,1,"test byte ptr [0x573c35], 0x80"
+06ae,06af,29,damp_loc.controlalien,damp_loc,005739c0,270,00573c30,read,4,"mov eax, dword ptr [0x573c30]"
+06be,06bf,29,damp_loc.controlalien,damp_loc,005739c0,270,00573c30,read,4,"mov eax, dword ptr [0x573c30]"
+06e3,06e5,23,damp_loc.forward,damp_loc,005739c0,14c,00573b0c,read,4,fld dword ptr [0x573b0c]
+0703,0705,2,DT,g_timing,00491e14,00c,00491e20,read,4,fmul dword ptr [0x491e20]
+070f,0711,23,damp_loc.forward,damp_loc,005739c0,14c,00573b0c,write,4,fst dword ptr [0x573b0c]
+0720,0722,23,damp_loc.forward,damp_loc,005739c0,14c,00573b0c,write,4,"mov dword ptr [0x573b0c], 0x402aaaab"
+0734,0736,6,control.jump,control,005014a4,088,0050152c,read,4,"cmp dword ptr [0x50152c], 0"
+0746,0747,13,damp_loc.arena,damp_loc,005739c0,04c,00573a0c,read,4,"mov eax, dword ptr [0x573a0c]"
+075e,0760,17,damp_loc.landing,damp_loc,005739c0,094,00573a54,read,4,"cmp dword ptr [0x573a54], 0xc"
+0767,0769,11,damp_loc.pos.z,damp_loc,005739c0,008,005739c8,read,4,fld dword ptr [0x5739c8]
+0780,0782,15,damp_loc.zvel,damp_loc,005739c0,07c,00573a3c,write,4,"mov dword ptr [0x573a3c], edi"
+0786,0787,25,damp_loc.standface,damp_loc,005739c0,250,00573c10,write,4,"mov dword ptr [0x573c10], eax"
+078b,078d,17,damp_loc.landing,damp_loc,005739c0,094,00573a54,write,4,"mov dword ptr [0x573a54], edx"
+0791,0792,20,damp_loc.animframe,damp_loc,005739c0,0b8,00573a78,write,4,"mov dword ptr [0x573a78], eax"
+0796,0797,21,damp_loc.animpri,damp_loc,005739c0,0c0,00573a80,write,4,"mov dword ptr [0x573a80], eax"
+079b,079d,37,next_damp_anim,next_damp_anim,0057ff78,000,0057ff78,write,4,"mov dword ptr [0x57ff78], esi"
+07aa,07ac,35,next_damp_animpri,next_damp_animpri,0057ff70,000,0057ff70,write,4,"mov dword ptr [0x57ff70], edi"
+07b0,07b2,11,damp_loc.pos.z,damp_loc,005739c0,008,005739c8,write,4,fstp dword ptr [0x5739c8]
+07b6,07b7,1,TICKS,g_timing,00491e14,004,00491e18,read,4,"mov eax, dword ptr [0x491e18]"
+07bb,07bd,17,damp_loc.landing,damp_loc,005739c0,094,00573a54,read/write,4,"add dword ptr [0x573a54], eax"
+07cb,07cd,34,board_airtime,board_airtime,004920d4,000,004920d4,read,4,"cmp dword ptr [0x4920d4], 0xf"
+07e8,07ea,34,board_airtime,board_airtime,004920d4,000,004920d4,write,4,"mov dword ptr [0x4920d4], edi"
+07f3,07f4,29,damp_loc.controlalien,damp_loc,005739c0,270,00573c30,read,4,"mov eax, dword ptr [0x573c30]"
+0819,081b,7,control.fire,control,005014a4,090,00501534,read,4,"cmp dword ptr [0x501534], 0"
+0826,0828,21,damp_loc.animpri,damp_loc,005739c0,0c0,00573a80,read,4,"cmp dword ptr [0x573a80], 7"
+0833,0835,35,next_damp_animpri,next_damp_animpri,0057ff70,000,0057ff70,read,4,"cmp dword ptr [0x57ff70], 7"
+0840,0842,14,damp_loc.firing,damp_loc,005739c0,078,00573a38,read,4,"cmp dword ptr [0x573a38], 0"
+084e,084f,14,damp_loc.firing,damp_loc,005739c0,078,00573a38,write,4,"mov dword ptr [0x573a38], eax"
+0858,0859,29,damp_loc.controlalien,damp_loc,005739c0,270,00573c30,read,4,"mov eax, dword ptr [0x573c30]"
+089f,08a1,9,damp_loc.pos.x,damp_loc,005739c0,000,005739c0,read,4,fsub dword ptr [0x5739c0]
+08ab,08ad,10,damp_loc.pos.y,damp_loc,005739c0,004,005739c4,read,4,fsub dword ptr [0x5739c4]
+08e5,08e7,9,damp_loc.pos.x,damp_loc,005739c0,000,005739c0,read,4,fsub dword ptr [0x5739c0]
+08f1,08f3,10,damp_loc.pos.y,damp_loc,005739c0,004,005739c4,read,4,fsub dword ptr [0x5739c4]
+0949,094b,9,damp_loc.pos.x,damp_loc,005739c0,000,005739c0,read,4,fsub dword ptr [0x5739c0]
+0955,0957,10,damp_loc.pos.y,damp_loc,005739c0,004,005739c4,read,4,fsub dword ptr [0x5739c4]
+0977,0979,29,damp_loc.controlalien,damp_loc,005739c0,270,00573c30,read,4,"mov ecx, dword ptr [0x573c30]"
+09a6,09a7,29,damp_loc.controlalien,damp_loc,005739c0,270,00573c30,read,4,"mov eax, dword ptr [0x573c30]"
+09b9,09bb,29,damp_loc.controlalien,damp_loc,005739c0,270,00573c30,read,4,"mov edx, dword ptr [0x573c30]"
+0a04,0a06,23,damp_loc.forward,damp_loc,005739c0,14c,00573b0c,read,4,fld dword ptr [0x573b0c]
+0a1c,0a1e,9,damp_loc.pos.x,damp_loc,005739c0,000,005739c0,read,4,fsub dword ptr [0x5739c0]
+0a28,0a2a,10,damp_loc.pos.y,damp_loc,005739c0,004,005739c4,read,4,fsub dword ptr [0x5739c4]
+0a33,0a35,2,DT,g_timing,00491e14,00c,00491e20,read,4,fdiv dword ptr [0x491e20]
+0a6a,0a6c,9,damp_loc.pos.x,damp_loc,005739c0,000,005739c0,read,4,fsub dword ptr [0x5739c0]
+0a79,0a7b,10,damp_loc.pos.y,damp_loc,005739c0,004,005739c4,read,4,fsub dword ptr [0x5739c4]
+0ad7,0ad9,27,damp_loc.targetvpn,damp_loc,005739c0,268,00573c28,read,4,fsub dword ptr [0x573c28]
+0aef,0af0,29,damp_loc.controlalien,damp_loc,005739c0,270,00573c30,read,4,"mov eax, dword ptr [0x573c30]"
+0b16,0b18,2,DT,g_timing,00491e14,00c,00491e20,read,4,fmul dword ptr [0x491e20]
+0b22,0b24,27,damp_loc.targetvpn,damp_loc,005739c0,268,00573c28,read,4,push dword ptr [0x573c28]
+0b30,0b32,27,damp_loc.targetvpn,damp_loc,005739c0,268,00573c28,write,4,fstp dword ptr [0x573c28]
+0b36,0b38,3,SECONDS,g_timing,00491e14,010,00491e24,read,4,fld dword ptr [0x491e24]
+0b48,0b4a,12,damp_loc.vpn,damp_loc,005739c0,030,005739f0,read,4,push dword ptr [0x5739f0]
+0b4e,0b50,27,damp_loc.targetvpn,damp_loc,005739c0,268,00573c28,read,4,push dword ptr [0x573c28]
+0b59,0b5b,12,damp_loc.vpn,damp_loc,005739c0,030,005739f0,write,4,fstp dword ptr [0x5739f0]
+0b5f,0b60,29,damp_loc.controlalien,damp_loc,005739c0,270,00573c30,read,4,"mov eax, dword ptr [0x573c30]"
+0b64,0b66,9,damp_loc.pos.x,damp_loc,005739c0,000,005739c0,read,4,"mov edx, dword ptr [0x5739c0]"
+0b6d,0b6f,10,damp_loc.pos.y,damp_loc,005739c0,004,005739c4,read,4,"mov edx, dword ptr [0x5739c4]"
+0b76,0b78,11,damp_loc.pos.z,damp_loc,005739c0,008,005739c8,read,4,fld dword ptr [0x5739c8]
+0b85,0b87,27,damp_loc.targetvpn,damp_loc,005739c0,268,00573c28,read,4,fld dword ptr [0x573c28]
+0bc0,0bc2,36,roll_set,roll_set,0057ff74,000,0057ff74,write,4,"mov dword ptr [0x57ff74], ebx"
+0bc9,0bcb,8,VIEW.vup_ang,camera,005738ec,024,00573910,read,4,fld dword ptr [0x573910]
+0bdb,0bdd,3,SECONDS,g_timing,00491e14,010,00491e24,read,4,fld dword ptr [0x491e24]
+0be7,0be9,8,VIEW.vup_ang,camera,005738ec,024,00573910,read,4,fsubr dword ptr [0x573910]
+0bed,0bef,8,VIEW.vup_ang,camera,005738ec,024,00573910,write,4,fst dword ptr [0x573910]
+0bfe,0bff,8,VIEW.vup_ang,camera,005738ec,024,00573910,write,4,"mov dword ptr [0x573910], eax"
+0c03,0c05,28,damp_loc.aliencoll,damp_loc,005739c0,26c,00573c2c,read,4,"mov esi, dword ptr [0x573c2c]"
+0c40,0c42,18,damp_loc.newturnhyst,damp_loc,005739c0,098,00573a58,read,4,"cmp dword ptr [0x573a58], 0xf"
+0c49,0c4b,18,damp_loc.newturnhyst,damp_loc,005739c0,098,00573a58,read,4,fild dword ptr [0x573a58]
+0c4f,0c51,4,control.snow_turn_speed,control,005014a4,048,005014ec,read,4,fmul dword ptr [0x5014ec]
+0c67,0c69,2,DT,g_timing,00491e14,00c,00491e20,read,4,fmul dword ptr [0x491e20]
+0c6d,0c6e,29,damp_loc.controlalien,damp_loc,005739c0,270,00573c30,read,4,"mov eax, dword ptr [0x573c30]"
+0c9e,0c9f,4,control.snow_turn_speed,control,005014a4,048,005014ec,read,4,"mov eax, dword ptr [0x5014ec]"
+0cb4,0cb6,4,control.snow_turn_speed,control,005014a4,048,005014ec,read,4,fcomp dword ptr [0x5014ec]
+0cc3,0cc4,1,TICKS,g_timing,00491e14,004,00491e18,read,4,"mov eax, dword ptr [0x491e18]"
+0cc8,0cca,18,damp_loc.newturnhyst,damp_loc,005739c0,098,00573a58,read,4,"mov esi, dword ptr [0x573a58]"
+0cce,0cd0,29,damp_loc.controlalien,damp_loc,005739c0,270,00573c30,read,4,"mov ecx, dword ptr [0x573c30]"
+0cd8,0cda,18,damp_loc.newturnhyst,damp_loc,005739c0,098,00573a58,write,4,"mov dword ptr [0x573a58], esi"
+0cf8,0cfa,18,damp_loc.newturnhyst,damp_loc,005739c0,098,00573a58,read,4,fild dword ptr [0x573a58]
+0cfe,0d00,4,control.snow_turn_speed,control,005014a4,048,005014ec,read,4,fmul dword ptr [0x5014ec]
+0d16,0d18,2,DT,g_timing,00491e14,00c,00491e20,read,4,fmul dword ptr [0x491e20]
+0d1c,0d1d,29,damp_loc.controlalien,damp_loc,005739c0,270,00573c30,read,4,"mov eax, dword ptr [0x573c30]"
+0d4d,0d4e,4,control.snow_turn_speed,control,005014a4,048,005014ec,read,4,"mov eax, dword ptr [0x5014ec]"
+0d57,0d59,29,damp_loc.controlalien,damp_loc,005739c0,270,00573c30,read,4,"mov ecx, dword ptr [0x573c30]"
+0d65,0d67,18,damp_loc.newturnhyst,damp_loc,005739c0,098,00573a58,write,4,"mov dword ptr [0x573a58], ebx"
+0d7e,0d80,2,DT,g_timing,00491e14,00c,00491e20,read,4,fld dword ptr [0x491e20]
+0db4,0db6,2,DT,g_timing,00491e14,00c,00491e20,read,4,fld dword ptr [0x491e20]
+0de8,0dea,5,control.snow_move_speed,control,005014a4,04c,005014f0,read,4,fcomp dword ptr [0x5014f0]
+0df3,0df5,23,damp_loc.forward,damp_loc,005739c0,14c,00573b0c,read,4,fld dword ptr [0x573b0c]
+0e08,0e0a,5,control.snow_move_speed,control,005014a4,04c,005014f0,read,4,fld dword ptr [0x5014f0]
+0e0e,0e10,2,DT,g_timing,00491e14,00c,00491e20,read,4,fmul dword ptr [0x491e20]
+0e14,0e16,23,damp_loc.forward,damp_loc,005739c0,14c,00573b0c,read,4,fadd dword ptr [0x573b0c]
+0e27,0e29,5,control.snow_move_speed,control,005014a4,04c,005014f0,read,4,fcomp dword ptr [0x5014f0]
+0e32,0e34,23,damp_loc.forward,damp_loc,005739c0,14c,00573b0c,read,4,fld dword ptr [0x573b0c]
+0e47,0e49,5,control.snow_move_speed,control,005014a4,04c,005014f0,read,4,fld dword ptr [0x5014f0]
+0e4d,0e4f,2,DT,g_timing,00491e14,00c,00491e20,read,4,fmul dword ptr [0x491e20]
+0e53,0e55,23,damp_loc.forward,damp_loc,005739c0,14c,00573b0c,read,4,fadd dword ptr [0x573b0c]
+0e59,0e5b,23,damp_loc.forward,damp_loc,005739c0,14c,00573b0c,write,4,fst dword ptr [0x573b0c]
+0e6e,0e70,23,damp_loc.forward,damp_loc,005739c0,14c,00573b0c,write,4,"mov dword ptr [0x573b0c], 0x3f955555"
+0e7d,0e7f,23,damp_loc.forward,damp_loc,005739c0,14c,00573b0c,read,4,fld dword ptr [0x573b0c]
+0e94,0e96,2,DT,g_timing,00491e14,00c,00491e20,read,4,fld dword ptr [0x491e20]
+0ea6,0ea8,23,damp_loc.forward,damp_loc,005739c0,14c,00573b0c,write,4,fst dword ptr [0x573b0c]
+0ebb,0ebd,23,damp_loc.forward,damp_loc,005739c0,14c,00573b0c,write,4,"mov dword ptr [0x573b0c], 0x3fc00000"
+0ed0,0ed2,2,DT,g_timing,00491e14,00c,00491e20,read,4,fld dword ptr [0x491e20]
+0ee2,0ee4,23,damp_loc.forward,damp_loc,005739c0,14c,00573b0c,write,4,fst dword ptr [0x573b0c]
+0ef7,0ef9,23,damp_loc.forward,damp_loc,005739c0,14c,00573b0c,write,4,"mov dword ptr [0x573b0c], 0x3fc00000"
+0f06,0f08,30,damp_loc.draw_flags,damp_loc,005739c0,274,00573c35,read/write,1,"and byte ptr [0x573c35], 0x7f"
+0f12,0f14,19,damp_loc.arenashow,damp_loc,005739c0,0a8,00573a68,read,4,"mov ecx, dword ptr [0x573a68]"
+0f20,0f22,22,damp_loc.mat_loading,damp_loc,005739c0,140,00573b00,read,4,"cmp dword ptr [0x573b00], 0"
+0f5e,0f60,19,damp_loc.arenashow,damp_loc,005739c0,0a8,00573a68,read,4,"cmp dword ptr [0x573a68], 0"
+0f6b,0f6d,22,damp_loc.mat_loading,damp_loc,005739c0,140,00573b00,read,4,"cmp dword ptr [0x573b00], 0"
+0f7f,0f80,19,damp_loc.arenashow,damp_loc,005739c0,0a8,00573a68,read,4,"mov eax, dword ptr [0x573a68]"
+0fb1,0fb2,29,damp_loc.controlalien,damp_loc,005739c0,270,00573c30,read,4,"mov eax, dword ptr [0x573c30]"
+0feb,0fec,29,damp_loc.controlalien,damp_loc,005739c0,270,00573c30,read,4,"mov eax, dword ptr [0x573c30]"
+1016,1017,29,damp_loc.controlalien,damp_loc,005739c0,270,00573c30,read,4,"mov eax, dword ptr [0x573c30]"
+109d,109f,23,damp_loc.forward,damp_loc,005739c0,14c,00573b0c,read,4,fld dword ptr [0x573b0c]
+10c1,10c3,2,DT,g_timing,00491e14,00c,00491e20,read,4,fmul dword ptr [0x491e20]
+10cd,10cf,23,damp_loc.forward,damp_loc,005739c0,14c,00573b0c,write,4,fst dword ptr [0x573b0c]
+10e2,10e4,23,damp_loc.forward,damp_loc,005739c0,14c,00573b0c,write,4,"mov dword ptr [0x573b0c], 0x3f955555"
+10f1,10f3,10,damp_loc.pos.y,damp_loc,005739c0,004,005739c4,read,4,"cmp dword ptr [0x5739c4], 0x45053000"
+1103,1105,17,damp_loc.landing,damp_loc,005739c0,094,00573a54,write,4,"mov dword ptr [0x573a54], ecx"
+111b,111d,34,board_airtime,board_airtime,004920d4,000,004920d4,read,4,fild dword ptr [0x4920d4]
+1123,1125,2,DT,g_timing,00491e14,00c,00491e20,read,4,fadd dword ptr [0x491e20]
+1130,1132,34,board_airtime,board_airtime,004920d4,000,004920d4,write,4,fistp dword ptr [0x4920d4]
+1136,1138,34,board_airtime,board_airtime,004920d4,000,004920d4,read,4,"cmp dword ptr [0x4920d4], 7"
+1168,116a,14,damp_loc.firing,damp_loc,005739c0,078,00573a38,read,4,"cmp dword ptr [0x573a38], 0"
+1179,117b,14,damp_loc.firing,damp_loc,005739c0,078,00573a38,write,4,"mov dword ptr [0x573a38], esi"
+118e,118f,29,damp_loc.controlalien,damp_loc,005739c0,270,00573c30,read,4,"mov eax, dword ptr [0x573c30]"
+11c6,11c7,29,damp_loc.controlalien,damp_loc,005739c0,270,00573c30,read,4,"mov eax, dword ptr [0x573c30]"
+11fe,1200,3,SECONDS,g_timing,00491e14,010,00491e24,read,4,fld dword ptr [0x491e24]
+120a,120c,8,VIEW.vup_ang,camera,005738ec,024,00573910,read,4,fadd dword ptr [0x573910]
+1210,1212,8,VIEW.vup_ang,camera,005738ec,024,00573910,write,4,fst dword ptr [0x573910]
+122c,122e,28,damp_loc.aliencoll,damp_loc,005739c0,26c,00573c2c,read,4,"mov edx, dword ptr [0x573c2c]"
