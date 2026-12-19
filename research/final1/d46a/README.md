@@ -31,5 +31,5 @@ criterion is the same.
 otherwise 0) is written in the same unit, but no public reconstruction has a separate function for it, so there is no
 independent evidence for its boundary; nothing in MDK calls it. With mve_setup.c otherwise complete, the code between
 `movie_memory` (ends 00485b94) and `movie_io` (starts 00485bd0) is exactly this function plus the one-byte
-`movie_timer_noop` at 00485bc0 and MSVC's 16-byte alignment fill, which is unit-level evidence that an object
+`movie_timer_noop` at 00485bc0 (a lone `c3` that the inventory lists as an unknown span, not as a function) and MSVC's 16-byte alignment fill, which is unit-level evidence that an object
 certificate of mve_setup.c would give; the function-level rule has no path for it.
