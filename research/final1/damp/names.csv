@@ -1,0 +1,133 @@
+offset,size,member,declaration,name_class,ps1,previous
+000,12,pos,Point3D pos,ps1-high,damp_loc,pos
+00c,12,lastloc,Point3D lastloc,ps1-high,damp_lastloc,lastloc
+018,24,tloc,Point3D2D tloc,ps1-shape,damp_tloc,tloc
+030,4,vpn,float vpn,ps1-high,damp_vpn,vpn
+034,24,bbox,BoundBox bbox,ps1-medium,damp_bbox,bounds
+04c,4,arena,arena_struct *arena,ps1-high,damp_arena,player_arena
+050,4,cursor_x,int cursor_x,ours,,cursor_x; DampScreen.x
+054,4,cursor_y,int cursor_y,ours,,cursor_y; DampScreen.y
+058,20,collis,struct,ps1-high,damp_collis,collis; collis_flags; DampScreen.flags
+06c,4,enemies,int enemies,ps1-medium,damp_enemies,enemies; DampAir.enemies
+070,4,gravity,int gravity,ps1-medium,damp_gravity,enable_motion; DampAir.gravity
+074,4,enable_control,int enable_control,ours,,enable_control; DampAir.collision
+078,4,firing,int firing,ps1-high,damp_firing,firing; DampAir.firing
+07c,4,zvel,float zvel,ps1-high,damp_zvel,zvel; DampAir.zvel
+080,4,hang,int hang,ps1-medium,damp_hang,hang; DampAir.hang
+084,4,chuting,int chuting,ps1-medium,damp_chuting,jumping; DampAir.chute
+088,4,falling,float falling,ps1-high,damp_falling,falling; DampAir.falling
+08c,4,jumping,int jumping,ps1-shape,damp_jumping,unknown_8c; DampAir.jumping
+090,4,hold,int hold,ours,,DampAir.hold
+094,4,landing,int landing,ours,,DampAir.landing
+098,4,newturnhyst,int newturnhyst,ps1-medium,damp_newturnhyst,newturnhyst; DampAir.turn_lock
+09c,4,jump_lock,int jump_lock,ours,,unknown_9c; DampAir.jump_lock
+0a0,4,sniper,int sniper,ps1-medium,damp_sniper,sniper_mode
+0a4,4,snipergo,int snipergo,ps1-shape,damp_snipergo,snipergo
+0a8,4,arenashow,arena_struct *arenashow,ps1-high,damp_arenashow,arenashow
+0ac,4,arenashowon,int arenashowon,ps1-high,damp_arenashowon,arenashowon; DampAnim.arenaShowOn
+0b0,4,anim,int anim,ps1-high,damp_anim,anim; DampAnim.anim
+0b4,4,animlast,int animlast,ps1-medium,damp_animlast,animlast; DampAnim.last
+0b8,4,animframe,int animframe,ps1-high,damp_animframe,animframe; DampAnim.frame
+0bc,4,run_frame,float run_frame,ours,,run_frame; DampAnim.run_frame
+0c0,4,animpri,int animpri,ps1-high,damp_animpri,animpri; DampAnim.priority
+0c4,4,animdir,int animdir,ps1-shape,damp_animdir,animdir; DampAnim.direction
+0c8,4,fwdbck,int fwdbck,ps1-medium,damp_fwdbck,fwdbck; DampAnim.forward
+0cc,4,enemylock,int enemylock,ps1-medium,damp_enemylock,locked_object; DampAnim.locked
+0d0,12,lock_offset,Point3D lock_offset,ours,,lock_offset
+0dc,4,lockalien,alien_data *lockalien,ps1-medium,damp_lockalien,focus; focus_id
+0dc,4,lockalien_id,int lockalien_id,ours,"damp_lockalien (medium, not adopted)",focus; focus_id
+0e0,4,lock_scale,float lock_scale,ours,,lock_scale; DampSight.lock_scale
+0e4,4,gametimer,int gametimer,ps1-medium,damp_gametimer,gametimer; DampSight.phase
+0e8,4,shakesize,float shakesize,ps1-medium,damp_shakesize,shake; DampSight.shake
+0ec,8,shake_lx,int shake_lx[2],ps1-shape,damp_shake_lx,shake_lx; DampSight.state
+0f4,8,shake_ly,int shake_ly[2],ps1-shape,damp_shake_ly,shake_ly
+0fc,4,sshakex,float sshakex,ps1-shape,damp_sshakex,sshakex
+100,4,sshakey,float sshakey,ps1-shape,damp_sshakey,sshakey
+104,4,idle,int idle,ours,,idle; DampSight.idle
+108,4,tracking,int tracking,ours,,tracking; DampSight.tracking
+10c,4,view_active,int view_active,ours,,view_active; DampSight.active
+110,4,bullet_hyst,int bullet_hyst,ps1-medium,damp_bullet_hyst,target_ticks; DampSight.ready
+114,4,song_a,struct ssam *song_a,ours,,song_a; DampSight.scope
+118,4,song_b,struct ssam *song_b,ours,,song_b
+11c,4,song_volume,int song_volume,ours,,song_volume
+120,4,previous_song_a,struct ssam *previous_song_a,ours,,previous_song_a
+124,4,previous_song_b,struct ssam *previous_song_b,ours,,previous_song_b
+128,4,previous_song_volume,int previous_song_volume,ours,,previous_song_volume
+12c,4,alerting,int alerting,ps1-medium,damp_alerting,alarm_ticks; DampSight.alarm
+130,4,exit_alarm_ticks,int exit_alarm_ticks,ours,,exit_alarm_ticks
+134,4,current_arena,arena_struct *current_arena,ours,,g_current_arena
+138,4,active,int active,ours,"damp_sproff (medium, not adopted)",active
+13c,4,sturbo,int sturbo,ps1-shape,damp_sturbo,sturbo
+140,4,mat_loading,int mat_loading,ps1-high,damp_mat_loading,mat_loading
+144,4,corr_loading,int corr_loading,ps1-shape,damp_corr_loading,corr_loading
+148,4,bullet_view,int bullet_view,ours,,bullet_view; DampAxes.speed
+148,4,speed,float speed,ours,,bullet_view; DampAxes.speed
+14c,4,forward,float forward,ours,"damp_inertia (medium, not adopted)",forward; DampAxes.forward
+150,4,side,float side,ours,,side; DampAxes.side
+154,4,turn,float turn,ours,,turn; DampAxes.turn
+158,4,zoom_speed,float zoom_speed,ours,,zoom_speed; DampAxes.zoom_speed
+15c,4,lookud,float lookud,ps1-medium,damp_lookud,pitch; DampAxes.pitch
+160,4,hurtmeter,float hurtmeter,ps1-high,damp_hurtmeter,hurtmeter; DampAxes.hurt
+164,4,oldarena,arena_struct *oldarena,ps1-shape,damp_oldarena,oldarena
+168,4,oldarenashow,arena_struct *oldarenashow,ps1-shape,damp_oldarenashow,oldarenashow
+16c,4,song_loading,int song_loading,ps1-shape,damp_song_loading,song_loading
+170,4,song_overlay,arena_struct *song_overlay,ps1-shape,damp_song_overlay,song_overlay
+174,12,music,char music[12],ps1-shape,damp_music,music
+180,12,ambient,char ambient[12],ps1-shape,damp_ambient,ambient
+18c,16,vars,float vars[4],ps1-high,damp_vars,vars
+19c,4,varflags,unsigned long varflags,ps1-high,damp_varflags,varflags
+1a0,4,level_ending,int level_ending,ps1-medium,damp_level_ending,level_ending
+1a4,4,flight,int flight,ours,,flight; DampFlash.flight
+1a8,4,flashlut,int flashlut,ps1-medium,damp_flashlut,white_flash; DampFlash.white
+1ac,4,flashlutlast,int flashlutlast,ps1-shape,damp_flashlutlast,last_white_flash; DampFlash.channel
+1b0,4,hurtlut,int hurtlut,ps1-medium,damp_hurtlut,red_flash; DampFlash.red
+1b4,4,hurtlutlast,int hurtlutlast,ps1-shape,damp_hurtlutlast,last_red_flash; DampFlash.fade
+1b4,4,fade,float fade,ours,,last_red_flash; DampFlash.fade
+1b8,4,pivot_distance,float pivot_distance,ours,,pivot_distance; DampFlash.return_height
+1bc,4,pivot_height,float pivot_height,ours,,pivot_height; DampFlash.pivot_height
+1c0,4,sprite_scale,int sprite_scale,ours,,sprite_scale; DampFlash.sprite_scale
+1c4,4,alienplat,alien_data *alienplat,ps1-medium,damp_alienplat,platform_object; platform_object_id
+1c4,4,alienplat_id,int alienplat_id,ours,"damp_alienplat (medium, not adopted)",platform_object; platform_object_id
+1c8,4,platform_mask,unsigned platform_mask,ours,,platform_mask; DampPlatform.index
+1cc,4,platlocked,int platlocked,ps1-medium,damp_platlocked,ledge_state; DampPlatform.ledge
+1d0,4,palette_count,int palette_count,ours,,palette_count
+1d4,64,ovsounds,struct ssam *ovsounds[16],ps1-shape,damp_ovsounds,overlay_sounds
+214,4,indestructible,float indestructible,ps1-medium,damp_indestructible,immunity; DampSlide.immunity
+218,4,airstrike,int airstrike,ours,,airstrike; DampSlide.state
+21c,12,airstriketarget,Point3D airstriketarget,ps1-shape,damp_airstriketarget,strike_target
+228,4,sliding,int sliding,ps1-high,damp_sliding,sliding; DampSlide.active
+22c,4,wind_zone,int wind_zone,ours,"damp_inslideblock (medium, not adopted)",wind_zone; DampSlide.wind
+230,8,slide_velocity,float slide_velocity[2],ours,,slide_velocity; DampSlide.vx
+238,4,slide_limit,float slide_limit,ours,,slide_limit; DampSlide.limit
+23c,12,slide_normal,Point3D slide_normal,ours,,slide_normal; DampSlide.normal
+248,4,push_x,float push_x,ours,,push_x; DampSlide.push_x
+24c,4,push_y,float push_y,ours,,push_y; DampSlide.push_y
+250,4,standface,Triangle *standface,ps1-medium,damp_standface,on_floor; macro.FLOOR_FACE
+254,4,standplane,void *standplane,ps1-medium,damp_standplane,standplane; macro.STAND_PLANE
+258,4,activepowerup,int activepowerup,ps1-high,damp_activepowerup,activepowerup
+25c,4,teeth_in_flight,int teeth_in_flight,ours,,teeth_in_flight
+260,4,decoy,alien_data *decoy,ours,,decoy; decoy_id
+260,4,decoy_id,int decoy_id,ours,,decoy; decoy_id
+264,4,wmib,alien_data *wmib,ps1-low,damp_wmib,interesting_bomb; interesting_bomb_id
+264,4,wmib_id,int wmib_id,ours,"damp_wmib (low, not adopted)",interesting_bomb; interesting_bomb_id
+268,4,targetvpn,float targetvpn,ps1-medium,damp_targetvpn,count; macro.BOARD_HEADING
+268,4,count,int count,ours,"damp_targetvpn (medium, not adopted)",count; macro.BOARD_HEADING
+26c,4,aliencoll,alien_data *aliencoll,ps1-medium,damp_aliencoll,touched_objects; touched_objects_id
+26c,4,aliencoll_id,int aliencoll_id,ours,"damp_aliencoll (medium, not adopted)",touched_objects; touched_objects_id
+270,4,controlalien,alien_data *controlalien,ps1-high,damp_controlalien,mount; mount_id
+270,4,controlalien_id,int controlalien_id,ours,"damp_controlalien (high, not adopted)",mount; mount_id
+274,4,draw_flags,int draw_flags,ours,,draw_flags; DampControl.flags
+278,4,fadedout,int fadedout,ps1-medium,damp_fadedout,fadedout; DampControl.fadedout
+27c,28,stats,struct,ps1-shape,damp_stats,fire_ticks; DampControl.stats
+298,4,scope_scale_x,float scope_scale_x,ours,,scope_scale_x
+29c,4,scope_scale_y,float scope_scale_y,ours,,scope_scale_y
+2a0,4,muse_action,int muse_action,ps1-medium,damp_muse_action,cutscene
+2a4,4,brun_bombs,int brun_bombs,ps1-medium,damp_brun_bombs,bombs; DampControl.bombs
+2a8,4,brun_bomb_timer,float brun_bomb_timer,ps1-shape,damp_brun_bomb_timer,bomb_delay; DampControl.bomb_delay
+2ac,4,debris_list,badguy *debris_list,ps1-shape,damp_debris_list,debris
+2b0,4,cheats_used,int cheats_used,ps1-shape,damp_cheats_used,used_codes
+2b4,4,alienhealth_timer,float alienhealth_timer,ps1-shape,damp_alienhealth_timer,health_bar_seconds
+2b8,4,alienhealth,alien_data *alienhealth,ps1-shape,damp_alienhealth,health_bar_object; health_bar_object_id
+2b8,4,alienhealth_id,int alienhealth_id,ours,,health_bar_object; health_bar_object_id
+2bc,4,death_timer,int death_timer,ps1-medium,damp_death_timer,delay
+2c0,20,teleport,struct,ps1-shape,damp_teleport,teleport
