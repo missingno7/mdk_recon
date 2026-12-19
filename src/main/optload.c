@@ -208,11 +208,11 @@ int key_repeat(int key, int pressed)
 
 extern Thumbnail save_preview;
 
-int key_character(int);
+
 
 void draw_picture(int, int, int, int, unsigned char *);
 
-void save_heading(int, char *);
+int save_heading(int, char *);
 int SAVE_LoadSavedGame(char *name);
 
 void optload_action(void)

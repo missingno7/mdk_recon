@@ -715,7 +715,7 @@ chunk *CHUNK_CreateSmoke(chunk *parent, Point3D *pos, float scale)
 
 extern void CHUNK_DestroyDebris(chunk *me);
 static BspNode *CHUNK_CheckMoveAndChangeArenas(chunk *me, Point3D *start, Point3D *end, Point3D *inter);
-extern int FAN_Check(arena_struct *arena, Point3D *pos, Point3D *vel, int checktype);
+#include "fan.h"
 extern void make_explosion(arena_struct *arena, Point3D *pos, float scale);
 
 int CHUNK_Process(chunk *me)
@@ -853,7 +853,7 @@ chunk *CHUNK_CreateWound(alien_data *al, Point3D *pos, int ref1, int ref2)
     BLIT(me)->state = 32767;
     BLIT(me)->age = 0;
     me->life = 2*BLIT(me)->frames - 1;
-    memcpy(me->mat, al->transform + 0x2c, sizeof(me->mat));
+    memcpy(me->mat, al->rmat, sizeof(me->mat));
     memset(me->dmat, 0, sizeof(me->dmat));
     me->mat[3] = pos->x;
     me->mat[7] = pos->y;

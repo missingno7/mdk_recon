@@ -68,8 +68,7 @@ void optsave_init(int simple)
                 arena = damp_loc.arenashow;
             }
             for (alien = arena->alive_alien; alien; alien = alien->next) {
-                /* Only the low word at alien offset 4 is the type. */
-                if ((unsigned short)alien->type == strike)
+                if (alien->atype == strike)
                     return;
             }
         }

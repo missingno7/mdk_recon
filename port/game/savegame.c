@@ -195,7 +195,7 @@ Plane3D floorPlane = { 0, 0, 1, 0 };
 FILE *saveFile = NULL;
 
 extern alien_data *get_free_alien(arena_struct *arena);
-extern Fan *FAN_GetNewFan(arena_struct *arena);
+#include "fan.h"
 extern void bullet_fix_enemy(Bullet *);
 extern void force_load_arena(arena_struct *), show_arena(arena_struct *);
 extern void zap_framerate(Timing *);

@@ -466,9 +466,9 @@ void stats_draw_heads(void)
     count = 0;
     for (head = stats.headlist; head; head = head->next) {
         struct matdef **old;
-        make_xform_deg_xyzs(MOTION(head).tilt, head->vpnz, MOTION(head).vpn, MOTION(head).scale,
-                            MOTION(head).pos.x, MOTION(head).pos.y, MOTION(head).pos.z, TRANSFORM(head).rmat);
-        matmult(VIEW.orth_mat[0], TRANSFORM(head).rmat, TRANSFORM(head).tform);
+        make_xform_deg_xyzs(head->tilt, head->vpnz, head->vpn, head->scale,
+                            head->pos.x, head->pos.y, head->pos.z, head->rmat);
+        matmult(VIEW.orth_mat[0], head->rmat, head->tform);
         old = materials.matdefindx;
         materials.matdefindx = head->model->matlkup;
         count++;
@@ -476,8 +476,8 @@ void stats_draw_heads(void)
             begin_scene();
             begin_batch(&main_batch);
         }
-        DRAW_objects(head->model->objlist, head->model->numobjs, TRANSFORM(head).tform, 0);
-        MOTION(head).vpn += g_timing.g_frame_dt * STATS_HEAD_SPIN_DEG;
+        DRAW_objects(head->model->objlist, head->model->numobjs, head->tform, 0);
+        head->vpn += g_timing.g_frame_dt * STATS_HEAD_SPIN_DEG;
         materials.matdefindx = old;
     }
     if (count) {
@@ -622,8 +622,8 @@ void draw_heads_item(int i, float posfrac, int skip, int speed)
                     newhead->next = stats.headlist;
                     stats.headlist = newhead;
                     newhead->model = &enemies[STATS_HEAD_MODEL_SLOT];
-                    MOTION(newhead).vpn = newhead->vpnz = MOTION(newhead).tilt = 0;
-                    MOTION(newhead).scale = STATS_HEAD_SCALE;
+                    newhead->vpn = newhead->vpnz = newhead->tilt = 0;
+                    newhead->scale = STATS_HEAD_SCALE;
                     if (stats.stats[i] >= stats.headsperline) {
                         line = 1;
                         non = stats.maxheads - stats.headsperline;
@@ -633,9 +633,9 @@ void draw_heads_item(int i, float posfrac, int skip, int speed)
                         non = stats.headsperline;
                         line = 0;
                     }
-                    MOTION(newhead).pos.x = 20.0 * (n + 1) / (non + 1) - 10.0;
-                    MOTION(newhead).pos.y = 8;
-                    MOTION(newhead).pos.z = -(line * 1.5 + 3.0);
+                    newhead->pos.x = 20.0 * (n + 1) / (non + 1) - 10.0;
+                    newhead->pos.y = 8;
+                    newhead->pos.z = -(line * 1.5 + 3.0);
                 }
                 stats.stats[i]++;
                 if (!skip) {

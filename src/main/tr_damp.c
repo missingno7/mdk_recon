@@ -571,7 +571,7 @@ Triangle *push_damp(float dx, float dy, float dz, float step, Point3D *radius, P
         end.y = trace.start.y + dy;
         end.z = trace.start.z + dz;
         for (alien = damp_loc.arena->alive_alien; alien; alien = alien->next) {
-            if (!ALIEN_KIND(alien).alive || !alien->hitpts || (alien->flags & 0x810) ||
+            if (!alien->alive || !alien->hitpts || (alien->flags & 0x810) ||
                 alien == damp_loc.controlalien)
                 continue;
             if (damp_loc.alienplat == alien)
@@ -581,13 +581,13 @@ Triangle *push_damp(float dx, float dy, float dz, float step, Point3D *radius, P
                 if (dz < 0)
                     sweep.min.z += dz;
             }
-            if (!hit_bbox_bbox(&sweep, ALIEN_BOX(alien)))
+            if (!hit_bbox_bbox(&sweep, &alien->bbox))
                 continue;
             part = alien->model->objlist;
             for (i = 0; i < alien->model->numobjs; i++, part++) {
                 if ((alien->flags & 0x100000) && (DISABLED_PARTS(alien) & (1u << i)))
                     continue;
-                if (HIDE_FLAGS(alien) & (1u << i))
+                if (alien->objhideflags & (1u << i))
                     continue;
                 if (!hit_bbox_bbox(&sweep, &part->tf_bbox))
                     continue;
@@ -657,14 +657,14 @@ void tmove_damp(void)
             if (damp_loc.draw_flags & CONTROL_BOARD) {
                 damp_loc.anim = 100;
                 damp_loc.animpri = 0;
-                MOTION(damp_loc.controlalien).vel.x = (damp_loc.forward*c + damp_loc.side*s) * 30 * 1.1;
-                MOTION(damp_loc.controlalien).vel.y = (damp_loc.forward*s - damp_loc.side*c) * 30 * 1.1;
-                MOTION(damp_loc.controlalien).vel.z = damp_loc.zvel;
-                MOTION(damp_loc.controlalien).ginertia = 64;
-                MOTION(damp_loc.controlalien).ainertia = 0;
-                MOTION(damp_loc.controlalien).pos.x = damp_loc.pos.x;
-                MOTION(damp_loc.controlalien).pos.y = damp_loc.pos.y;
-                MOTION(damp_loc.controlalien).pos.z = damp_loc.pos.z;
+                damp_loc.controlalien->vel.x = (damp_loc.forward*c + damp_loc.side*s) * 30 * 1.1;
+                damp_loc.controlalien->vel.y = (damp_loc.forward*s - damp_loc.side*c) * 30 * 1.1;
+                damp_loc.controlalien->vel.z = damp_loc.zvel;
+                damp_loc.controlalien->ginertia = 64;
+                damp_loc.controlalien->ainertia = 0;
+                damp_loc.controlalien->pos.x = damp_loc.pos.x;
+                damp_loc.controlalien->pos.y = damp_loc.pos.y;
+                damp_loc.controlalien->pos.z = damp_loc.pos.z;
                 damp_loc.falling = 1;
                 SOUND_StopOne(SOUND_Lookup("SKI"));
                 SOUND_StopOne(SOUND_Lookup("SKILAND"));
@@ -726,15 +726,15 @@ void tmove_damp(void)
         DAMP_PickupControls();
         if (damp_loc.alienplat && damp_loc.platlocked)
             damp_loc.aliencoll = damp_loc.alienplat;
-        if (damp_loc.aliencoll && ALIEN_KIND(damp_loc.aliencoll).alive &&
+        if (damp_loc.aliencoll && damp_loc.aliencoll->alive &&
             (damp_loc.aliencoll->flags & CONTROLLED) && !damp_loc.controlalien && !damp_loc.firing) {
             damp_loc.controlalien = damp_loc.aliencoll;
             if ((strmatch("XD", damp_loc.controlalien->model->ename) ||
                  strmatch("XD2", damp_loc.controlalien->model->ename)) && !damp_loc.firing && !damp_loc.falling) {
                 damp_loc.draw_flags = 0x10039;
                 damp_loc.controlalien->flags |= 0x80000;
-                damp_loc.targetvpn = MOTION(damp_loc.controlalien).vpn;
-                damp_loc.pos = MOTION(damp_loc.controlalien).pos;
+                damp_loc.targetvpn = damp_loc.controlalien->vpn;
+                damp_loc.pos = damp_loc.controlalien->pos;
                 next_damp_animpri = next_damp_anim = 0;
                 STOP_MOTION();
             } else if (strmatch("XSNOWB", damp_loc.controlalien->model->ename)) {
@@ -746,17 +746,17 @@ void tmove_damp(void)
                 }
                 damp_loc.controlalien->flags &= ~0x800100;
                 next_damp_animpri = next_damp_anim = 0;
-                damp_loc.targetvpn = MOTION(damp_loc.controlalien).vpn;
+                damp_loc.targetvpn = damp_loc.controlalien->vpn;
                 STOP_MOTION();
             } else if (strmatch("X_STRIKE", damp_loc.controlalien->model->ename) ||
                        strmatch("XE", damp_loc.controlalien->model->ename)) {
                 damp_loc.draw_flags = 0x40031;
-                damp_loc.vpn = MOTION(damp_loc.controlalien).vpn;
+                damp_loc.vpn = damp_loc.controlalien->vpn;
                 next_damp_anim = 0;
                 next_damp_animpri = 0;
                 eventState = 1;
                 view_reset = 0;
-                damp_loc.pos = MOTION(damp_loc.controlalien).pos;
+                damp_loc.pos = damp_loc.controlalien->pos;
                 eventPosition.x = eventPosition.y = 0;
                 damp_loc.view_active = 0;
                 eventPosition.z = 50;
@@ -879,9 +879,9 @@ void tmove_damp(void)
         damp_loc.animpri = next_damp_animpri;
     }
     if (damp_loc.alienplat && damp_loc.platlocked) {
-        damp_loc.pos.x = MOTION(damp_loc.alienplat).pos.x;
-        damp_loc.pos.y = MOTION(damp_loc.alienplat).pos.y;
-        floor_z = MOTION(damp_loc.alienplat).pos.z + damp_loc.collis.platlockheight;
+        damp_loc.pos.x = damp_loc.alienplat->pos.x;
+        damp_loc.pos.y = damp_loc.alienplat->pos.y;
+        floor_z = damp_loc.alienplat->pos.z + damp_loc.collis.platlockheight;
         if (damp_loc.pos.z < floor_z)
             damp_loc.pos.z = floor_z;
     }
@@ -1093,10 +1093,10 @@ void DAMP_HandleSniperLockManual(void)
         return;
     limit = 999;
     if (damp_loc.enemylock) {
-        height = ALIEN_BOX(damp_loc.lockalien)->max.z - ALIEN_BOX(damp_loc.lockalien)->min.z;
+        height = damp_loc.lockalien->bbox.max.z - damp_loc.lockalien->bbox.min.z;
         if (height < 10)
             height = 10;
-        damp_loc.lock_scale = DISTANCE(&damp_loc.pos, &MOTION(damp_loc.lockalien).pos);
+        damp_loc.lock_scale = DISTANCE(&damp_loc.pos, &damp_loc.lockalien->pos);
         damp_loc.lock_scale = height * 1.5 / damp_loc.lock_scale;
         limit = damp_loc.lock_scale * .25;
     }
@@ -2208,9 +2208,9 @@ void DAMP_ControlAlertDroid(void)
     if (!(axes & 8))
         DAMP_LoseInertia2(&damp_loc.turn, .4125f, 1.6f, 4);
     if (damp_loc.forward != 0.0 || damp_loc.turn != 0.0)
-        TRANSFORM(damp_loc.controlalien).framespd = 30;
+        damp_loc.controlalien->framespd = 30;
     else
-        TRANSFORM(damp_loc.controlalien).framespd = 0;
+        damp_loc.controlalien->framespd = 0;
 
     delta.x = delta.y = delta.z = 0;
     if (damp_loc.standface)
@@ -2242,8 +2242,8 @@ void DAMP_ControlAlertDroid(void)
         damp_loc.alerting = 0;
         damp_loc.controlalien->flags &= ~1;
     }
-    MOTION(damp_loc.controlalien).vpn = damp_loc.targetvpn;
-    MOTION(damp_loc.controlalien).pos = damp_loc.pos;
+    damp_loc.controlalien->vpn = damp_loc.targetvpn;
+    damp_loc.controlalien->pos = damp_loc.pos;
     next_damp_animpri = next_damp_anim = 0;
     damp_loc.vpn = TurnToAngle(damp_loc.targetvpn, damp_loc.vpn, SECONDS * 360.0);
 }
@@ -2618,8 +2618,8 @@ void DAMP_ControlBomber(void)
 {
     int axes = 0;
 
-    damp_loc.vpn = MOTION(damp_loc.controlalien).vpn;
-    damp_loc.pos = MOTION(damp_loc.controlalien).pos;
+    damp_loc.vpn = damp_loc.controlalien->vpn;
+    damp_loc.pos = damp_loc.controlalien->pos;
     eventPosition.z -= SECONDS * 25.0;
     if (eventPosition.z < 0.0) {
         damp_loc.controlalien->flags |= 16;
@@ -2662,7 +2662,7 @@ void DAMP_ControlBomber(void)
                 ray.y = VIEW.norm_mat[1][0] * x + VIEW.norm_mat[1][1] * y;
                 ray.z = -600.f / VIEW.width;
                 if (BULLET_TraceTarget(&damp_loc.pos, &ray, 1000, &target, NULL, NULL, 3, 48, 0))
-                    time = sqrt((origin.z - target.z) * 2.0 / MOTION(damp_loc.controlalien).ginertia);
+                    time = sqrt((origin.z - target.z) * 2.0 / damp_loc.controlalien->ginertia);
                 else
                     time = 2.5f;
                 ray.x = (target.x - origin.x) * (1.f / time);
@@ -2675,18 +2675,18 @@ void DAMP_ControlBomber(void)
 
                     bomb = gen_alien(damp_loc.arena, origin.x, origin.y, origin.z, 1, enemy, NULL, 0);
                     bomb->pickup.ticks = 900;
-                    MOTION(bomb).scale = 1;
+                    bomb->scale = 1;
                     bomb->pickup.kind = 129;
-                    MOTION(bomb).ainertia = 0;
+                    bomb->ainertia = 0;
                     bomb->flags |= 0x818a6;
-                    MOTION(bomb).vel = ray;
-                    MOTION(bomb).vpn = damp_loc.vpn;
+                    bomb->vel = ray;
+                    bomb->vpn = damp_loc.vpn;
                     setup_alien_draw(bomb);
                     bomb->ambname = bomb_sound_name;
                     sample = SOUND_Lookup(bomb_sound_name);
                     if (sample)
                         bomb->ambient = SOUND_Start3DDup(&bomb->ambient, sample, 0x2000e,
-                                                     &MOTION(bomb).pos, &MOTION(bomb).pos,
+                                                     &bomb->pos, &bomb->pos,
                                                      NULL, 32767, 1, 50);
                 }
             }

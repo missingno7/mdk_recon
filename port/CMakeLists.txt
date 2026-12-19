@@ -269,6 +269,30 @@ if(MDK_BUILD_TESTS)
                 WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}/play"
                 ENVIRONMENT "SDL_VIDEODRIVER=dummy;SDL_AUDIODRIVER=dummy;mdk_cfg=MDK.CFG")
 
+            set(MDK_SOAK_FRAMES 0 CACHE STRING "Active traversal frames per level (3000..100000, 0 disables)")
+            if(NOT MDK_SOAK_FRAMES STREQUAL "0")
+                if(NOT MDK_SOAK_FRAMES MATCHES "^[0-9]+$" OR MDK_SOAK_FRAMES LESS 3000 OR MDK_SOAK_FRAMES GREATER 100000)
+                    message(FATAL_ERROR "Use MDK_SOAK_FRAMES=0 or 3000..100000 for full input coverage")
+                endif()
+                set(MDK_SOAK_DIR "${CMAKE_CURRENT_BINARY_DIR}/soak" CACHE PATH "Disposable soak output")
+                add_executable(test_soak tests/test_soak.c)
+                target_link_libraries(test_soak PRIVATE mdk-game mdk-platform mdk-game)
+                if(WIN32)
+                    add_custom_command(TARGET test_soak POST_BUILD
+                        COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_FILE:SDL3::SDL3-shared> $<TARGET_FILE_DIR:test_soak>)
+                endif()
+                file(MAKE_DIRECTORY "${MDK_SOAK_DIR}/shots")
+                foreach(level RANGE 1 6)
+                    set(work "${MDK_SOAK_DIR}/user/level${level}")
+                    file(MAKE_DIRECTORY "${work}/SAVES")
+                    add_test(NAME soak_${level} COMMAND test_soak "${MDK_GAME_DATA}" ${level}
+                        "${MDK_SOAK_FRAMES}" "${MDK_SOAK_DIR}/shots")
+                    set_tests_properties(soak_${level} PROPERTIES TIMEOUT 300 LABELS soak
+                        WORKING_DIRECTORY "${work}"
+                        ENVIRONMENT "SDL_VIDEODRIVER=dummy;SDL_AUDIODRIVER=dummy;mdk_cfg=MDK.CFG;MDK_USER_DIR=${MDK_SOAK_DIR}/user")
+                endforeach()
+            endif()
+
             # Run the original intro and check that control reaches the front menu.
             add_test(NAME program_headless COMMAND "${CMAKE_COMMAND}"
                 "-DAPP=$<TARGET_FILE:mdk>" "-DDATA=${MDK_GAME_DATA}"

@@ -1,11 +1,11 @@
-/* Inferred path main/fan.c from the TU map. No retail source path in this range. */
-/* PC layout inferred from the loads and stores, names from FAN.CPP. */
+/* A conveyor uses the box corners for direction and texture scroll rates. */
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 #include "chunks.h"
+#include "fan.h"
 
 /* Fan.script holds the name in this module. The remaining fields start at +12. */
 #pragma pack(1)
@@ -26,7 +26,6 @@ typedef char FanSizeCheck[(sizeof(void *) != 4 || (sizeof(FanState) == sizeof(((
 extern void DrawAxisBox(Point3D *a, Point3D *b);
 extern chunk *CHUNK_GetNewChunk(chunk *parent, int priority);
 extern void CHUNK_Setup(chunk *, Point3D *, float, unsigned char, signed char);
-int FAN_CheckFan(Fan *, Point3D *, Point3D *, int);
 #include "fields.h"
 
 enum { CONVEYOR = -1, FAN_HOTSPOT = 7 };

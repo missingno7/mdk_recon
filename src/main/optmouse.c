@@ -2,10 +2,6 @@
 #include <string.h>
 #include "menu.h"
 
-/* Mac spellings with the established PC linkage names. */
-#define click_a cycle_mouse_axis
-
-
 static int mouse_row, mouse_buttons;
 
 #include "mouse.h"
@@ -91,7 +87,7 @@ void open_mouse(void)
 }
 
 /* 0042a110 */
-void click_a(int row, int direction)
+void cycle_mouse_axis(int row, int direction)
 {
     int axis = row - 4;
     char *p = config.mousewaxesmap;
@@ -179,7 +175,7 @@ void optmouse_action(void)
             break;
         }
         if (mouse_row >= 4 && mouse_row < mouse_axes + 4)
-            click_a(mouse_row, -1);
+            cycle_mouse_axis(mouse_row, -1);
         if (mouse_row >= mouse_axes + 4 && mouse_row <= mouse_axes + 19) {
             if (--mouse_column < 0) mouse_column = mouse_buttons - 1;
         }
@@ -196,7 +192,7 @@ void optmouse_action(void)
             break;
         }
         if (mouse_row >= 4 && mouse_row < mouse_axes + 4)
-            click_a(mouse_row, 1);
+            cycle_mouse_axis(mouse_row, 1);
         if (mouse_row >= mouse_axes + 4 && mouse_row <= mouse_axes + 19) {
             if (++mouse_column >= mouse_buttons) mouse_column = 0;
         }
@@ -218,7 +214,7 @@ void optmouse_action(void)
             return;
         }
         if (mouse_row >= 4 && mouse_row < mouse_axes + 4)
-            click_a(mouse_row, 1);
+            cycle_mouse_axis(mouse_row, 1);
         if (mouse_row >= mouse_axes + 4 && mouse_row <= mouse_axes + 19) {
             toggle_mouse_button(mouse_row - (mouse_axes + 4), mouse_column);
         }

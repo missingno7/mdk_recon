@@ -54,8 +54,8 @@ void find_hit(Point3D *p1, Point3D *p2, alien_data *alien, int *aobjindx, int *a
     Object *object;
     Point3D tp1, tp2, tp3;
     badguy *enemy = alien->model;
-    float *in_rmat = TRANSFORM(alien).rmat;
-    float scale = 1.0 / (MOTION(alien).scale * MOTION(alien).scale);
+    float *in_rmat = alien->rmat;
+    float scale = 1.0 / (alien->scale * alien->scale);
 
     TO_LOCAL(p1,tp1);
     TO_LOCAL(p2,tp2);
@@ -63,7 +63,7 @@ void find_hit(Point3D *p1, Point3D *p2, alien_data *alien, int *aobjindx, int *a
     for (no = 0; no < enemy->numobjs; no++) {
         object = &enemy->objlist[no];
         /* The original signed part mask can reach bit 31 on the PC. */
-        if (HIDE_FLAGS(alien) & (1 << no)) continue;
+        if (alien->objhideflags & (1 << no)) continue;
         verts = object->verts;
         for (nt = 0; nt < object->ntris; nt++) {
             if (find_hit2(&tp1, &tp2, &object->tris[nt])) {

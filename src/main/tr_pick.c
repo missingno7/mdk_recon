@@ -86,11 +86,11 @@ void DAMP_HandlePickups(void)
 
     for (alien = damp_loc.arena->alive_alien; alien; alien = nalien) {
         nalien = alien->next;
-        if (!ALIEN_KIND(alien).alive || !(alien->flags & 0x200000) || (alien->flags & 0x40010))
+        if (!alien->alive || !(alien->flags & 0x200000) || (alien->flags & 0x40010))
             continue;
 
         enemy = alien->model;
-        bbox = CONTACT(alien).bbox;
+        bbox = alien->bbox;
         bbox.min.x--;
         bbox.max.x++;
         bbox.min.y--;
@@ -114,7 +114,7 @@ void DAMP_HandlePickups(void)
                     GiveDampPowerup(count);
                     alien->flags |= PICKUP_COLLECTED_FLAGS;
                     alien->pickup.ticks = 30;
-                    MOTION(alien).origin = MOTION(alien).pos;
+                    alien->origin = alien->pos;
                     if (alien->pickup.chute) {
                         destroy_alien_quiet(alien->pickup.chute);
                         alien->pickup.chute = 0;
@@ -138,7 +138,7 @@ void DAMP_HandlePickups(void)
                             player.pickups[loc].number += pickupnumbers[BOMB - 1];
                     } else player.bullets[0] += pickupnumbers[GATT - 1];
                     GenerateMessage(enemy->ename, 1, 2.0f);
-                    MOTION(alien).origin = MOTION(alien).pos;
+                    alien->origin = alien->pos;
                     alien->flags |= PICKUP_COLLECTED_FLAGS;
                     alien->pickup.ticks = 30;
                     if (alien->pickup.chute) {
@@ -158,7 +158,7 @@ void DAMP_HandlePickups(void)
         }
         GenerateMessage(enemy->ename, 1, 2.0f);
         player.pickupsvisible = PICKUP_TIME;
-        MOTION(alien).origin = MOTION(alien).pos;
+        alien->origin = alien->pos;
         alien->flags |= PICKUP_COLLECTED_FLAGS;
         alien->pickup.ticks = 30;
         if (alien->pickup.chute) {
@@ -169,8 +169,8 @@ void DAMP_HandlePickups(void)
         pkup = &player.pickups[loc];
         if (type != GATT || loc == 0) player.activepickup = loc;
         pkup->altype = 0;
-        pkup->xpos = (SCREEN_BOUNDS(alien).minsx + SCREEN_BOUNDS(alien).maxsx) / 2;
-        pkup->ypos = (SCREEN_BOUNDS(alien).minsy + SCREEN_BOUNDS(alien).maxsy) / 2;
+        pkup->xpos = (alien->minsx + alien->maxsx) / 2;
+        pkup->ypos = (alien->minsy + alien->maxsy) / 2;
         /* Fly from the object centre to the inventory slot. */
         slot_x = SLOT_X(loc);
         pkup->ixpos = slot_x;
@@ -316,32 +316,32 @@ void activate_pickup(void)
     }
     alien->model = make_enemy_clone(&enemies[en]);
     if (!alien->model) alien->model = enemies;
-    ALIEN_KIND(alien).atype = en;
-    MOTION(alien).pos.x = MOTION(alien).origin.x = damp_loc.pos.x;
-    MOTION(alien).pos.y = MOTION(alien).origin.y = damp_loc.pos.y;
-    MOTION(alien).pos.z = MOTION(alien).origin.z = damp_loc.pos.z + 4.0;
-    CONTACT(alien).lastpos = MOTION(alien).pos;
+    alien->atype = en;
+    alien->pos.x = alien->origin.x = damp_loc.pos.x;
+    alien->pos.y = alien->origin.y = damp_loc.pos.y;
+    alien->pos.z = alien->origin.z = damp_loc.pos.z + 4.0;
+    alien->lastpos = alien->pos;
     alien->arena = damp_loc.arena;
     setup_alien_defaults(alien);
     alien->pickup.ticks = 150;
-    MOTION(alien).ainertia = 0;
-    MOTION(alien).scale = 0.1f;
+    alien->ainertia = 0;
+    alien->scale = 0.1f;
     alien->flags |= 0x818a6;
     alien->pickup.kind = me->type;
     sincosd(damp_loc.vpn, &sinta, &costa);
-    MOTION(alien).vpn = damp_loc.vpn;
-    MOTION(alien).vel.x = costa * 25.0;
-    MOTION(alien).vel.y = sinta * 25.0;
-    if (damp_loc.anim != 701) MOTION(alien).vel.z = 15;
-    else MOTION(alien).vel.z = 0;
+    alien->vpn = damp_loc.vpn;
+    alien->vel.x = costa * 25.0;
+    alien->vel.y = sinta * 25.0;
+    if (damp_loc.anim != 701) alien->vel.z = 15;
+    else alien->vel.z = 0;
     if (me->type == BOMB) {
-        MOTION(alien).vel.x *= 3.0;
-        MOTION(alien).vel.y *= 3.0;
+        alien->vel.x *= 3.0;
+        alien->vel.y *= 3.0;
     } else if (me->type == DUMMY) {
-        TRANSFORM(alien).framespd = 0;
-        ANIM_PAUSE(alien) = -1;
-        TRANSFORM(alien).iframeno = -1;
-        TRANSFORM(alien).frameno = 0;
+        alien->framespd = 0;
+        alien->animpause = -1;
+        alien->iframeno = -1;
+        alien->frameno = 0;
         alien->anim = holodamp_inflate_anim;
     } else if (me->type == SEAL) alien->pickup.ticks = 750;
     else if (me->type == SBONE) alien->pickup.ticks = 750;
@@ -517,12 +517,12 @@ static void CreateCowDrop(void)
     bestalien = 0;
     bestrating = 999999;
     for (alien = damp_loc.arena->alive_alien; alien; alien = alien->next) {
-        if (!ALIEN_KIND(alien).alive || (alien->flags & 0x30) || alien->hitpts >= 65000)
+        if (!alien->alive || (alien->flags & 0x30) || alien->hitpts >= 65000)
             continue;
-        dist = DISTANCE(&MOTION(alien).pos, &damp_loc.pos);
+        dist = DISTANCE(&alien->pos, &damp_loc.pos);
         if (dist > 600) continue;
-        ang = damp_loc.vpn - atand2pos(MOTION(alien).pos.y - damp_loc.pos.y,
-                                       MOTION(alien).pos.x - damp_loc.pos.x);
+        ang = damp_loc.vpn - atand2pos(alien->pos.y - damp_loc.pos.y,
+                                       alien->pos.x - damp_loc.pos.x);
         if (ang >= 360)
             ang = ang - 360.0 * (int)(ang * (1.0f / 360));
         else if (ang < 0)
@@ -534,16 +534,16 @@ static void CreateCowDrop(void)
         if (rating > bestrating) continue;
 
         /* Check overhead clearance and reject an already targeted alien. */
-        pos1 = MOTION(alien).pos;
+        pos1 = alien->pos;
         pos1.z += 5;
         pos2 = pos1;
         pos2.z += 100;
         if (intersect_bsp(&pos1, &pos2, alien->arena->nodes, alien->arena->tris,
                           alien->arena->verts, &hitpos)) continue;
         for (subalien = damp_loc.arena->alive_alien; subalien; subalien = subalien->next) {
-            if (!ALIEN_KIND(subalien).alive) continue;
+            if (!subalien->alive) continue;
             if (!(subalien->flags & 0x40000000)) continue;
-            if (subalien->cow.target == &MOTION(alien).pos) break;
+            if (subalien->cow.target == &alien->pos) break;
         }
         if (subalien) continue;
         bestrating = rating;
@@ -551,7 +551,7 @@ static void CreateCowDrop(void)
     }
     /* With no eligible target the drop follows the player. */
     if (!bestalien) pos1 = damp_loc.pos;
-    else pos1 = MOTION(bestalien).pos;
+    else pos1 = bestalien->pos;
     pos1.z += 100;
     SOUND_SpotEffectOne(traverse_sounds.cow_sound, 1);
     en = find_named_enemy("SW_HCOW");
@@ -559,8 +559,8 @@ static void CreateCowDrop(void)
     alien = gen_alien(damp_loc.arena, pos1.x, pos1.y, pos1.z, 0, en, 0, 0);
     alien->flags = 0x40000806;
     alien->hitpts = 65000;
-    MOTION(alien).vel.z = -MOTION(alien).ginertia;
+    alien->vel.z = -alien->ginertia;
     if (!bestalien) alien->cow.target = &damp_loc.pos;
-    else alien->cow.target = &MOTION(bestalien).pos;
+    else alien->cow.target = &bestalien->pos;
     alien->cow.delay = 0.5f;
 }

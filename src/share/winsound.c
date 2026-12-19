@@ -1,4 +1,3 @@
-/* Inferred path: share/winsound.c. */
 #include "mdk.h"
 #include "3d_snd2.h"
 #include "window.h"
@@ -7,12 +6,6 @@
 
 #define E_INVALIDARG 0x80070057UL
 #define DSERR_ALLOCATED 0x8878000aUL
-
-/* Mac spellings with the established PC linkage names. */
-#define SndUnInitialize SndExit
-#define SndSetVolume SndVolume
-#define SndSetRate SndFrequency
-#define SndUnLoad SndFree
 
 /* These are the DirectSound PCM format, buffer descriptor and vtable views. Status PLAYING and play
  * LOOPING are separate flag words. */
@@ -234,7 +227,7 @@ int SndInitAlternate(void)
     return SoundInit(1);
 }
 
-void SndUnInitialize(void)
+void SndExit(void)
 {
     if (direct_sound_ready) {
         direct_sound->vt->Release(direct_sound);
@@ -242,7 +235,7 @@ void SndUnInitialize(void)
     }
 }
 
-void SndSetVolume(void *handle, int volume)
+void SndVolume(void *handle, int volume)
 {
     if (direct_sound_ready) {
         BufferSlot *slot = handle;
@@ -252,7 +245,7 @@ void SndSetVolume(void *handle, int volume)
     }
 }
 
-void SndSetRate(void *handle, int rate)
+void SndFrequency(void *handle, int rate)
 {
     BufferSlot *slot = handle;
     if (direct_sound_ready && slot->buffer)
@@ -419,7 +412,7 @@ void *SndLoad(void *samples, int bytes, int bits, int channels, int rate, int al
     return slot;
 }
 
-void SndUnLoad(void *handle)
+void SndFree(void *handle)
 {
     BufferSlot *slot = handle;
     if (direct_sound_ready) {

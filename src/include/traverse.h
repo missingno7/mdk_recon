@@ -52,55 +52,30 @@ struct alien_data {
     union { int type; struct { unsigned short atype; byte alive, target_kind; }; };
     int hitpts;
     badguy *model;
-    union {
-        byte motion[0x50];
-        struct {
-            Point3D pos, origin, vel;
-            float speed, maxspeed, accel, decel, ainertia, ginertia;
-            float vpn, last_vpn, tilt, scale, flooroff;
-        };
-    };
+    Point3D pos, origin, vel;
+    float speed, maxspeed, accel, decel, ainertia, ginertia;
+    float vpn, last_vpn, tilt, scale, flooroff;
     arena_struct *arena;
-    union {
-        byte bounds[24];
-        struct {
-            int minsx, minsy, maxsx, maxsy;
-            float minz, maxz;
-        };
-    };
-    union {
-        float tform[12];
-        struct {
-            int saveId;
-            byte transform[0xac - 0x80];
-            float rmat[12];
-            float frameno, framespd;
-            short iframeno, pathpause;
-            float pathspd;
-        };
-    };
+    int minsx, minsy, maxsx, maxsy;
+    float minz, maxz;
+    /* Saving borrows the first word of the transform for the actor ID. */
+    union { float tform[12]; int saveId; };
+    float rmat[12];
+    float frameno, framespd;
+    short iframeno, pathpause;
+    float pathspd;
     struct PathData *path;
-    union {
-        byte pathState[24];
-        struct {
-            float pathidx;
-            Point3D pathoff;
-            float pathangle, pathleftoff;
-        };
-    };
+    float pathidx;
+    Point3D pathoff;
+    float pathangle, pathleftoff;
     union { byte *cmdptr; int trail_length; };
     byte *ordercmdptr, *death_command;
     struct AlienAnim *anim;
-    union {
-        byte commandState[32];
-        struct {
-            short animpause;
-            byte rank, report_rank;
-            union { short timeout, stream_frame; };
-            byte action, cmdopt;
-            Point3D homein, homein2;
-        };
-    };
+    short animpause;
+    byte rank, report_rank;
+    union { short timeout, stream_frame; };
+    byte action, cmdopt;
+    Point3D homein, homein2;
     union { alien_data *commander; int commander_id; };
     float vpnz;
     char *soundno;
@@ -110,50 +85,39 @@ struct alien_data {
     struct s3d *ambient;
     char *ambname;
     chunk *wounds[8];
-    union {
-        byte collision[0xb0];
-        struct {
-            Point3D lastpos, moved;
-            BoundBox bbox;
-            Point3D refs[8];
-            Point3D contact;
-            signed char lost_part, hitType, hitPart;
-            byte hitFlags;
-            int hitCount;
-            float hitAngle, hitPitch;
-            float pausetime;
-        };
-    };
+    Point3D lastpos, moved;
+    BoundBox bbox;
+    Point3D refs[8];
+    Point3D contact;
+    signed char lost_part, hitType, hitPart;
+    byte hitFlags;
+    int hitCount;
+    float hitAngle, hitPitch;
+    float pausetime;
     byte *pauseloc;
-    byte vars[0x24c - 0x234];
+    byte vars[24];
     void *gosubsr[4], *gosubsl[4];
-    byte timers[10], gluePart, glueRef;
+    short timers[5];
+    byte gluePart, glueRef;
     union { alien_data *gluealien; int gluealien_id; };
     union {
-        /* Script scratch overlays these limits with stuckcnt, stuckdcnt and stuckdiff from the PS1
-         * actor. */
         byte limits[52];
         struct {
             BoundBox limitbox;
             Point3D push;
-            byte movement[2];
+            byte stuckcnt, stuckdcnt;
             unsigned short max_hp;
-            byte moreLimits[12];
+            Point3D stuckdiff;
         };
     };
     void *standface, *standplane;
     union { alien_data *buddy; int buddy_id; };
     arena_struct *newarena;
-    union {
-        byte lines[0x42];
-        struct {
-            float touchscale, hitrange;
-            unsigned long objhideflags;
-            byte lineState[4];
-            byte linecolour, lineflags;
-            Point3D line[2][2];
-        };
-    };
+    float touchscale, hitrange;
+    unsigned long objhideflags;
+    unsigned detached_parts;
+    byte linecolour, lineflags;
+    Point3D line[2][2];
     union {
         struct { void *context;
                  union { void *script; int idindex; };

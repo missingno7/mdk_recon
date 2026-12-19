@@ -1,5 +1,4 @@
-/* Sample keyboard, mouse and joystick each frame. Demo playback suppresses mouse and joystick sampling.
- * Where available, the names follow the PC callers. */
+/* Demos keep keyboard updates but clear live mouse and joystick input. */
 #include <ctype.h>
 #include <string.h>
 #include "config.h"
@@ -14,17 +13,13 @@ KeyInfo keys;
 MouseStruct mouse;
 KeyInput keyinput;
 
-/* Mac spellings with the established PC linkage names. */
-#define joy_set_axlist update_joystick
-
-
 void joystick_caps(int *, int *);
 void init_keys(void);
 void update_keys(void);
 void sample_mouse(int *buttons, int *dx, int *dy, int *dz);
 void sample_joystick(int mask, float *axes, int *buttons);
 
-void joy_set_axlist(void)
+void update_joystick(void)
 {
     int buttons, axes, i;
     char *map;
@@ -48,7 +43,7 @@ void input_init(void)
     mouse.pointer_y = 180;
     memset(live_joystick.axis, 0, sizeof(live_joystick.axis));
     live_joystick.buttons = 0;
-    joy_set_axlist();
+    update_joystick();
 }
 
 void mouse_key_read(void)

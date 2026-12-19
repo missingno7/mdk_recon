@@ -181,19 +181,8 @@ void xget_inter(float v1, Point3D *p1, Point3D *p2, Plane3D *pln, Point3D *ipt)
     (dst).x = ((a).x + (b).x) * 0.5; \
     (dst).y = ((a).y + (b).y) * 0.5; \
     (dst).z = ((a).z + (b).z) * 0.5
-#define HALF_EXTENT(dst, bounds) \
-    (dst).x = ((bounds).max.x - (bounds).min.x) * 0.5; \
-    (dst).y = ((bounds).max.y - (bounds).min.y) * 0.5; \
-    (dst).z = ((bounds).max.z - (bounds).min.z) * 0.5
 #define SQUARE(x) ((x) * (x))
 #define LENGTH_SQUARED(p) (SQUARE((p).x) + SQUARE((p).y) + SQUARE((p).z))
-#define EXTEND_BOUNDS(dst, src) \
-    if ((dst).min.x > (src).min.x) (dst).min.x = (src).min.x; \
-    if ((dst).max.x < (src).max.x) (dst).max.x = (src).max.x; \
-    if ((dst).min.y > (src).min.y) (dst).min.y = (src).min.y; \
-    if ((dst).max.y < (src).max.y) (dst).max.y = (src).max.y; \
-    if ((dst).min.z > (src).min.z) (dst).min.z = (src).min.z; \
-    if ((dst).max.z < (src).max.z) (dst).max.z = (src).max.z
 
 void BSP_PlaceObjects(BspNode *in_dnodelist, int in_nobjs, BspObject *in_objlist)
 {
@@ -250,10 +239,10 @@ line_rear:
                 continue;
 line_front_leaf:
                 BSP_PutObjectAtNode(obj, &node->front, nodeid);
-                goto next_obj;
+                break;
 line_rear_leaf:
                 BSP_PutObjectAtNode(obj, &node->rear, nodeid);
-                goto next_obj;
+                break;
 longer_second:
                 if (second >= 0.0) goto line_front;
                 goto line_rear;
@@ -413,7 +402,6 @@ negative:
                 }
             }
         }
-next_obj: ;
     }
 }
 

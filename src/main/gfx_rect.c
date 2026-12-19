@@ -1,10 +1,6 @@
-/* Inferred path: main/gfx_rect.c. */
 #include "loading.h"
 #include "palette.h"
 #include "video.h"
-/* Mac spellings with the established PC linkage names. */
-#define gf_copyrect draw_picture
-
 void gf_rect(int color, int left, int top, int right, int bottom)
 {
 #ifdef MDK_NATIVE
@@ -59,7 +55,7 @@ void draw_disabled_box(unsigned char *luts, int x, int y, int width, int height)
 #endif
 }
 
-void gf_copyrect(int x, int y, int width, int height, byte *picture)
+void draw_picture(int x, int y, int width, int height, byte *picture)
 {
 #ifdef MDK_NATIVE
     if (native2d_picture(x, y, width, height, picture)) return;

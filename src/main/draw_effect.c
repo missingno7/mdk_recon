@@ -1,19 +1,10 @@
-/* Inferred path main/draw_effect.c from the PC function group. */
-#include "xform3d.h"
-
-enum {
-    CLIP_Y_MAX = 1, CLIP_Y_MIN = 2, CLIP_RIGHT = 4,
-    CLIP_LEFT = 8, CLIP_NEAR = 16
-};
-
-void xform_pt3D2D(Point3D2D *);
-void d3d_submit_line(Point3D2D *, Point3D2D *, int, int);
+#include "draw_tri.h"
 
 /* Clips a coloured line at the near plane and the four screen edges and draws it. */
 void draw_effect(Point3D2D *a, Point3D2D *b, int color_a, int color_b)
 {
     float fraction;
-    struct { /* Keep the two clipped points in this order to preserve the original stack layout. */
+    struct {
         Point3D2D second, first;
     } clipped;
     Point3D2D *saved;

@@ -1,9 +1,9 @@
-/* Inferred path main/tr_alcmd.c from PC diagnostics and the command function group.
- * The script decoding and state macros are reconstructed from repeated PC code. */
+/* Alien script interpreter. PUSH_STATE saves both the return address and the current command,
+ * then starts the new state with a fresh timer. Stack errors stop the script. */
 #include <stdio.h>
 #include <string.h>
 #include <math.h>
-#include "alien_views.h"
+#include "fan.h"
 #include "overlay.h"
 #include "namedfile.h"
 #include "materials.h"
@@ -91,7 +91,7 @@ void give_order2(alien_data *a, int cmd, CmdParms *p, int *count, alien_data *su
         sub->pauseloc = sub->cmdptr;
         sub->commander = a;
         SCRIPT(sub).depth = 0;
-        TIMERS(sub)[SCRIPT(sub).depth] = 0;
+        sub->timers[SCRIPT(sub).depth] = 0;
         sub->ordercmdptr = p->dptr;
         break;
     case 252:
@@ -104,7 +104,7 @@ void give_order2(alien_data *a, int cmd, CmdParms *p, int *count, alien_data *su
             sub->cmdptr = p->dptr;
             sub->pauseloc = sub->cmdptr;
             sub->commander = a;
-            TIMERS(sub)[SCRIPT(sub).depth] = 0;
+            sub->timers[SCRIPT(sub).depth] = 0;
         }
         break;
     case 1:
@@ -203,11 +203,11 @@ void anim_resolve(byte **ref)
 
 /* 00440bc8..0045a184: alien command interpreter, candidate reconstruction. */
 void special_130(alien_data *);
-extern float dampyvpn;
-extern Point3D dampyloc;
+extern float target_yaw;
+extern Point3D target_position;
 extern alien_data *alternate_target;
 
-#define STOP_SCRIPT(a) { (a)->cmdptr = 0; SCRIPT(a).depth = 0; TIMERS(a)[SCRIPT(a).depth] = 0; return; }
+#define STOP_SCRIPT(a) { (a)->cmdptr = 0; SCRIPT(a).depth = 0; (a)->timers[SCRIPT(a).depth] = 0; return; }
 #define READ_VALUE(dest) \
     vtype = *xcmdptr++; \
     if (vtype == 3) READ_SCALAR(dest) \
@@ -247,7 +247,7 @@ int opcompare(int type, float a, float b, float c);
 #define ENTER_STATE(dest) { \
     alien->cmdptr = (dest); \
     xcmdptr = alien->cmdptr; \
-    TIMERS(alien)[SCRIPT(alien).depth] = 0; \
+    alien->timers[SCRIPT(alien).depth] = 0; \
 }
 #define PUSH_STATE(dest) { \
     if (SCRIPT(alien).depth >= GOSUB_LIMIT) STATE_ERROR() \
@@ -384,30 +384,26 @@ s3d *SOUND_Start3DOne(s3d **ownersptr, ssam *samp, int flags, Point3D *pos, Poin
 }
 #define TIMER_STATE() { \
     GET_STATE() \
-    if ((unsigned short)TIMERS(alien)[SCRIPT(alien).depth] >= fval * 30.0f) { /* Timer wraps at 16 bits. */ \
-        TIMERS(alien)[SCRIPT(alien).depth] = 0; \
+    if ((unsigned short)alien->timers[SCRIPT(alien).depth] >= fval * 30.0f) { /* Timer wraps at 16 bits. */ \
+        alien->timers[SCRIPT(alien).depth] = 0; \
         SET_STATE() \
     } else { \
-        TIMERS(alien)[SCRIPT(alien).depth] += g_timing.ticks; \
+        alien->timers[SCRIPT(alien).depth] += g_timing.ticks; \
         ELSE_STATE() \
     } \
 }
 
 void show_arenaname(char *name);
 void load_arenaname(char *name);
-void FAN_Deactivate(char *name, arena_struct *arena);
-void FAN_DeactivateConveyor(char *name, arena_struct *arena);
-void FAN_AffectsDamp(arena_struct *arena, char *name, int yesno);
-void FAN_SetStrength(char *name, arena_struct *arena, float strength, float time);
-void FAN_SetConveyorSpeed(char *name, arena_struct *arena, float speed, float time);
-void FAN_Activate(int id, char *name, arena_struct *arena, int direction, int fadetype, float strength);
 void SOUND_StopDup(s3d *snd);
 
 void destroy_alien_quiet(alien_data *alien);
 void bounce_alien(alien_data *a);
+
 void DAMP_ShakeScreen(float amount);
 void hurt_kurt(int, float);
 void sniper_forceout(void);
+
 void bsp_setcolour(int, short, arena_struct *);
 void bsp_shatter(int no, float secs, float area, arena_struct *arena, float speed);
 
@@ -420,17 +416,20 @@ int damp_visible(alien_data *a, float maxdist, float maxang);
 int alien_visible(alien_data *a, float mindist, float maxdist, float maxang);
 int alien_wall_ad(alien_data *a, float ang, float dist);
 int alien_target_fire(alien_data *a, float y, float z);
+
 void find_hide(alien_data *a);
 void move_hide(alien_data *a);
 void find_jump_set(int type, alien_data *a);
 void find_jump_turngo(alien_data *a, float rate);
 
 void muse5_command(alien_data *alien, int command);
+
 void CHUNK_ReleaseChunk(chunk *me);
 chunk *CHUNK_CreateWound(alien_data *al, Point3D *pos, int ref1, int ref2);
 chunk *CHUNK_GetNewChunk(chunk *parent, int priority);
 void CHUNK_Setup(chunk *, Point3D *, float, byte, signed char);
 void CHUNK_CreateBubble(Point3D *pos, arena_struct *arena);
+
 int rand(void);
 alien_data *get_free_alien(arena_struct *arena);
 badguy *make_enemy_clone(badguy *enemy);
@@ -442,8 +441,10 @@ void alien_object_center(alien_data *a, char *name, Point3D *cen);
 void alien_get_buddy(int option, char *name, alien_data *a);
 void scale_bbox(float scale, BoundBox *box);
 int hit_bbox_albox(BoundBox *box, BoundBox *hit, alien_data *a);
+
 void damage_area(Point3D *, int, float, int, alien_data *, int, int);
 int solve_quadratic(float, float, float, float *, float *);
+
 alien_data *gen_blit_alien(arena_struct *, float, float, float, float, float, float, char *, byte *);
 void GenerateBLUPos(alien_data *a, Point3D *blu, Point3D *pos);
 int find_max_id(char *name, arena_struct *arena);
@@ -451,10 +452,9 @@ int find_max_id(char *name, arena_struct *arena);
 arena_struct *find_arenaname(char *name);
 alien_data *find_door_alien(arena_struct *, arena_struct *, int, int);
 void change_alien_arena(alien_data *alien);
+
 void texture_set_frame(matdef *, int, float);
 
-void FAN_Create(char *name, arena_struct *arena, BoundBox *area, int direction, int fadetype, float strength);
-void FAN_ActivateConveyor(int id, char *name, arena_struct *arena, float speed, Point3D *dir, float dU, float dV);
 extern Point3D bsphitpos, bsphitdir;
 void make_explosion(arena_struct *arena, Point3D *pos, float scale);
 void bsp_set_vis(int no, int onoff, int ntris, Triangle *tris);
@@ -475,7 +475,7 @@ int ALIEN_FindPartN(alien_data *me, char *name);
 
 void tcmd_alien(alien_data *alien)
 {
-    /* Declaration order affects Watcom stack homes throughout the switch. */
+    /* Fetch commands until a state yields or the per-update budget runs out. */
     char matchname[32];
     byte *dptr;
     byte *state_ptr, *statee_ptr;
@@ -493,15 +493,15 @@ void tcmd_alien(alien_data *alien)
     char *othername;
     CmdParms cmdprms;
 
-    dampyloc = damp_loc.pos;
-    dampyvpn = damp_loc.vpn;
+    target_position = damp_loc.pos;
+    target_yaw = damp_loc.vpn;
     if (alien->target_kind != 2) {
         if (damp_loc.decoy) {
-            dampyloc = damp_loc.decoy->pos;
-            dampyvpn = damp_loc.decoy->vpn;
+            target_position = damp_loc.decoy->pos;
+            target_yaw = damp_loc.decoy->vpn;
         } else if (alternate_target) {
-            dampyloc = alternate_target->pos;
-            dampyvpn = alternate_target->vpn;
+            target_position = alternate_target->pos;
+            target_yaw = alternate_target->vpn;
         }
     }
     xcmdptr = alien->cmdptr;
@@ -625,12 +625,12 @@ void tcmd_alien(alien_data *alien)
                 float heading, range, side, forward;
                 READ_SCALAR(forward)
                 READ_SCALAR(side)
-                range = DISTANCE(&dampyloc, &alien->pos);
-                heading = dir_to_obj(&alien->pos, &dampyloc);
+                range = DISTANCE(&target_position, &alien->pos);
+                heading = dir_to_obj(&alien->pos, &target_position);
                 sincosd(heading, &sinta, &costa);
                 cmdprms.pos.x = alien->pos.x + forward * range * .01f * costa + side * range * .01f * sinta;
                 cmdprms.pos.y = alien->pos.y + forward * range * .01f * sinta - side * range * .01f * costa;
-                cmdprms.pos.z = dampyloc.z;
+                cmdprms.pos.z = target_position.z;
             }
             whotype = *xcmdptr++;
             if (whotype == 6 || whotype == 10) {
@@ -648,8 +648,8 @@ void tcmd_alien(alien_data *alien)
         case 251: alien->target_kind = *xcmdptr++;
             if (!alien->target_kind && alternate_target == alien) alternate_target = NULL;
             else if (alien->target_kind == 2) {
-                dampyloc = damp_loc.pos;
-                dampyvpn = damp_loc.vpn;
+                target_position = damp_loc.pos;
+                target_yaw = damp_loc.vpn;
             }
             break;
         case 5: READ_SCALAR(fval)
@@ -658,12 +658,12 @@ void tcmd_alien(alien_data *alien)
         case 43: READ_SCALAR(dpct)
             READ_SCALAR(wpct)
             if (alien->arena == damp_loc.arena) {
-                dist = DISTANCE(&dampyloc, &alien->pos);
-                ang = dir_to_obj(&alien->pos, &dampyloc);
+                dist = DISTANCE(&target_position, &alien->pos);
+                ang = dir_to_obj(&alien->pos, &target_position);
                 sincosd(ang, &sinta, &costa);
                 alien->homein.x = alien->pos.x + dpct * dist * .01f * costa + wpct * dist * .01f * sinta;
                 alien->homein.y = alien->pos.y + dpct * dist * .01f * sinta - wpct * dist * .01f * costa;
-                alien->homein.z = dampyloc.z + alien->flooroff;
+                alien->homein.z = target_position.z + alien->flooroff;
                 alien->action = 43;
                 alien->path = NULL;
                 move_home_fix(alien);
@@ -1073,7 +1073,7 @@ void tcmd_alien(alien_data *alien)
                 for (curmaxid = 0; curmaxid < enemy->numobjs; curmaxid++) {
                     othername = enemy->objlist[curmaxid].oname;
                     if ((strmatch(othername, whoname) || strmatch(whoname, "ALL")) &&
-                        !(*(unsigned *)alien->lineState & (1 << curmaxid))) {
+                        !(alien->detached_parts & (1 << curmaxid))) {
                         alien->objhideflags &= ~(1 << curmaxid);
                     }
                 }
@@ -1228,8 +1228,8 @@ void tcmd_alien(alien_data *alien)
             alien->tilt += fval * g_timing.g_frame_dt;
             NORMALIZE_HEADING(alien->tilt)
             break;
-        case 60: xdiff = dampyloc.x - alien->pos.x;
-            ydiff = dampyloc.y - alien->pos.y;
+        case 60: xdiff = target_position.x - alien->pos.x;
+            ydiff = target_position.y - alien->pos.y;
             alien->vpn = atand2pos(ydiff, xdiff);
             NORMALIZE_HEADING(alien->vpn)
             break;
@@ -1257,17 +1257,17 @@ void tcmd_alien(alien_data *alien)
             break;
         case 126: {
                 float range, height;
-                height = dampyloc.z + 3.0f - alien->pos.z;
-                range = DISTANCE2(&dampyloc, &alien->pos);
+                height = target_position.z + 3.0f - alien->pos.z;
+                range = DISTANCE2(&target_position, &alien->pos);
                 alien->vpnz = atand2pos(height, range);
             }
             break;
         case 101: {
                 float range, height;
-                xdiff = dampyloc.x - alien->pos.x;
-                ydiff = dampyloc.y - alien->pos.y;
-                height = dampyloc.z + 3.0f - alien->pos.z;
-                range = DISTANCE2(&dampyloc, &alien->pos);
+                xdiff = target_position.x - alien->pos.x;
+                ydiff = target_position.y - alien->pos.y;
+                height = target_position.z + 3.0f - alien->pos.z;
+                range = DISTANCE2(&target_position, &alien->pos);
                 if (range > 2) alien->vpn = atand2pos(ydiff, xdiff);
                 alien->vpnz = atand2pos(height, range);
                 NORMALIZE_HEADING(alien->vpn)
@@ -1276,11 +1276,11 @@ void tcmd_alien(alien_data *alien)
         case 104: {
                 float range, horizontal, dz, accuracy;
                 READ_SCALAR(accuracy)
-                xdiff = dampyloc.x - alien->pos.x;
-                ydiff = dampyloc.y - alien->pos.y;
-                dz = dampyloc.z + 3.0f - alien->pos.z;
-                horizontal = DISTANCE2(&dampyloc, &alien->pos);
-                range = DISTANCE(&dampyloc, &alien->pos) + .1;
+                xdiff = target_position.x - alien->pos.x;
+                ydiff = target_position.y - alien->pos.y;
+                dz = target_position.z + 3.0f - alien->pos.z;
+                horizontal = DISTANCE2(&target_position, &alien->pos);
+                range = DISTANCE(&target_position, &alien->pos) + .1;
                 alien->vpn = atand2pos(ydiff, xdiff);
                 alien->vpnz = atand2pos(dz, horizontal);
                 if (accuracy != 100.0f) {
@@ -1420,9 +1420,9 @@ void tcmd_alien(alien_data *alien)
                 READ_SCALAR(accuracy)
                 READ_SCALAR(forward)
                 READ_SCALAR(side)
-                sincosd(dampyvpn, &sinta, &costa);
-                point.x = dampyloc.x - forward*costa - side*sinta;
-                point.y = dampyloc.y - side*costa - forward*sinta;
+                sincosd(target_yaw, &sinta, &costa);
+                point.x = target_position.x - forward*costa - side*sinta;
+                point.y = target_position.y - side*costa - forward*sinta;
                 dx = point.x - alien->pos.x;
                 dy = point.y - alien->pos.y;
                 range = DISTANCE2(&point, &alien->pos);
@@ -1444,10 +1444,10 @@ void tcmd_alien(alien_data *alien)
                 READ_SCALAR(forward)
                 READ_SCALAR(side)
                 READ_SCALAR(up)
-                sincosd(dampyvpn, &sinta, &costa);
-                point.x = dampyloc.x - forward*costa - side*sinta;
-                point.y = dampyloc.y - side*costa - forward*sinta;
-                point.z = dampyloc.z + up;
+                sincosd(target_yaw, &sinta, &costa);
+                point.x = target_position.x - forward*costa - side*sinta;
+                point.y = target_position.y - side*costa - forward*sinta;
+                point.z = target_position.z + up;
                 dx = point.x - alien->pos.x;
                 dy = point.y - alien->pos.y;
                 dz = point.z - alien->pos.z + alien->flooroff;
@@ -1517,7 +1517,7 @@ void tcmd_alien(alien_data *alien)
             if (!(alien->flags & 0x100) && damp_loc.alienplat == alien) sniper_forceout();
             break;
         case 45: BEGIN_COMPARE()
-            dist = DISTANCE(&dampyloc, &alien->pos);
+            dist = DISTANCE(&target_position, &alien->pos);
             APPLY_COMPARE(dist)
             break;
         case 191: {
@@ -1533,7 +1533,7 @@ void tcmd_alien(alien_data *alien)
             }
             break;
         case 188: BEGIN_COMPARE()
-            dist = DISTANCE2(&dampyloc, &alien->pos);
+            dist = DISTANCE2(&target_position, &alien->pos);
             APPLY_COMPARE(dist)
             break;
         case 225: GET_STATE()
@@ -1592,12 +1592,12 @@ void tcmd_alien(alien_data *alien)
             APPLY_COMPARE(dist)
             break;
         case 62: BEGIN_COMPARE()
-            RELATIVE_ANGLE(dampyloc)
+            RELATIVE_ANGLE(target_position)
             if (dist > 180) dist = 360 - dist;
             APPLY_COMPARE(dist)
             break;
         case 234: BEGIN_COMPARE()
-            RELATIVE_ANGLE(dampyloc)
+            RELATIVE_ANGLE(target_position)
             if (dist > 180) dist -= 360;
             APPLY_COMPARE(dist)
             break;
@@ -2571,7 +2571,7 @@ void tcmd_alien(alien_data *alien)
                         debug_error(message);
                         alien->cmdptr = NULL;
                         SCRIPT(alien).depth = 0;
-                        TIMERS(alien)[SCRIPT(alien).depth] = 0;
+                        alien->timers[SCRIPT(alien).depth] = 0;
                         return;
                     }
                     damp_loc.teleport.newarena = dest;
@@ -2599,7 +2599,7 @@ void tcmd_alien(alien_data *alien)
                         debug_error(message);
                         alien->cmdptr = NULL;
                         SCRIPT(alien).depth = 0;
-                        TIMERS(alien)[SCRIPT(alien).depth] = 0;
+                        alien->timers[SCRIPT(alien).depth] = 0;
                         return;
                     }
                     damp_loc.teleport.newarena = dest;
@@ -2615,7 +2615,7 @@ void tcmd_alien(alien_data *alien)
                         debug_error(message);
                         alien->cmdptr = NULL;
                         SCRIPT(alien).depth = 0;
-                        TIMERS(alien)[SCRIPT(alien).depth] = 0;
+                        alien->timers[SCRIPT(alien).depth] = 0;
                         return;
                     }
                     damp_loc.teleport.newarena = dest;
@@ -2762,8 +2762,8 @@ void tcmd_alien(alien_data *alien)
                 READ_OFFSET(move)
                 buddy = alien->buddy;
                 if (!buddy) break;
-                angle = atand2pos(alien->pos.y - dampyloc.y, alien->pos.x - dampyloc.x);
-                other = atand2pos(buddy->pos.y - dampyloc.y, buddy->pos.x - dampyloc.x);
+                angle = atand2pos(alien->pos.y - target_position.y, alien->pos.x - target_position.x);
+                other = atand2pos(buddy->pos.y - target_position.y, buddy->pos.x - target_position.x);
                 delta = other - angle;
                 if (delta > 180) delta -= 360;
                 if (delta < -180) delta += 360;
@@ -2782,7 +2782,7 @@ void tcmd_alien(alien_data *alien)
                 sincosd(angle, &sinta, &costa);
                 alien->homein.x = alien->pos.x + dist * costa;
                 alien->homein.y = alien->pos.y + dist * sinta;
-                alien->homein.z = dampyloc.z + alien->flooroff;
+                alien->homein.z = target_position.z + alien->flooroff;
                 alien->action = 43;
                 alien->path = NULL;
                 move_home_fix(alien);
@@ -3280,8 +3280,8 @@ void homeinxyz(alien_data *a)
     }
 }
 
-float dampyvpn;
-Point3D dampyloc;
+float target_yaw;
+Point3D target_position;
 alien_data scratch_object;
 
 void thome_turn(alien_data *a, Point3D *home);
@@ -3340,7 +3340,7 @@ void toper_alien(alien_data *a)
         } else a->action = 0;
         break;
     case 6:
-        point = dampyloc;
+        point = target_position;
         point.z += 8;
         thome_weak(a, &point);
         break;
@@ -3534,7 +3534,7 @@ static byte *ALIEN_BlowPartOff(alien_data *me, byte *p, int explode)
         if (index == -1) continue;
         obj = &me->model->objlist[index];
         me->objhideflags |= 1U << index;
-        ((unsigned long *)(me->lines + 12))[0] |= 1U << index;
+        me->detached_parts |= 1U << index;
         if (!centered) {
             centered = 1;
             for (j = 0; j < obj->nverts; j++) {

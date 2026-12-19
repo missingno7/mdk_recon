@@ -63,7 +63,7 @@ STREAMER *STREAMER_GetStreamer(STREAMER *parent)
 void STREAMER_Init(STREAMER *me, alien_data *parent, int maxlength)
 {
     me->alien = parent;
-    me->mat = (float *)(parent->transform + (0xac - 0x80));
+    me->mat = parent->rmat;
     me->length = 0;
     me->maxlength = maxlength;
     me->nparts = 0;

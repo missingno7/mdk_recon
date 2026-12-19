@@ -4,6 +4,7 @@
 #include "3d_snd2.h"
 #include "gf_text.h"
 #include "motion.h"
+#include "fan.h"
 #include "player.h"
 #include "world.h"
 #include "pickup.h"
@@ -75,7 +76,6 @@ Triangle *cyl_bsp_coll(Point3D *, Point3D *, Point3D *, Point3D *, int, BspNode 
 int hit_bbox_bbox(BoundBox *a, BoundBox *b);
 int hit_vec_bbox_2_noz(Point3D *p1, Point3D *p2, BoundBox *box, Point3D *inter, Point3D *slide);
 #define BSP_DATA(ar) (ar)->nodes, (ar)->tris, (ar)->verts
-#define ALIEN_BOX(a) (&CONTACT(a).bbox)
 #define DISABLED_PARTS(a) (*(unsigned *)((a)->extra))
 
 #include "mdkstate.h"
@@ -109,7 +109,6 @@ void DAMP_HandleLooking(void);
 void DAMP_LoseInertia(float *velocity, float friction);
 void ENDLEV_HandleDamp(void);
 void DAMP_HandlePickups(void);
-void FAN_CheckConveyors(arena_struct *arena, Point3D *pos, Point3D *vel, Triangle *standface);
 BspNode *intersect_bsp(Point3D *inp1, Point3D *inp2, BspNode *in_nodelist, Triangle *in_itrilist, Point3D *in_ivertlist, Point3D *outhitpt);
 void captureThumbnail(Thumbnail *);
 int SAVE_RecordGame(char *, Thumbnail *, int);
@@ -126,7 +125,6 @@ void DAMP_AddToInertia(float *velocity, float acceleration, float limit);
 void DAMP_AddToInertiaFD(float *velocity, float step, float limit);
 void DAMP_LoseInertia2(float *velocity, float friction, float fast_friction, float threshold);
 void strike_fade_out(int, byte *);
-int FAN_FaceIsConveyor(arena_struct *arena, Triangle *f);
 void create_bullet(void);
 float DISTANCE(Point3D *a, Point3D *b);
 #define SLOW_DRAG (4.0/45)
@@ -156,7 +154,6 @@ float line_intersect(Point3D *a, Point3D *b, Point3D *c, Point3D *d);
 extern ssam *wind_sample;
 extern alien_data *platform_contact;
 extern int contact_index;
-int FAN_Check(arena_struct *arena, Point3D *pos, Point3D *vel, int checktype);
 void hurt_damp2(int, Point3D *);
 
 
@@ -164,17 +161,6 @@ float TurnToAngle(float goal, float vpn, float speed);
 void SOUND_SetVolume(s3d *snd, int vol);
 
 #include "xform3d.h"
-#pragma pack(1)
-
-typedef struct {
-    float pathidx;
-    Point3D pathoff;
-    float pathangle, pathleftoff;
-} PathState;
-#pragma pack()
-#define PATH_STATE(a) (*(PathState *)(a)->pathState)
-#define PATH_PAUSE(a) (*(short *)((a)->transform + 102))
-#define BOARD_STEER PATH_STATE(damp_loc.controlalien).pathangle
 #define BOARD_GROUND 0x8000
 #define BOARD_MIN (35.0 / 30)
 #define BOARD_MAX (80.0 / 30)

@@ -1,0 +1,49 @@
+file,open_ids,change
+src/include/traverse.h,7 16 17 125 154,"Flatten six raw actor overlays and narrow the transform union to tform and saveId. Name stuck state, timers and the detached part mask."
+src/include/motion.h,16 17,Retire duplicate motion and transform structs and their cast macros. Preserve the existing include path.
+src/include/alien_views.h,16,"Keep actor declarations and drop duplicated kind, contact, bounds and unused pickup views."
+src/include/tr_damp.h,16,Drop the unused path overlay and the bounding box indirection.
+src/include/tr_alcmd.h,,Drop target name aliases and the cast to a short timer array.
+src/main/tr_alcmd.c,4,"Use typed timers, detached_parts and target names directly. Explain the two-stack push and timer reset."
+src/main/tr_alops.c,7 16 17,"Use the actor fields for motion, hiding, clamp limits, push, homein, action and stuck state."
+src/main/fall_3d.c,154,Replace free-fall offset macros and saveId casts with actual actor members. Explain homein and timeout for each handler.
+src/main/muse5.c,16 17,"Read camera and actor motion, bounds, visibility, contact and kind through the shared record."
+src/main/tr_damp.c,16 17,"Read actor motion, visibility, type and boxes from the declared fields."
+src/main/tr_alien.c,16,Pass tform directly in setup and transformation.
+src/main/tr_alien.c,11 12,Explain the script flag byte and lifetime of the packed airstrike path.
+src/main/stats.c,125,Draw heads via the declared motion and matrix members.
+src/main/tr_pick.c,16,"Read actor bounds, contact and movement directly in pickup handling."
+src/main/tr_bull.c,17,Read objhideflags directly.
+src/main/strikean.c,16 17,Read strike plane motion and animation state directly.
+src/share/findhit.c,16 17,Use declared actor members in hit testing.
+src/main/streamer.c,154,Point the streamer at the parent rmat directly.
+src/main/chunks.c,154,Copy the actor rotation matrix from rmat.
+src/main/traverse.c,16 17,Apply velocity and visibility changes directly to the actor.
+src/main/traverse.c,207,Explain the camera early return after both side probes miss.
+src/main/traverse.c,208 210,"Use actor prototypes from alien_views.h and remove duplicate enemies, sound_unload_set and destroy_alien_quiet declarations."
+port/game/save_records.h,7 16 154,Anchor the same PC byte ranges to the first typed field of each group.
+port/tests/test_game.c,,"Test actor field round trips and fixed PC offsets for bounds, timers, stuck counters and detached parts."
+src/include/fan.h,211,Declare the 16 fan operations with the signatures of their definitions.
+src/main/fan.c,211,Check definitions against fan.h and explain conveyor use of the area corners.
+src/main/chunks.c,211,Replace local fan prototypes with fan.h.
+src/main/muse5.c,211,Replace local fan prototypes with fan.h.
+src/main/savegame.c,211,Replace local fan prototypes with fan.h.
+src/main/traverse.c,211,Replace local fan prototypes with fan.h.
+src/main/tr_alops.c,211,Replace local fan prototypes with fan.h.
+src/main/tr_bull.c,211,Replace local fan prototypes with fan.h.
+port/game/savegame.c,211,Replace local fan prototypes with fan.h.
+src/include/tr_damp.h,211,Use fan.h for player contact. FAN_CheckConveyors returns int.
+src/main/tr_alcmd.c,211,Use fan.h for script commands. Three constructors return Fan pointers.
+src/main/optsave.c,102,Read atype for the strike saving guard.
+src/main/optload.c,89,Correct save_heading to int and rely on keys.h for key_character.
+src/main/draw_effect.c,202,Use draw_tri.h for clipping constants and both declarations.
+src/main/drawbsp.c,189,Break from the line traversal on either leaf and drop the outer next_obj label.
+src/main/drawbsp.c,196,Remove two unused bounds macros.
+src/main/gf_text.c,,Guard only the software fallback in all three text paths. Share highlighting and spacing constants.
+src/main/gfx_fade.c,191,Use a straightforward countdown in the three 256-entry palette loops.
+src/main/input.c,43,Remove local aliases and use update_joystick directly.
+src/main/optmouse.c,92,Remove local aliases and use cycle_mouse_axis directly.
+src/main/gfx_rect.c,167,Remove local aliases and use draw_picture directly.
+src/main/gf_text.c,168,Remove local aliases and use lookup_string directly.
+src/main/timer.c,131,"Remove local aliases and use Timing, timer_compute, timer_frame and finish_frame directly."
+src/share/winsound.c,145,"Remove local aliases and use SndExit, SndVolume, SndFrequency and SndFree directly."

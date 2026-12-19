@@ -1,0 +1,215 @@
+open_id,file,line,function,previous,decision,reason
+1,src/main/tr_alcmd.c,66,give_order,skipped-high,deferred,"Needs a separate ABI, alignment or representation review across affected consumers."
+2,src/main/tr_alcmd.c,147-159,get_var_ptr,skipped-high,deferred,"A possible local simplification. Kept evaluation order, control flow and call sites in this pass."
+3,src/main/tr_alcmd.c,219-222,READ_OFFSET,skipped-high,deferred,"Needs a separate ABI, alignment or representation review across affected consumers."
+4,src/main/tr_alcmd.c,252-258,PUSH_STATE,rejected-wrong,applied,"Documented the two return stacks, timer reset and early exit."
+5,src/main/tr_alcmd.c,1628,tcmd_alien,skipped-high,compiler,Removing the first no assignment changed tcmd_alien.
+6,src/main/tr_alcmd.c,3046-3049,alien_cyl_bsp_coll,skipped-high,deferred,A plausible descriptive or historical name does not warrant changing a bound file-scope identifier here.
+7,src/main/tr_alops.c,44-46,DEST,skipped-high,applied,"Use the declared actor fields for movement, animation, bounds and visibility. No extra storage."
+8,src/main/tr_alops.c,377,tinertia_alien,skipped-high,keep,The plane type is unavailable here without disturbing other units. See the Damp header trials.
+9,src/main/tr_alops.c,920-925,get_free_alien,skipped-high,deferred,"A possible local simplification. Kept evaluation order, control flow and call sites in this pass."
+10,src/main/tr_alien.c,1410,cmdtab_get_obtab,skipped-high,deferred,"Needs a separate ABI, alignment or representation review across affected consumers."
+11,src/main/tr_alien.c,1883,trun_seal,rejected-wrong,explained,Named the flag byte in a comment. A second typed view changed tcmd_alien.
+12,src/main/tr_alien.c,2257,GenerateBonesAirstrike,rejected-wrong,applied,Documented the shared five-key lifetime and packed type.
+13,src/main/tr_alien.c,2294-2295,GenerateBonesAirstrike,skipped-high,compiler,Removing overwritten exit coordinates changed GenerateBonesAirstrike.
+14,src/include/tr_alcmd.h,29,ID,rejected-wrong,compiler,Direct short ID access changed tcmd_alien switch layout in isolation.
+15,src/include/tr_alcmd.h,30,TIMERS,skipped-high,deferred,"Needs a separate ABI, alignment or representation review across affected consumers."
+16,src/include/motion.h,9-17,AlienMotion,skipped-high,applied,"Use the declared actor fields for movement, animation, bounds and visibility. No extra storage."
+17,src/include/motion.h,23,HIDE_FLAGS,rejected-wrong,applied,"Use the declared actor fields for movement, animation, bounds and visibility. No extra storage."
+18,src/asm/mve_decode.asm,1,-,rejected-wrong,deferred,The assembly header mixes reproducibility notes and behavior. Keep the assembler caveat in a separate assembly review.
+19,src/asm/mve_decode.asm,100,-,skipped-high,deferred,A plausible descriptive or historical name does not warrant changing a bound file-scope identifier here.
+20,src/asm/mve_decode.asm,1569,-,rejected-wrong,deferred,Writable decoder code is an operational constraint. Keep the selector note near the modifying instructions.
+21,src/asm/mve_vga.asm,1,-,rejected-wrong,deferred,"The CRTC purpose is useful, but the assembly change is outside the C check."
+22,src/include/config.h,33,-,rejected-wrong,keep,The two interpretations of mouse reversal explain existing parser and menu behavior. Retain the union.
+23,src/include/config.h,41,-,rejected-wrong,keep,Macro capture is real. Replacing these aliases requires coordinating global symbols and their clients.
+24,src/include/keybindings.h,6,-,rejected-wrong,deferred,Binding indirection is redundant but removing it leaves an empty keybindings header and changes many unrelated uses.
+25,src/include/keys.h,22,-,skipped-high,deferred,"A broader declaration cleanup would change other header consumers. Kept this pass focused on actor, fan and draw interfaces."
+26,src/include/keys.h,26,-,skipped-high,deferred,"Lower priority naming, layout or expression cleanup. No compile claim."
+27,src/include/mdktime.h,6,-,skipped-high,deferred,"Lower priority naming, layout or expression cleanup. No compile claim."
+28,src/include/menu.h,8,-,skipped-high,deferred,"A broader declaration cleanup would change other header consumers. Kept this pass focused on actor, fan and draw interfaces."
+29,src/include/menu.h,35,-,skipped-high,deferred,A plausible descriptive or historical name does not warrant changing a bound file-scope identifier here.
+30,src/include/mouse.h,16,-,rejected-wrong,keep,Macro capture is real. Replacing these aliases requires coordinating global symbols and their clients.
+31,src/include/movie.h,4,-,skipped-high,deferred,"Lower priority naming, layout or expression cleanup. No compile claim."
+32,src/include/optsound.h,6,-,skipped-high,deferred,"A broader declaration cleanup would change other header consumers. Kept this pass focused on actor, fan and draw interfaces."
+33,src/include/platform_input.h,1,-,skipped-high,deferred,"Lower priority naming, layout or expression cleanup. No compile claim."
+34,src/include/stats.h,26,-,skipped-high,deferred,"A broader declaration cleanup would change other header consumers. Kept this pass focused on actor, fan and draw interfaces."
+35,src/include/win32_abi.h,5,-,skipped-high,deferred,"A broader declaration cleanup would change other header consumers. Kept this pass focused on actor, fan and draw interfaces."
+36,src/main/cdcheck.c,10,-,skipped-high,deferred,"A broader declaration cleanup would change other header consumers. Kept this pass focused on actor, fan and draw interfaces."
+37,src/main/chunks.c,82,-,skipped-high,deferred,"Lower priority naming, layout or expression cleanup. No compile claim."
+38,src/main/chunks.c,597,-,rejected-wrong,deferred,BEFORE can repeat reads. Changing the contract requires inspecting priority and lifetime arguments together.
+39,src/main/control.c,34,READ_BUTTONS,rejected-wrong,deferred,The repeated control blocks intentionally share locals. Explicit parameters could help but would widen both macros.
+40,src/main/control.c,66,input_read_axes,skipped-high,deferred,A plausible descriptive or historical name does not warrant changing a bound file-scope identifier here.
+41,src/main/control.c,303,input_read_axes,skipped-high,deferred,"A possible local simplification. Kept evaluation order, control flow and call sites in this pass."
+42,src/main/debug.c,6,-,skipped-high,deferred,"Needs a separate ABI, alignment or representation review across affected consumers."
+43,src/main/input.c,17,joy_set_axlist,rejected-wrong,applied,Removed the alias and used the existing link name throughout. Kept external names unchanged.
+44,src/main/input.c,20,-,skipped-high,deferred,"A broader declaration cleanup would change other header consumers. Kept this pass focused on actor, fan and draw interfaces."
+45,src/main/input.c,54,mouse_key_read,skipped-high,compiler,Early return and both if/else orders changed mouse_key_read.
+46,src/main/keys.c,12,-,skipped-high,deferred,"A broader declaration cleanup would change other header consumers. Kept this pass focused on actor, fan and draw interfaces."
+47,src/main/keys.c,30,-,skipped-high,deferred,"Lower priority naming, layout or expression cleanup. No compile claim."
+48,src/main/keys.c,34,-,rejected-wrong,deferred,Two masks duplicate the letter set. Prefer deriving the masks from the same key list in a separate keyboard pass.
+49,src/main/keys.c,51,-,skipped-high,deferred,A plausible descriptive or historical name does not warrant changing a bound file-scope identifier here.
+50,src/main/keys.c,213,update_keys,rejected-wrong,deferred,The demo stop path can re-enter update_keys. A comment alone would not demonstrate the one-level bound.
+51,src/main/keys.c,291,update_keys,rejected-wrong,deferred,Modifier combinations are masks. Normalizing them could hide distinctions consumed by callers.
+52,src/main/mdkfopen.c,207-211,mdk_fopen_cd,skipped-high,deferred,"A possible local simplification. Kept evaluation order, control flow and call sites in this pass."
+53,src/main/mem.c,17,-,skipped-high,reserved,Another lane owns this file. The prior exclusion is not a factual rebuttal.
+54,src/main/mem.c,216-232,MemAlloc,rejected-wrong,reserved,Another lane owns this file. The prior exclusion is not a factual rebuttal.
+55,src/main/mem.c,251,MemAllocLevel,skipped-high,reserved,Another lane owns this file. The prior exclusion is not a factual rebuttal.
+56,src/main/mem.c,367,MemCompare,rejected-wrong,reserved,Another lane owns this file. The prior exclusion is not a factual rebuttal.
+57,src/main/mem.c,392,MemDump,rejected-wrong,reserved,Another lane owns this file. The prior exclusion is not a factual rebuttal.
+58,src/main/mem.c,396-398,MemDump,rejected-wrong,reserved,Another lane owns this file. The prior exclusion is not a factual rebuttal.
+59,src/main/message.c,16-23,GenerateMessage,rejected-wrong,reserved,Another lane owns this file. The prior exclusion is not a factual rebuttal.
+60,src/main/message.c,27,GenerateMessage,rejected-wrong,reserved,Another lane owns this file. The prior exclusion is not a factual rebuttal.
+61,src/main/message.c,108-125,HandleMessages,rejected-wrong,reserved,Another lane owns this file. The prior exclusion is not a factual rebuttal.
+62,src/main/optdispl.c,93,cycle_brightness,skipped-high,reserved,Another lane owns this file. The prior exclusion is not a factual rebuttal.
+63,src/main/opthelp.c,8,-,rejected-wrong,reserved,Another lane owns this file. The prior exclusion is not a factual rebuttal.
+64,src/main/opthelp.c,61,opthelp_action,skipped-high,reserved,Another lane owns this file. The prior exclusion is not a factual rebuttal.
+65,src/main/options.c,21,-,skipped-high,deferred,"Lower priority naming, layout or expression cleanup. No compile claim."
+66,src/main/options.c,228,-,skipped-high,deferred,"A broader declaration cleanup would change other header consumers. Kept this pass focused on actor, fan and draw interfaces."
+67,src/main/options.c,234,-,skipped-high,deferred,"A broader declaration cleanup would change other header consumers. Kept this pass focused on actor, fan and draw interfaces."
+68,src/main/options.c,260,-,rejected-wrong,deferred,999 forces slide expiry. Naming a one-use sentinel would have a small benefit.
+69,src/main/options.c,305,options_action,skipped-high,deferred,"Lower priority naming, layout or expression cleanup. No compile claim."
+70,src/main/options.c,371,options_action,skipped-high,deferred,"Lower priority naming, layout or expression cleanup. No compile claim."
+71,src/main/options.c,415,options_action,skipped-high,compiler,Negating the slide guard changed options_action.
+72,src/main/options.c,432,options_action,skipped-high,deferred,"Lower priority naming, layout or expression cleanup. No compile claim."
+73,src/main/options.c,478,unrle_pic,skipped-high,compiler,Combining the indexed read and increment shortened unrle_pic.
+74,src/main/options.c,493,-,skipped-high,deferred,"A broader declaration cleanup would change other header consumers. Kept this pass focused on actor, fan and draw interfaces."
+75,src/main/options.c,682,intro_playmate,skipped-high,deferred,A plausible descriptive or historical name does not warrant changing a bound file-scope identifier here.
+76,src/main/options.c,763,options_setquickkey,skipped-high,deferred,"Lower priority naming, layout or expression cleanup. No compile claim."
+77,src/main/options.c,1235,next_slide,skipped-high,deferred,A plausible descriptive or historical name does not warrant changing a bound file-scope identifier here.
+78,src/main/optjoy.c,11,-,skipped-high,deferred,"A broader declaration cleanup would change other header consumers. Kept this pass focused on actor, fan and draw interfaces."
+79,src/main/optjoy.c,26,joy_label,skipped-high,deferred,"Lower priority naming, layout or expression cleanup. No compile claim."
+80,src/main/optjoy.c,47,-,rejected-wrong,deferred,Button spacing matches in two menus. The two screens can change independently.
+81,src/main/optjoy.c,233,joy_menu,skipped-high,deferred,"A possible local simplification. Kept evaluation order, control flow and call sites in this pass."
+82,src/main/optkey.c,8,-,skipped-high,deferred,"A broader declaration cleanup would change other header consumers. Kept this pass focused on actor, fan and draw interfaces."
+83,src/main/optkey.c,11,open_keyboard,skipped-high,deferred,A plausible descriptive or historical name does not warrant changing a bound file-scope identifier here.
+84,src/main/optkey.c,62,optkey_action,rejected-wrong,deferred,The binding order follows the UI. Replacing it with struct order would be misleading.
+85,src/main/optkey.c,83,optkey_action,skipped-high,deferred,"Lower priority naming, layout or expression cleanup. No compile claim."
+86,src/main/optload.c,33,-,skipped-high,deferred,"Lower priority naming, layout or expression cleanup. No compile claim."
+87,src/main/optload.c,50,open_load,skipped-high,deferred,A plausible descriptive or historical name does not warrant changing a bound file-scope identifier here.
+88,src/main/optload.c,209,-,skipped-high,deferred,"A broader declaration cleanup would change other header consumers. Kept this pass focused on actor, fan and draw interfaces."
+89,src/main/optload.c,215,-,skipped-high,applied,Corrected the local declaration to int to agree with optutil.c and error.c. No menu header change.
+90,src/main/optload.c,321,optload_action,skipped-high,compiler,Passing the boolean with a save index changed optload_action.
+91,src/main/optmenu.c,26,-,skipped-high,deferred,"A broader declaration cleanup would change other header consumers. Kept this pass focused on actor, fan and draw interfaces."
+92,src/main/optmouse.c,6,-,rejected-wrong,applied,Removed the alias and used the existing link name throughout. Kept external names unchanged.
+93,src/main/optmouse.c,15,test_mouse,skipped-high,deferred,A plausible descriptive or historical name does not warrant changing a bound file-scope identifier here.
+94,src/main/optmouse.c,113,toggle_mouse_button,skipped-high,deferred,A plausible descriptive or historical name does not warrant changing a bound file-scope identifier here.
+95,src/main/optperf.c,14,-,skipped-high,deferred,"A broader declaration cleanup would change other header consumers. Kept this pass focused on actor, fan and draw interfaces."
+96,src/main/optperf.c,107,optperf_init,rejected-wrong,deferred,"SOURCE is a valid spelling cleanup, with little semantic benefit by itself."
+97,src/main/optperf.c,118,optperf_init,skipped-high,deferred,"Lower priority naming, layout or expression cleanup. No compile claim."
+98,src/main/optperf.c,172,-,skipped-high,deferred,A plausible descriptive or historical name does not warrant changing a bound file-scope identifier here.
+99,src/main/optperf.c,191,-,rejected-wrong,deferred,A statement wrapper is reasonable for CLIP but current calls do not demonstrate an else-binding defect.
+100,src/main/optperf.c,362,optperf_diagnostics,skipped-high,deferred,"A possible local simplification. Kept evaluation order, control flow and call sites in this pass."
+101,src/main/optsave.c,17,-,skipped-high,deferred,"A broader declaration cleanup would change other header consumers. Kept this pass focused on actor, fan and draw interfaces."
+102,src/main/optsave.c,56,optsave_init,skipped-high,applied,Read the existing unsigned short atype.
+103,src/main/optsound.c,11,play_sound_song,skipped-high,deferred,A plausible descriptive or historical name does not warrant changing a bound file-scope identifier here.
+104,src/main/optsound.c,121,optsound_action,skipped-high,deferred,"A possible local simplification. Kept evaluation order, control flow and call sites in this pass."
+105,src/main/optutil.c,6,-,skipped-high,deferred,"A broader declaration cleanup would change other header consumers. Kept this pass focused on actor, fan and draw interfaces."
+106,src/main/optutil.c,8,-,skipped-high,deferred,"Lower priority naming, layout or expression cleanup. No compile claim."
+107,src/main/optutil.c,43,options_click,rejected-wrong,deferred,The latch name is plausible. A static rename has a data-order risk for little benefit.
+108,src/main/optutil.c,148,save_heading,skipped-high,deferred,A plausible descriptive or historical name does not warrant changing a bound file-scope identifier here.
+109,src/main/password.c,16,-,skipped-high,deferred,"A broader declaration cleanup would change other header consumers. Kept this pass focused on actor, fan and draw interfaces."
+110,src/main/password.c,31,teleport_to_marker,skipped-high,deferred,"Needs a separate ABI, alignment or representation review across affected consumers."
+111,src/main/perfchec.c,17,-,rejected-wrong,deferred,The CLIP cleanup should be tested alongside the parallel optperf version.
+112,src/main/perfchec.c,154,measure_speed,skipped-high,deferred,"Lower priority naming, layout or expression cleanup. No compile claim."
+113,src/main/processor.c,6,-,rejected-wrong,deferred,Both CPUID interpretations are meaningful. Preserve the union and the extra byte used as a terminator.
+114,src/main/processor.c,72,cyrix_type,rejected-wrong,keep,The repeated branches or save/restore preserve observable control or state. No simplification warranted.
+115,src/main/readcfg.c,138,-,rejected-wrong,deferred,Defaults depend on corresponding offsets. Prefer checking all destinations when reviewing the table.
+116,src/main/savegame.c,39,-,rejected-wrong,keep,The layout checks guard serialized PC records. Retained them and added native actor offset tests.
+117,src/main/savegame.c,837-890,SAVE_ReadPacket,skipped-high,deferred,"Needs a separate ABI, alignment or representation review across affected consumers."
+118,src/main/savegame.c,971,SAVE_RecordGame,skipped-high,deferred,"A possible local simplification. Kept evaluation order, control flow and call sites in this pass."
+119,src/main/stats.c,9,-,skipped-high,deferred,"Lower priority naming, layout or expression cleanup. No compile claim."
+120,src/main/stats.c,12,-,skipped-high,deferred,"Lower priority naming, layout or expression cleanup. No compile claim."
+121,src/main/stats.c,18,-,skipped-high,deferred,"Lower priority naming, layout or expression cleanup. No compile claim."
+122,src/main/stats.c,53,-,rejected-wrong,deferred,LOAD_SOUND uses a caller buffer. A parameterized wrapper would help if that contract changes.
+123,src/main/stats.c,74,stats_init,skipped-high,deferred,"A broader declaration cleanup would change other header consumers. Kept this pass focused on actor, fan and draw interfaces."
+124,src/main/stats.c,256,stats_rundebrief,skipped-high,deferred,"A possible local simplification. Kept evaluation order, control flow and call sites in this pass."
+125,src/main/stats.c,440,stats_draw_heads,skipped-high,applied,"Use the declared actor fields for movement, animation, bounds and visibility. No extra storage."
+126,src/main/stats.c,475,-,rejected-wrong,deferred,ROW_VALUE captures the enclosing loop variables. Extra arguments would repeat the same index and fraction at every use.
+127,src/main/stats.c,537,draw_stats_item,skipped-high,deferred,"A possible local simplification. Kept evaluation order, control flow and call sites in this pass."
+128,src/main/stats.c,582,draw_heads_item,skipped-high,deferred,"A possible local simplification. Kept evaluation order, control flow and call sites in this pass."
+129,src/main/strmatch.c,4,strmatch,skipped-high,deferred,"Needs a separate ABI, alignment or representation review across affected consumers."
+130,src/main/strmatch.c,22,match_name,skipped-high,deferred,A plausible descriptive or historical name does not warrant changing a bound file-scope identifier here.
+131,src/main/timer.c,7,-,rejected-wrong,applied,Removed the alias and used the existing link name throughout. Kept external names unchanged.
+132,src/main/timer.c,17,-,skipped-high,deferred,"Needs a separate ABI, alignment or representation review across affected consumers."
+133,src/movie/mve_context.c,116,movie_step_context,rejected-wrong,keep,The repeated branches or save/restore preserve observable control or state. No simplification warranted.
+134,src/movie/mve_internal.h,4,-,skipped-high,deferred,"A broader declaration cleanup would change other header consumers. Kept this pass focused on actor, fan and draw interfaces."
+135,src/movie/mve_player.h,163,-,skipped-high,deferred,A plausible descriptive or historical name does not warrant changing a bound file-scope identifier here.
+136,src/movie/mve_setup.c,20,movie_timer_elapsed,skipped-high,deferred,A plausible descriptive or historical name does not warrant changing a bound file-scope identifier here.
+137,src/movie/mve_setup.c,65,movie_mode,skipped-high,deferred,"Needs a separate ABI, alignment or representation review across affected consumers."
+138,src/share/loadmats.c,82-100,load_mat_table_mem,skipped-high,deferred,"A possible local simplification. Kept evaluation order, control flow and call sites in this pass."
+139,src/share/readbin.c,509,read_bin_file_levelx_mem_size,skipped-high,deferred,"A possible local simplification. Kept evaluation order, control flow and call sites in this pass."
+140,src/share/wininput.c,9,-,rejected-wrong,deferred,The private Win32 names describe SDK layouts. SDK equivalence needs field-level checking before asserting it.
+141,src/share/wininput.c,35,-,skipped-high,deferred,"A broader declaration cleanup would change other header consumers. Kept this pass focused on actor, fan and draw interfaces."
+142,src/share/wininput.c,70,init_joystick,skipped-high,deferred,"Needs a separate ABI, alignment or representation review across affected consumers."
+143,src/share/wininput.c,87,-,rejected-wrong,deferred,The macro contract matters. No mis-evaluation established at a current call site. Review with the enclosing operation.
+144,src/share/wininput.c,205,init_direct_input,skipped-high,deferred,"A possible local simplification. Kept evaluation order, control flow and call sites in this pass."
+145,src/share/winsound.c,9,-,rejected-wrong,applied,Removed the alias and used the existing link name throughout. Kept external names unchanged.
+146,src/share/winsound.c,233,SndSetVolume,skipped-high,deferred,"Needs a separate ABI, alignment or representation review across affected consumers."
+147,src/share/wintime.c,2,-,skipped-high,deferred,"A broader declaration cleanup would change other header consumers. Kept this pass focused on actor, fan and draw interfaces."
+148,src/main/tr_damp.c,1311-1315,DAMP_StandardControls,skipped-high,deferred,"Lower priority naming, layout or expression cleanup. No compile claim."
+149,src/main/tr_damp.c,1996,DAMP_ApplyGravity,skipped-high,keep,The plane type is unavailable here without disturbing other units. See the Damp header trials.
+150,src/main/tr_damp.c,2228-2229,DAMP_ControlSnowBoard,rejected-wrong,superseded,D61 now matches the snowboard function. Do not rely on the older open-status note.
+151,src/main/tr_damp.c,2414,DAMP_ControlSnowBoard,rejected-wrong,keep,The CMEAT_1 condition allows y < 2131. At equality the jump is blocked. Left the predicate intact.
+152,src/main/tr_pick.c,82-84,DAMP_HandlePickups,skipped-high,deferred,"A possible local simplification. Kept evaluation order, control flow and call sites in this pass."
+153,src/main/fall_3d.c,350,FALL3D_LoseAlien,skipped-high,compiler,Removing the memset changed FALL3D_LoseAlien and peers.
+154,src/main/fall_3d.c,503-507,FALL_YAW,skipped-high,applied,"Use the declared actor fields for movement, animation, bounds and visibility. No extra storage."
+155,src/main/soundset.c,269-276,sound_load_ovarena,skipped-high,deferred,"Needs a separate ABI, alignment or representation review across affected consumers."
+156,src/main/sprite_draw.c,119-120,"HOTSPOT_X, HOTSPOT_Y",skipped-high,deferred,"Needs a separate ABI, alignment or representation review across affected consumers."
+157,src/main/winvideo.c,12-14,"VIDEO_POS, PREVIOUS_VIDEO_POS",skipped-high,deferred,"Needs a separate ABI, alignment or representation review across affected consumers."
+158,src/include/d3d_device.h,178-186,(declarations),skipped-high,deferred,"Needs a separate ABI, alignment or representation review across affected consumers."
+159,src/include/d3d_execute.h,130-131,(enum),skipped-high,deferred,"Lower priority naming, layout or expression cleanup. No compile claim."
+160,src/include/drawtri.h,7,struct Vertex,skipped-high,deferred,"Needs a separate ABI, alignment or representation review across affected consumers."
+161,src/include/d3d_execute.h,78-92,"Texture, TextureLink",skipped-high,deferred,"A broader declaration cleanup would change other header consumers. Kept this pass focused on actor, fan and draw interfaces."
+162,src/include/mdkstate.h,7,gameInitialized,rejected-wrong,deferred,The font table interpretation is stronger than the flag name. Renaming requires catalog coordination.
+163,src/share/xform3d.c,7-39,"project_divide, project_center, project_left, project_middle, project_right",rejected-wrong,deferred,The Mac names are useful cross-platform evidence. Changing several public names requires catalog work.
+164,src/main/gf_text.c,96,gf_char,rejected-wrong,deferred,gf_putchar describes one glyph. The existing gf_char already conveys that operation.
+165,src/main/gfx_fade.c,61-67,"strike_fade_out, strike_fade_in",rejected-wrong,deferred,The Mac fade names fit the two stubs. Preserve the PC linker names.
+166,src/main/gfx_fade.c,136,screen_flash_white,rejected-wrong,deferred,The Mac symbol supports flickerflash for the eighth routine only.
+167,src/main/gfx_rect.c,5-6,gf_copyrect,rejected-wrong,applied,Removed the alias and used the existing link name throughout. Kept external names unchanged.
+168,src/main/gf_text.c,9-11,gf_text_findok,rejected-wrong,applied,Removed the alias and used the existing link name throughout. Kept external names unchanged.
+169,src/include/gfx_rle.h,25-27,"rle_blit_indexed, rle_blit_flipped, rle_blit_indexed_flipped",rejected-wrong,deferred,Mirror axes would be clearer API names. Changing public names would also affect native callers.
+170,src/include/blit.h,25,blit_skull_row,rejected-wrong,deferred,Bit depth would help distinguish the blitters. Names span the C and assembly interfaces.
+171,src/d3d/texture.c,283,refresh_colors,rejected-wrong,deferred,Eviction is descriptive but the public name is catalog-bound.
+172,src/d3d/gfxtback.c,114,refresh_display,rejected-wrong,deferred,Rebuilding surfaces is descriptive but the public name is catalog-bound.
+173,src/d3d/gfxtback.c,10-36,(globals),rejected-wrong,deferred,A sky prefix would group related globals. Leave those names to the storage owner.
+174,src/d3d/d3d_device.c,17,texture_rgb8,rejected-wrong,deferred,The palettized-format name is plausible. Preserve the current data symbol.
+175,src/d3d/optd3d.c,24,direct3d,rejected-wrong,deferred,The local menu text and the global device pointer are distinct objects. No linkage conflict shown.
+176,src/d3d/texture.c,186;363-374;432-443;459;469-475;495,"setup_texture_limits, setup_texture_desc, load_texture_surface",skipped-high,deferred,"Lower priority naming, layout or expression cleanup. No compile claim."
+177,src/share/xform3d.c,222-235,project_point,skipped-high,deferred,"Needs a separate ABI, alignment or representation review across affected consumers."
+178,src/include/geometry.h,26,matdef,skipped-high,deferred,"Needs a separate ABI, alignment or representation review across affected consumers."
+179,src/include/bsp.h,82,BspNode,skipped-high,deferred,"Needs a separate ABI, alignment or representation review across affected consumers."
+180,src/share/setupob.c,28-29,setup_one_ob,skipped-high,deferred,"Needs a separate ABI, alignment or representation review across affected consumers."
+181,src/main/gf_text.c,33;59,"gf_text_find, gf_text_findok",skipped-high,keep,The live source already explains the 12-byte key and packed comparisons.
+182,src/d3d/optd3d.c,351-359,init_d3d_test,rejected-wrong,deferred,"The software masks are meaningful, but the signature still lacks a defensible interpretation."
+183,src/main/hud.c,22,BitmapName,skipped-high,deferred,"Lower priority naming, layout or expression cleanup. No compile claim."
+184,src/d3d/palette.c,214,write_palette,rejected-wrong,deferred,Removing the word-width inference would hide uncertainty about why byte values are widened.
+185,src/include/render_texture.h,101-104,(prototypes),skipped-high,deferred,"Needs a separate ABI, alignment or representation review across affected consumers."
+186,src/main/gf_text.c,393,gf_text_bigleft_zoom,skipped-high,compiler,The float round trip keeps gf_text_bigleft_zoom at 612 bytes.
+187,src/main/drawbsp.c,645;648;702,"bsp_shattertriangle, bsp_shattertriangle_UV",skipped-high,deferred,"Needs a separate ABI, alignment or representation review across affected consumers."
+188,src/main/hud.c,115;118,draw_hud,skipped-high,deferred,"Needs a separate ABI, alignment or representation review across affected consumers."
+189,src/main/drawbsp.c,197-229,BSP_PlaceObjects,skipped-high,compiler,Side variable and inline leaf blocks changed BSP_PlaceObjects. Two leaf exits did become breaks.
+190,src/main/drawbsp.c,247;259;286-287;367-368;373-374,BSP_PlaceObjects,skipped-high,deferred,"A possible local simplification. Kept evaluation order, control flow and call sites in this pass."
+191,src/main/gfx_fade.c,14;33;51,"gfx_setfade, gfx_makefade, gfx_makecrossfade",skipped-high,applied,Three simple countdown loops traverse 256 entries.
+192,src/d3d/palette.c,345-349,read_palette,skipped-high,deferred,"Lower priority naming, layout or expression cleanup. No compile claim."
+193,src/d3d/d3d_init.c,35-59,enum_device,skipped-high,deferred,"A possible local simplification. Kept evaluation order, control flow and call sites in this pass."
+194,src/d3d/gfxtback.c,228-237,sky_draw,rejected-wrong,deferred,The address appears non-null. Keep the branch until the complete texture-origin path is verified.
+195,src/d3d/texture.c,416;483-484,load_texture_surface,skipped-high,deferred,"A possible local simplification. Kept evaluation order, control flow and call sites in this pass."
+196,src/main/drawbsp.c,149-152;155-161,"HALF_EXTENT, EXTEND_BOUNDS",rejected-wrong,applied,Removed unused HALF_EXTENT and EXTEND_BOUNDS. MIDPOINT is live.
+197,src/main/gfx_rle.c,218-285,BLIT_MIRRORED_ROWS,rejected-wrong,deferred,The mirrored decoders already share one body with a compile-time direction. Retain the macro.
+198,src/include/d3d_device.h,192-196,"BEGIN_SCENE, END_SCENE",rejected-wrong,deferred,The duplicate scene operations are call-site expansions. The macro alone does not establish historical inlining.
+199,src/d3d/d3d_execute.c,352-363;509-519,"START_VERTEX_COPY, d3d_submit_fan",rejected-wrong,deferred,A separate fan temporary may affect code generation. Do not equate it with the triangle path without a test.
+200,src/main/hud.c,175-182,"WIDTH, HEIGHT, SLOPE",rejected-wrong,deferred,DIAL_WIDTH and DIAL_HEIGHT are clearer locally. A cosmetic rename is outside the selected changes.
+201,src/include/render_texture.h,9-80,(COM declarations),skipped-high,deferred,"Needs a separate ABI, alignment or representation review across affected consumers."
+202,src/main/draw_effect.c,4-10,(declarations),skipped-high,applied,draw_tri.h supplies the clip enum and prototypes.
+203,src/share/drawobj.c,10;30-32,(declarations),skipped-high,deferred,"A broader declaration cleanup would change other header consumers. Kept this pass focused on actor, fan and draw interfaces."
+204,src/main/sprite_draw.c,7;24-35,(declarations),skipped-high,deferred,"A broader declaration cleanup would change other header consumers. Kept this pass focused on actor, fan and draw interfaces."
+205,src/d3d/optd3d.c,101-106,OPT_*,skipped-high,deferred,"A broader declaration cleanup would change other header consumers. Kept this pass focused on actor, fan and draw interfaces."
+206,src/include/glass.h,7-8,"RenderColor, TestColor",skipped-high,deferred,"Needs a separate ABI, alignment or representation review across affected consumers."
+207,src/main/traverse.c,332,camera_check_walls,rejected-wrong,applied,Documented both effects of the early return after the second miss.
+208,src/main/traverse.c,809,sound_unload_set,skipped-high,applied,Kept the first declaration and dropped the duplicate.
+209,src/main/traverse.c,870-873,finished_material_load,skipped-high,deferred,"A possible local simplification. Kept evaluation order, control flow and call sites in this pass."
+210,src/main/traverse.c,3917,destroy_alien_quiet,skipped-high,applied,Kept the first declaration and dropped the duplicate.
+211,src/include/traverse.h,174,Fan,skipped-high,compiler,Exposing FanState in the shared actor header changed tcmd_alien. Kept the checked local view.
+212,src/main/interbsp.c,18,backface,skipped-high,reserved,Removing file-scope storage belongs to bind2.
+213,src/share/cyl_coll.c,29,sweep_state_start,skipped-high,deferred,A plausible descriptive or historical name does not warrant changing a bound file-scope identifier here.
+214,src/share/ray_test.c,29-34,point_in_triangle,skipped-high,deferred,"Needs a separate ABI, alignment or representation review across affected consumers."

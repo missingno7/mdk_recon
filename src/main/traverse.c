@@ -109,7 +109,7 @@ void profile_display(int, int, int);
 
 extern badguy enemies[80];
 #include "camera.h"
-#include "motion.h"
+#include "alien_views.h"
 
 Point3D camera_radius = { .1f, .1f, .1f };
 arena_struct *check_connect(arena_struct *, Point3D *, Point3D *);
@@ -320,7 +320,7 @@ void camera_check_walls(Point3D *pos, Point3D *vpn)
             if (!BSP_HIT(damp_loc.arena, &top, &bottom, &eye)) {
                 x = dx;
                 y = dy;
-                /* Try one side of the wall, then the other. */
+                /* If both side probes miss, skip the camera move and the alien pass below. */
                 dx = dx + d * 0.5 * ny;
                 dy = dy - d * 0.5 * nx;
                 top.x = bottom.x = damp_loc.pos.x + dx;
@@ -430,10 +430,10 @@ void DRAW_bsp_line(BspObject *);
 void draw_bullet(BspObject *);
 void CHUNK_DrawDebris(BspObject *);
 void setup_bullet_draw(Bullet *);
-int setup_alien_draw(alien_data *alien);
+
 void draw_bsp(Point3D *, BspNode *, Triangle *, void *, int, BspObject *);
 void DrawAxisBox(Point3D *a, Point3D *b);
-void FAN_Show(arena_struct *arena);
+#include "fan.h"
 #define MAX_OBJECTS DRAW_OBJECT_CAPACITY
 
 
@@ -496,7 +496,7 @@ void draw_arena(arena_struct *arena)
                 list[n].bbox = alien->bbox;
                 list[n].partflags = 0; /* The mask below relies on arithmetic right shift of -1. */
                 if (GAME_STATE.bsp_split_aliens && !(alien->flags & 0x8000))
-                    list[n].partflags = ~HIDE_FLAGS(alien) & (-1 >> (32 - model->numobjs));
+                    list[n].partflags = ~alien->objhideflags & (-1 >> (32 - model->numobjs));
                 if (model == enemies) {
                     list[n].partflags = 0;
                     list[n].flags = 1;
@@ -794,14 +794,14 @@ void COL_GeneratePaletteTree(ColourTree *, byte *);
 void CreateBonesEffectLuts(void);
 void set_palette_range(int, int, byte *);
 void fix_mat_lookup(int count, char *names, matdef ***result);
-/* finished_material_load is finished_material_load in the Mac symbols. */
-/* force_material_load is force_material_load in the Mac symbols. */
+
+
 void change_alien_arena(alien_data *alien);
 void corridor_overlay_free(arena_struct *arena);
 void corridor_overlay_load(arena_struct *arena);
 
 
-extern badguy enemies[80];
+
 
 void resume_alien(alien_data *a);
 void bsp_reset_visibility(arena_struct *arena, int allorupdate);
@@ -1710,7 +1710,7 @@ void load_arenaname(char *name)
 void DAMP_LosePickup(int no);
 void damp_chaingunsound(int playing);
 int partmatch(char *, char *, int);
-float atand2pos(float y, float x);
+
 void destroy_alien(alien_data *alien, Point3D *pos, float yaw);
 void stats_registeralienkill(alien_data *me);
 void create_ricochet(arena_struct *arena, Point3D *pos, char *name, int count, int kind);
@@ -1758,7 +1758,7 @@ static void tfire_gun(void)
                 (alien->flags & 0x10) || (alien->flags & 0x20)) continue;
             if (alien->flags & 0x2000) {
                 for (j = 0; j < alien->model->numobjs; ++j) {
-                    if (HIDE_FLAGS(alien) & (1 << j)) continue;
+                    if (alien->objhideflags & (1 << j)) continue;
                     if (!partmatch(alien->model->objlist[j].oname, alien->context, alien->idindex)) continue;
                     centre.x = (alien->model->objlist[j].tf_bbox.min.x + alien->model->objlist[j].tf_bbox.max.x) * 0.5;
                     centre.y = (alien->model->objlist[j].tf_bbox.min.y + alien->model->objlist[j].tf_bbox.max.y) * 0.5;
@@ -1832,8 +1832,8 @@ static void tfire_gun(void)
             stats_registeralienkill(alien);
             if (super) {
                 sincosd(alien->hitAngle, &s, &c);
-                ((AlienMotion *)alien->motion)->vel.x += c * 20.0f;
-                ((AlienMotion *)alien->motion)->vel.y += s * 20.0f;
+                alien->vel.x += c * 20.0f;
+                alien->vel.y += s * 20.0f;
             }
             destroy_alien(alien, &best, (double)(angle + 180.0f));
         } else {
@@ -1922,7 +1922,7 @@ void present_indexed_frame(byte *);
 void draw_anim(int, int, byte *);
 void draw_scan(const byte *);
 void LevelFree(void *, char *, unsigned short);
-void sound_unload_set(int count, ssam **samples);
+
 void sound_free_overlay(void);
 void reset_level_sounds(void);
 void sound_free_base1(void);
@@ -2966,7 +2966,7 @@ unsigned timer_now(void);
 void ENDLEV_Run(void);
 void ENDLEV_Init(Point3D *cpos);
 void CHUNK_ProcessChunkList(arena_struct *arena);
-void FAN_HandleFans(arena_struct *arena);
+
 void set_stereo_distance(int);
 void draw_view(int, arena_struct *, arena_struct *);
 void draw_visible_arenas(arena_struct *, arena_struct *);
@@ -3914,11 +3914,11 @@ void trav_finit_sounds(void)
     options_init_fx();
 }
 
-void destroy_alien_quiet(alien_data *alien);
+
 void clear_dead_aliens(arena_struct *arena);
 void free_all_debris(void);
 void free_enemy(badguy *enemy);
-extern badguy enemies[80];
+
 void traverse_free_all_aliens(int clear)
 {
     int i;
@@ -4103,7 +4103,7 @@ typedef struct { Point3D pos, rotation; float scale; } CameraKey;
 extern CameraKey camera_keys[];
 
 void DRAW_SetSortType(int type);
-int find_named_enemy(char *name);
+
 void DRAW_objects(Object *, int, float *, int);
 #define TWEEN(f) (camera_keys[key].f + (camera_keys[key+1].f-camera_keys[key].f)*fraction)
 void draw_sniper_bullets(void)

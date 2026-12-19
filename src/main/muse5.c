@@ -42,7 +42,7 @@ extern float DISTANCE2(Point3D *a, Point3D *b);
 extern void tcmd_alien(alien_data *), tpath_alien(alien_data *), toper_alien(alien_data *);
 extern void tgrav_alien(alien_data *), tinertia_alien(alien_data *), animate_alien(alien_data *);
 extern void MDK_UpdateGameTimer(void);
-extern void CHUNK_ProcessChunkList(arena_struct *), FAN_HandleFans(arena_struct *);
+extern void CHUNK_ProcessChunkList(arena_struct *);
 extern void save_stereo_camera(void), restore_stereo_camera(void), set_eye(int), draw_hud(void);
 
 #include "palette.h"
@@ -70,6 +70,7 @@ float cutscene_camera, last_zang, last_camdist;
 Point3D last_pos;
 #define last_vpn cutscene_camera
 
+#include "fan.h"
 #include "win_api.h"
 
 #define MUSE_PLANE_ACTION 71
@@ -103,9 +104,9 @@ void muse5_plane(alien_data *alien)
         damp_loc.fadedout = 0;
     }
     camera_alien = alien;
-    damp_loc.pos = MOTION(alien).pos;
-    damp_loc.vpn = MOTION(alien).vpn;
-    MOTION(alien).pos.y += 4;
+    damp_loc.pos = alien->pos;
+    damp_loc.vpn = alien->vpn;
+    alien->pos.y += 4;
     last_camdist = 10;
     last_pos = damp_loc.pos;
     last_pos.x -= last_camdist;
@@ -123,7 +124,7 @@ void muse5_bones_free(void)
 {
     alien_data *alien;
     for (alien = damp_loc.arena->alive_alien; alien; alien = alien->next)
-        if (ALIEN_KIND(alien).alive && strmatch("XBN", alien->model->ename))
+        if (alien->alive && strmatch("XBN", alien->model->ename))
             break;
     if (alien) {
         cinematic_init();
@@ -145,7 +146,7 @@ void muse5_gunta_die(void)
     alien_data *alien;
     float sinta, costa;
     for (alien = damp_loc.arena->alive_alien; alien; alien = alien->next)
-        if (ALIEN_KIND(alien).alive && strmatch("XGUNTAM", alien->model->ename))
+        if (alien->alive && strmatch("XGUNTAM", alien->model->ename))
             break;
     if (alien) {
         cinematic_init();
@@ -153,11 +154,11 @@ void muse5_gunta_die(void)
         damp_loc.muse_action = 61;
         camera_state = 11;
         last_camdist = 45;
-        sincosd(MOTION(camera_alien).vpn, &sinta, &costa);
-        last_pos.x = MOTION(camera_alien).pos.x + costa * last_camdist;
-        last_pos.y = MOTION(camera_alien).pos.y + sinta * last_camdist;
-        last_pos.z = MOTION(camera_alien).pos.z + 3;
-        last_vpn = 90 - MOTION(camera_alien).vpn + 180;
+        sincosd(camera_alien->vpn, &sinta, &costa);
+        last_pos.x = camera_alien->pos.x + costa * last_camdist;
+        last_pos.y = camera_alien->pos.y + sinta * last_camdist;
+        last_pos.z = camera_alien->pos.z + 3;
+        last_vpn = 90 - camera_alien->vpn + 180;
         last_zang = -20;
     }
 }
@@ -236,13 +237,13 @@ void muse_calc_camera(void)
     if (camera_state == 0) {
         pos.x = 423;
         pos.y = 85;
-        pos.z = MOTION(camera_alien).pos.z - 25;
+        pos.z = camera_alien->pos.z - 25;
         if (pos.z < -2260) pos.z = -2260;
-        xdiff = MOTION(camera_alien).pos.x - pos.x;
-        ydiff = MOTION(camera_alien).pos.y - pos.y;
+        xdiff = camera_alien->pos.x - pos.x;
+        ydiff = camera_alien->pos.y - pos.y;
         newvpn = 90 - atand2pos(ydiff, xdiff);
-        zdiff = MOTION(camera_alien).pos.z + 3 - pos.z;
-        xydiff = DISTANCE2(&pos, &MOTION(camera_alien).pos);
+        zdiff = camera_alien->pos.z + 3 - pos.z;
+        xydiff = DISTANCE2(&pos, &camera_alien->pos);
         newzang = -atand2pos(zdiff, xydiff);
         if (newzang < -180) newzang += 360;
         newcamdist = xydiff;
@@ -251,9 +252,9 @@ void muse_calc_camera(void)
     } else if (camera_state < 11) {
         int distance = camera_state == 1 ? 12 : 25;
         newcamdist = 0.9 * last_camdist + 0.1 * distance;
-        sincosd(MOTION(camera_alien).vpn + 150, &sinta, &costa);
-        pos.x = MOTION(camera_alien).pos.x + costa * newcamdist;
-        pos.y = MOTION(camera_alien).pos.y + sinta * newcamdist;
+        sincosd(camera_alien->vpn + 150, &sinta, &costa);
+        pos.x = camera_alien->pos.x + costa * newcamdist;
+        pos.y = camera_alien->pos.y + sinta * newcamdist;
         if (camera_state == 2) {
             pos.z = last_pos.z + g_timing.dt_ticks;
             if (pos.z > -2246) pos.z = -2246;
@@ -264,13 +265,13 @@ void muse_calc_camera(void)
             pos.z = last_pos.z * 0.8 + pos.z * 0.2;
         }
         {
-            Point3D *target = &MOTION(camera_alien).pos;
+            Point3D *target = &camera_alien->pos;
             zdiff = target->z + 3 - pos.z;
             xydiff = DISTANCE2(&pos, target);
         }
         newzang = -atand2pos(zdiff, xydiff);
         if (newzang < -180) newzang += 360;
-        newvpn = 90 - MOTION(camera_alien).vpn + 30;
+        newvpn = 90 - camera_alien->vpn + 30;
         if (camera_smooth > 0) {
             newzang = last_zang * 0.8 + newzang * 0.2;
             newvpn = last_vpn * 0.8 + newvpn * 0.2;
@@ -287,11 +288,11 @@ void muse_calc_camera(void)
         pos = last_pos;
     } else if (camera_state == 12) {
         pos = last_pos;
-        xdiff = MOTION(camera_alien).pos.x - pos.x;
-        ydiff = MOTION(camera_alien).pos.y - pos.y;
+        xdiff = camera_alien->pos.x - pos.x;
+        ydiff = camera_alien->pos.y - pos.y;
         newvpn = 90 - atand2pos(ydiff, xdiff);
-        zdiff = MOTION(camera_alien).pos.z + 3 - pos.z;
-        xydiff = DISTANCE2(&pos, &MOTION(camera_alien).pos);
+        zdiff = camera_alien->pos.z + 3 - pos.z;
+        xydiff = DISTANCE2(&pos, &camera_alien->pos);
         newzang = -atand2pos(zdiff, xydiff);
         if (newzang < -180) newzang += 360;
         newcamdist = xydiff;
@@ -346,16 +347,16 @@ void muse_calc_camera(void)
 void muse_move_alien(alien_data *alien)
 {
     if (alien->cmdptr) tcmd_alien(alien);
-    if (!ALIEN_KIND(alien).alive) return;
+    if (!alien->alive) return;
     if (alien->path) tpath_alien(alien);
     toper_alien(alien);
-    if (!ALIEN_KIND(alien).alive) return;
+    if (!alien->alive) return;
     tgrav_alien(alien);
     tinertia_alien(alien);
-    if (!ALIEN_KIND(alien).alive) return;
+    if (!alien->alive) return;
     animate_alien(alien);
-    if (!ALIEN_KIND(alien).alive) return;
-    CONTACT(alien).lastpos = MOTION(alien).pos;
+    if (!alien->alive) return;
+    alien->lastpos = alien->pos;
 }
 
 
@@ -371,7 +372,7 @@ void muse_action(void)
     if (damp_loc.muse_action >= 61) {
         for (alien = damp_loc.arena->alive_alien; alien; alien = next) {
             next = alien->next;
-            if (!ALIEN_KIND(alien).alive) continue;
+            if (!alien->alive) continue;
             if (damp_loc.muse_action != 91 && (alien->flags & CINEMATIC_ITEM_MASK)) continue;
             muse_move_alien(alien);
         }
@@ -380,7 +381,7 @@ void muse_action(void)
             next = alien->next;
             /* The original moves BOLT and BIGBOLT here but omits both from the draw list. Preserve the
              * two lists. */
-            if (ALIEN_KIND(alien).alive && (NAMED("XM5_FLAP") || NAMED("XBN") ||
+            if (alien->alive && (NAMED("XM5_FLAP") || NAMED("XBN") ||
                 NAMED("BOLT") || NAMED("BIGBOLT") || NAMED("SW_SBONE") || NAMED("SW_SEAL")))
                 muse_move_alien(alien);
         }
@@ -503,7 +504,7 @@ void muse_draw_arena(arena_struct *arena)
         damp_loc.sprite_scale = projected.sy - damp_loc.cursor_y;
     }
     for (alien = arena->alive_alien; alien; alien = alien->next) {
-        if (!(*(AlienKind *)&alien->type).alive) continue;
+        if (!alien->alive) continue;
         if (damp_loc.muse_action >= 61) {
             if (alien->flags & CINEMATIC_ITEM_MASK) continue;
         } else {
@@ -517,23 +518,23 @@ void muse_draw_arena(arena_struct *arena)
         enemy = alien->model;
         objects[count].id = alien;
         objects[count].func = draw_alien;
-        if ((*(AlienKind *)&alien->type).atype == 0xffff) {
+        if (alien->atype == 0xffff) {
             objects[count].flags = 1;
             objects[count].func = draw_blit_alien;
         }
         if (!setup_alien_draw(alien)) continue;
-        objects[count].bbox = (*(AlienContact *)alien->collision).bbox;
+        objects[count].bbox = alien->bbox;
         objects[count].partflags = 0;
         if (GAME_STATE.bsp_split_aliens && !(alien->flags & 0x8000))
             /* The part mask uses the PC's arithmetic right shift of signed minus one. */
-            objects[count].partflags = ~(*(unsigned long *)(alien->lines + 8)) & (-1 >> (32 - enemy->numobjs));
+            objects[count].partflags = ~alien->objhideflags & (-1 >> (32 - enemy->numobjs));
         if (enemy == enemies) {
             objects[count].partflags = 0;
             objects[count].flags = 1;
         }
         if (alien == damp_loc.controlalien && (damp_loc.draw_flags & 0x20000))
             objects[count].flags |= 8;
-        objects[count].avgz = ((*(ScreenBounds *)alien->bounds).minz + (*(ScreenBounds *)alien->bounds).maxz) * 0.5f;
+        objects[count].avgz = (alien->minz + alien->maxz) * 0.5f;
         /* When only some parts support the player, draw them separately. */
         if (alien == damp_loc.alienplat) {
             if ((objects[count].partflags & damp_loc.platform_mask) && !(objects[count].flags & 8)) {

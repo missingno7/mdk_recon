@@ -62,7 +62,7 @@ typedef struct { int length; char path_data[36]; } MortarPathSegment;
 typedef struct { int count; MortarPathSegment segment[1]; } MortarPath;
 #pragma pack()
 
-extern int FAN_Check(arena_struct *arena, Point3D *pos, Point3D *vel, int checktype);
+#include "fan.h"
 extern int BSP_RegisterHit(arena_struct *arena, Triangle *tri, int damage, int hitkind, int hittype, Point3D *hitpos, Point3D *pos, Point3D *lastpos);
 extern Triangle *intersect_bsp_gettri(void);
 extern BspNode *intersect_bsp(Point3D *inp1, Point3D *inp2, BspNode *in_nodelist, Triangle *in_itrilist, Point3D *in_ivertlist, Point3D *outhitpt);
@@ -533,7 +533,7 @@ void BulletMoveHome(bullet_data *b)
             Point3D target;
             float desired;
             /* The signed part mask can reach bit 31. Preserve the PC mask expression. */
-            if (b->lockpart && !(HIDE_FLAGS(a)&(1<<b->lockindex))) box=&b->lockpart->tf_bbox;
+            if (b->lockpart && !(a->objhideflags&(1<<b->lockindex))) box=&b->lockpart->tf_bbox;
             else { b->lockpart=0; box=&b->lockalien->bbox; }
             target.x=(box->min.x+box->max.x)*0.5;
             target.y=(box->min.y+box->max.y)*0.5;

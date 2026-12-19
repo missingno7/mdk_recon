@@ -69,11 +69,11 @@ void airstrike_anim(int opt)
     plane = gen_alien(damp_loc.arena,5000,5000,10000,1,en,NULL,0);
     if (!plane) return;
     if (player.air_strike && opt != 1) {
-        HIDE_FLAGS(plane) = ~0UL;
+        plane->objhideflags = ~0UL;
         for (i = 0; i < plane->model->numobjs; i++) {
             for (part = plane_parts; part->name; part++) {
                 if (!_stricmp(part->name, plane->model->objlist[i].oname)) {
-                    HIDE_FLAGS(plane) &= ~(1 << i);
+                    plane->objhideflags &= ~(1 << i);
                     break;
                 }
             }
@@ -82,11 +82,11 @@ void airstrike_anim(int opt)
 
     if (opt == 1) plane->anim = anim_find_localban("X_STRIKD");
     else plane->anim = strikeAnim;
-    TRANSFORM(plane).iframeno = -1;
-    TRANSFORM(plane).frameno = -1;
-    ANIM_PAUSE(plane) = -1;
-    TRANSFORM(plane).framespd = 30;
-    while (plane->anim && ANIM_PAUSE(plane) != -256) {
+    plane->iframeno = -1;
+    plane->frameno = -1;
+    plane->animpause = -1;
+    plane->framespd = 30;
+    while (plane->anim && plane->animpause != -256) {
         pumpEvents();
         mouse_key_read();
         GAME_STATE.blink_counter += g_timing.ticks;
@@ -110,13 +110,13 @@ void airstrike_anim(int opt)
             strike_fade_in(8,menu_palette);
             damp_loc.fadedout = 0;
         }
-        MOTION(plane).vpn += g_timing.g_frame_dt*45.0;
+        plane->vpn += g_timing.g_frame_dt*45.0;
         animate_alien(plane);
-        transformPoint(TRANSFORM(plane).rmat,&plane->model->refs[0],&lookpos);
-        transformPoint(TRANSFORM(plane).rmat,&plane->model->refs[1],&campos);
+        transformPoint(plane->rmat,&plane->model->refs[0],&lookpos);
+        transformPoint(plane->rmat,&plane->model->refs[1],&campos);
         airstrike_camera(&campos,&lookpos);
-        VIEW.vpn_ang = MOTION(plane).vpn;
-        VIEW.vpn_final_sin_zang = sind(sind(MOTION(plane).vpn*1.75)*5.0);
+        VIEW.vpn_ang = plane->vpn;
+        VIEW.vpn_final_sin_zang = sind(sind(plane->vpn*1.75)*5.0);
         for (eye = 0; eye < 2; eye++) {
             matdef **old_textures;
             if (GAME_STATE.stereo) {
@@ -135,7 +135,7 @@ void airstrike_anim(int opt)
             old_textures = materials.matdefindx;
             materials.matdefindx = plane->model->matlkup;
             DRAW_objects(plane->model->objlist,plane->model->numobjs,
-                             TRANSFORM(plane).tform,HIDE_FLAGS(plane));
+                             plane->tform,plane->objhideflags);
             materials.matdefindx = old_textures;
             end_batch(&main_batch);
             end_scene();

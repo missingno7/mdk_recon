@@ -1,5 +1,6 @@
 #include "backend.h"
 #include "gl.h"
+#include <string.h>
 #ifdef _WIN32
 #include "ddraw_pc.h"
 /* The original performance page asks about dedicated DirectDraw memory. */
@@ -67,7 +68,9 @@ unsigned short *screen_pixels(void)
 
 void lockFrame(unsigned short **pixels, int *pitch)
 {
-    *pixels = screen_pixels() + video_top * 640 + video_left;
+    /* Freefall passes the address of Landscape.frame, a packed pointer. */
+    unsigned short *start = screen_pixels() + video_top * 640 + video_left;
+    memcpy(pixels, &start, sizeof start);
     *pitch = 1280;
     if (gl_enabled && video.fill)
         gl_frame_lock(true);

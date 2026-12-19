@@ -1,14 +1,5 @@
-/* Inferred path main/timer.c from the TU map. No retail source path in this range. */
 #include <stdio.h>
 #include <string.h>
-
-/* Mac spellings with the established PC linkage names. */
-
-#define TIMER_update_framerate timer_frame
-
-#define TIMER_fillout_framerate timer_compute
-#define TIMER_wait_frame finish_frame
-
 
 #include "mdk.h"
 #include "mdkstate.h"
@@ -23,9 +14,8 @@ unsigned time_ms(void);
 void lockFrame(unsigned short **, int *);
 void unlockFrame(void);
 void gf_text(int, int, int, char *);
-typedef Timing FrameTimer;
-void TIMER_do_framerate(FrameTimer *);
-void TIMER_fillout_framerate(FrameTimer *);
+void TIMER_do_framerate(Timing *);
+void timer_compute(Timing *);
 
 #include "inasm_cpu.h"
 
@@ -41,15 +31,15 @@ void TIMER_fillout_framerate(FrameTimer *);
 #define SECONDS_PER_FRAME (1.0f / 30.0f)
 /* Initializer order is raw ticks, frame ticks, 120 Hz units, smoothed ticks, seconds and remainder. */
 #define INITIAL_TIMING {1, 1, 4, 1, SECONDS_PER_FRAME, 0}
-static FrameTimer playback = INITIAL_TIMING;
-FrameTimer g_timing = INITIAL_TIMING;
+static Timing playback = INITIAL_TIMING;
+Timing g_timing = INITIAL_TIMING;
 static int skipped = 0;
 static unsigned last_ms = 0, next_ms = 0;
 static unsigned used = 0, start_cycles = 0;
 static char profile_names[32][16];
 static unsigned profile_cycles[32];
 
-void zap_framerate(FrameTimer *t)
+void zap_framerate(Timing *t)
 {
     t->raw_ticks = 1;
     t->dt_ticks = 1;
@@ -59,7 +49,7 @@ void zap_framerate(FrameTimer *t)
     t->remainder = 0;
 }
 
-void TIMER_update_framerate(void)
+void timer_frame(void)
 {
     char message[256];
 
@@ -69,10 +59,10 @@ void TIMER_update_framerate(void)
         if (!SAVE_ReadPacket(RATE, &g_timing.units120)) {
             sprintf(message, "FATAL - cannot find framerate");
             debug_error(message);
-            memcpy(&g_timing, &playback, sizeof(FrameTimer));
+            memcpy(&g_timing, &playback, sizeof(Timing));
             return;
         }
-        TIMER_fillout_framerate(&g_timing);
+        timer_compute(&g_timing);
         demo.recorded_units120 += g_timing.units120;
         demo.playback_units120 += playback.units120;
         if (demo.recorded_units120 > demo.playback_units120) {
@@ -96,7 +86,7 @@ void TIMER_update_framerate(void)
     }
 }
 
-void TIMER_do_framerate(FrameTimer *t)
+void TIMER_do_framerate(Timing *t)
 {
     unsigned now = time_ms();
 
@@ -119,12 +109,12 @@ void TIMER_do_framerate(FrameTimer *t)
         }
     }
     t->units120 = (now - last_ms) * TIMER_UNITS_PER_SECOND / 1000;
-    TIMER_fillout_framerate(t);
+    timer_compute(t);
     last_ms += t->units120 * (1000.0 / 120.0);
     next_ms = last_ms + TIMER_MIN_FRAME_MS;
 }
 
-void TIMER_fillout_framerate(FrameTimer *t)
+void timer_compute(Timing *t)
 {
     t->raw_ticks = t->units120 * 0.25;
     t->dt_ticks = t->dt_ticks * 0.75 + t->raw_ticks * 0.25;
@@ -143,7 +133,7 @@ void TIMER_fillout_framerate(FrameTimer *t)
     }
 }
 
-void TIMER_wait_frame(void)
+void finish_frame(void)
 {
     int saved_mode = GAME_STATE.timer_mode;
     int saved_draw = GAME_STATE.drawscreen;

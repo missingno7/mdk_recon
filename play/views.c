@@ -120,8 +120,8 @@ VIEW(g_dti,          level_dti,         0);
 
 /* timer.c at 491e14. tr_bull.c, tr_alien.c and fan.c read the Timing
  * prefix of the initialized FrameTimer, before its remainder. */
-VIEW(g_frame_ticks,    g_timing.g_frame_ticks,     4);
-VIEW(g_frame_dt_ticks, g_timing.g_frame_dt_ticks, 12);
+VIEW(g_frame_ticks,    g_timing.ticks,             4);
+VIEW(g_frame_dt_ticks, g_timing.dt_ticks,          12);
 VIEW(g_frame_dt,       g_timing.g_frame_dt,       16);
 
 /* palette.c at 4922c4. muse5.c and traverse.c clear the intensity. */

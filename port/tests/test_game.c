@@ -65,6 +65,17 @@ static void test_records(void)
     SaveRecord r = {buffer, 0, 1};
     alien_data a = {0}, b = {0};
     alien_data commander = {.saveId = 123};
+    a.pos.x = 2.5f;
+    a.minsx = 21;
+    a.rmat[11] = -3.0f;
+    a.pathidx = 4.5f;
+    a.lastpos.y = 7.0f;
+    a.timers[4] = -2;
+    a.limitbox.max.z = 17.0f;
+    a.stuckcnt = 3;
+    a.stuckdcnt = 11;
+    a.stuckdiff.x = 0.5f;
+    a.detached_parts = 0x80000001u;
     a.arena = arenas + 1;
     a.flags = 0x100000;
     a.commander = &commander;
@@ -75,10 +86,17 @@ static void test_records(void)
     a.door.hideOpen = 17;
     a.commands[3] = (char *)commands + 243;
     record_alien(&r, &a);
+    /* These offsets belong to the packed 814-byte PC record. */
+    CHECK(mdk_u32le(buffer + 100) == 21 && mdk_u16le(buffer + 628) == 0xfffe);
+    CHECK(buffer[672] == 3 && buffer[673] == 11 && mdk_u32le(buffer + 716) == 0x80000001u);
     CHECK(mdk_u32le(buffer + 96) == 1126 && mdk_u32le(buffer + 312) == 123);
     CHECK(mdk_u32le(buffer + 802) == 243 && mdk_u32le(buffer + 810) == 17);
     r.reading = 1;
     record_alien(&r, &b);
+    CHECK(b.pos.x == 2.5f && b.minsx == 21 && b.rmat[11] == -3.0f);
+    CHECK(b.pathidx == 4.5f && b.lastpos.y == 7.0f && b.timers[4] == -2);
+    CHECK(b.limitbox.max.z == 17.0f && b.stuckcnt == 3 && b.stuckdcnt == 11);
+    CHECK(b.stuckdiff.x == 0.5f && b.detached_parts == 0x80000001u);
     CHECK(r.valid && b.arena == arenas + 1 && b.newarena == NULL && b.commander_id == 123);
     CHECK(b.door.otherArena == arenas && b.door.radius == 1.5f && b.door.flags == 61 && b.door.delay == 75);
     CHECK(b.door.hideOpen == 17 && b.commands[3] == a.commands[3]);

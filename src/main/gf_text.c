@@ -1,4 +1,3 @@
-/* Inferred path main/gf_text.c from the TU map. No retail source path in this range. */
 #include <string.h>
 #include <stdio.h>
 #include <ctype.h>
@@ -11,12 +10,6 @@
 #define BIG_GLYPH_ASCENT 26
 #define SMALL_GLYPH_SPACE 4
 #define BIG_GLYPH_SPACE 6
-
-/* Mac spellings with the established PC linkage names. */
-
-#define gf_text_findok lookup_string
-
-
 
 #pragma pack(1)
 /* Each variable-width font starts with a table of byte offsets. */
@@ -61,7 +54,7 @@ char *gf_text_find(const char *indx)
     return NULL;
 }
 
-char *gf_text_findok(char *indx)
+char *lookup_string(char *indx)
 {
     int name[3], ntext, offset;
     unsigned char *fptr;
@@ -87,7 +80,7 @@ char *gf_text_findok(char *indx)
 
 char *lookup_or_default(char *indx, char *fallback)
 {
-    char *result = gf_text_findok(indx);
+    char *result = lookup_string(indx);
     return result ? result : fallback;
 }
 
@@ -192,43 +185,41 @@ void gf_text_bigleft(int highlight, int left, int y, char *text)
     if (!fonts_ready)
         gf_font_init();
 #ifdef MDK_NATIVE
-    /* A successful native text draw skips the PC glyph loop and shares its highlight handling. */
-    if (native2d_text(fontbig, 6, left, y, text, 1, &x)) goto highlight_text;
+    if (!native2d_text(fontbig, BIG_GLYPH_SPACE, left, y, text, 1, &x))
 #endif
-    lockFrame(&frame, &pitch);
-    pitch >>= 1;
-    x = left;
-    while (*text) {
-        k = *text++;
-        offset = *(int *)(fontbig + k * 4);
-        if (!offset)
-            x += 6;
-        else {
-            g = (Glyph *)(fontbig + offset);
-            above = g->above;
-            below = g->below;
-            h = above + below + 1;
-            w = g->width;
-            row = y - above;
-            dest = frame + row * pitch;
-            dest += x;
-            src = g->pixels;
-            for (i = 0; i < h; i++) {
-                for (j = 0; j < w; j++) {
-                    if (*src)
-                        *dest = palette_remap[*src];
-                    ++src;
-                    ++dest;
+    {
+        lockFrame(&frame, &pitch);
+        pitch >>= 1;
+        x = left;
+        while (*text) {
+            k = *text++;
+            offset = *(int *)(fontbig + k * 4);
+            if (!offset)
+                x += BIG_GLYPH_SPACE;
+            else {
+                g = (Glyph *)(fontbig + offset);
+                above = g->above;
+                below = g->below;
+                h = above + below + 1;
+                w = g->width;
+                row = y - above;
+                dest = frame + row * pitch;
+                dest += x;
+                src = g->pixels;
+                for (i = 0; i < h; i++) {
+                    for (j = 0; j < w; j++) {
+                        if (*src)
+                            *dest = palette_remap[*src];
+                        ++src;
+                        ++dest;
+                    }
+                    dest += pitch - w;
                 }
-                dest += pitch - w;
+                x += w;
             }
-            x += w;
         }
+        unlockFrame();
     }
-    unlockFrame();
-#ifdef MDK_NATIVE
-highlight_text:
-#endif
     if (highlight)
         gf_text_highlight(left, y - BIG_GLYPH_ASCENT, x, y + 5);
 }
@@ -274,43 +265,42 @@ void gf_text_smallleft(int highlight, int left, int y, char *s)
         gf_font_init();
     x = left;
 #ifdef MDK_NATIVE
-    if (native2d_text(fontsml, 4, left, y, s, 1, &x)) goto highlight_text;
+    if (!native2d_text(fontsml, SMALL_GLYPH_SPACE, left, y, s, 1, &x))
 #endif
-    lockFrame(&frame, &pitch);
-    pitch >>= 1;
-    text = s;
-    while (*text) {
-        k = *text++;
-        k *= 4;
-        offset = *(int *)(fontsml + k);
-        if (!offset)
-            x += 4;
-        else {
-            g = (Glyph *)(fontsml + offset);
-            above = g->above;
-            below = g->below;
-            h = above + below + 1;
-            w = g->width;
-            row = y - above;
-            row *= pitch;
-            dest = frame + row + x;
-            src = g->pixels;
-            for (i = 0; i < h; i++) {
-                for (j = 0; j < w; j++) {
-                    if (*src)
-                        *dest = palette_remap[*src];
-                    ++src;
-                    ++dest;
+    {
+        lockFrame(&frame, &pitch);
+        pitch >>= 1;
+        text = s;
+        while (*text) {
+            k = *text++;
+            k *= 4;
+            offset = *(int *)(fontsml + k);
+            if (!offset)
+                x += SMALL_GLYPH_SPACE;
+            else {
+                g = (Glyph *)(fontsml + offset);
+                above = g->above;
+                below = g->below;
+                h = above + below + 1;
+                w = g->width;
+                row = y - above;
+                row *= pitch;
+                dest = frame + row + x;
+                src = g->pixels;
+                for (i = 0; i < h; i++) {
+                    for (j = 0; j < w; j++) {
+                        if (*src)
+                            *dest = palette_remap[*src];
+                        ++src;
+                        ++dest;
+                    }
+                    dest += pitch - w;
                 }
-                dest += pitch - w;
+                x += w;
             }
-            x += w;
         }
+        unlockFrame();
     }
-    unlockFrame();
-#ifdef MDK_NATIVE
-highlight_text:
-#endif
     if (highlight) {
         above = SMALL_GLYPH_ASCENT;
         below = 2;
@@ -351,50 +341,49 @@ void gf_text_bigleft_zoom(int highlight, int left, int y, char *text, float zoom
     }
     x = left;
 #ifdef MDK_NATIVE
-    if (native2d_text(fontbig, 6, left, y, text, zoom, &x)) goto highlight_text;
+    if (!native2d_text(fontbig, BIG_GLYPH_SPACE, left, y, text, zoom, &x))
 #endif
-    lockFrame(&frame, &pitch);
-    pitch >>= 1;
-    while (*text) {
-        offset = ((int *)fontbig)[(unsigned char)*text++];
-        if (!offset)
-            x += 6 * zoom;
-        else {
-            g = (Glyph *)(fontbig + offset);
-            above = g->above;
-            below = g->below;
-            w = g->width;
-            h = above + below + 1;
-            top = y - g->above * zoom;
-            dx = dy = 65536.0f / zoom;
-            start = (above << 16) - (y - top) * dy;
-            line = frame + top * pitch + x;
-            src = g->pixels;
-            for (v = start; v < (h << 16); v += dy) {
-                dest = line;
-                if (v > 0) {
-                    offset = v >> 16;
-                    offset *= g->width;
-                    row = src + offset;
-                } else
-                    row = src;
-                for (u = 0; u < (w << 16); u += dx) {
-                    pixel = row[u >> 16];
-                    if (pixel)
-                        *dest = palette_remap[pixel];
-                    ++dest;
+    {
+        lockFrame(&frame, &pitch);
+        pitch >>= 1;
+        while (*text) {
+            offset = ((int *)fontbig)[(unsigned char)*text++];
+            if (!offset)
+                x += BIG_GLYPH_SPACE * zoom;
+            else {
+                g = (Glyph *)(fontbig + offset);
+                above = g->above;
+                below = g->below;
+                w = g->width;
+                h = above + below + 1;
+                top = y - g->above * zoom;
+                dx = dy = 65536.0f / zoom;
+                start = (above << 16) - (y - top) * dy;
+                line = frame + top * pitch + x;
+                src = g->pixels;
+                for (v = start; v < (h << 16); v += dy) {
+                    dest = line;
+                    if (v > 0) {
+                        offset = v >> 16;
+                        offset *= g->width;
+                        row = src + offset;
+                    } else
+                        row = src;
+                    for (u = 0; u < (w << 16); u += dx) {
+                        pixel = row[u >> 16];
+                        if (pixel)
+                            *dest = palette_remap[pixel];
+                        ++dest;
+                    }
+                    line += pitch;
                 }
-                line += pitch;
+                x += w * zoom;
             }
-            x += w * zoom;
         }
+        unlockFrame();
     }
-    unlockFrame();
-#ifdef MDK_NATIVE
-highlight_text:
-#endif
     if (highlight)
-        gf_text_highlight(left, y - 26 * zoom, (float)x, y + 5 * zoom);
+        gf_text_highlight(left, y - BIG_GLYPH_ASCENT * zoom, (float)x, y + 5 * zoom);
 }
 
 void gf_text_bigcen_zoom(int highlight, int y, char *text, float zoom)

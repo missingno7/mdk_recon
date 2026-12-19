@@ -4,15 +4,11 @@
 #include "tr_damp.h"
 
 
-/* PS1 spelling where the PC operations also identify the object. */
-#define dampyvpn target_yaw
-#define dampyloc target_position
-
 /* Alien interpreter call depth and per-update instruction budget. */
 #define GOSUB_LIMIT 4
 #define MAX_SCRIPT_OPS 1000
 
-/* PC views within the shared alien_data record. */
+/* Interpreter state in alien_data.vars and alien_data.limits. */
 #pragma pack(1)
 typedef struct { float vars[4]; int flags, depth; } ScriptVars;
 typedef struct {
@@ -29,6 +25,5 @@ typedef union { Point3D delta; float offset[3]; } LocalHit;
 #define SCRIPT(a) (*(ScriptVars *)(a)->vars)
 #define STUCK(a) (*(StuckState *)(a)->limits)
 #define ID(a) ((a)->soundFrame >> 16)
-#define TIMERS(a) ((short *)(a)->timers)
 
 #endif

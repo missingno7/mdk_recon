@@ -332,7 +332,7 @@ void draw_alien(BspObject *object)
 {
     alien_data *alien = object->owner.alien;
     badguy *model = alien->model;
-    float *matrix = TRANSFORM(alien).tform;
+    float *matrix = alien->tform;
     matdef **saved_mats;
     matdef *saved_frame;
     int i;
@@ -545,7 +545,7 @@ int setup_alien_draw(alien_data *alien)
         if (!(alien->objhideflags & (1UL << rn)))
             CalculateObjectTFBBOX(&alien->bbox, &model->objlist[rn], alien->rmat);
     }
-    matmult(VIEW.orth_mat[0], alien->rmat, TRANSFORM(alien).tform);
+    matmult(VIEW.orth_mat[0], alien->rmat, alien->tform);
 
     alien->minsx = alien->minsy = 999999;
     alien->maxsx = alien->maxsy = -999999;
@@ -1893,6 +1893,7 @@ void trun_holodamp(alien_data *a)
     }
 }
 
+/* Byte 16 is the low byte of the script flags after the four float variables. */
 void trun_seal(alien_data *a)
 {
     if (a->vars[16] & 1) {
@@ -2271,10 +2272,10 @@ alien_data *GenerateBonesAirstrike(void)
     arena_struct *arena = damp_loc.arena;
     float dx;
     alien_data *a;
+    /* Each airstrike overwrites the same five-key path. PathData is byte-packed. */
     static unsigned char bp[256];
     PathData *path;
     Point3D delta, step;
-    /* Group the approach points to keep their adjacent frame slots. */
     struct { Point3D start, collision; } approach;
     float dy;
     PosKey key[5];

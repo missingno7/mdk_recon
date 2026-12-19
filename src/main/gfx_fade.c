@@ -11,7 +11,7 @@ void gfx_setfade(float ratio, byte *source_base, byte red, byte green, byte blue
     int count = 256;
     int inverse = 256 - weight;
 
-    while (--count != -1) {
+    while (count--) {
         dest[0] = (red * inverse + source[0] * weight) >> 8;
         dest[1] = (green * inverse + source[1] * weight) >> 8;
         dest[2] = (blue * inverse + source[2] * weight) >> 8;
@@ -30,7 +30,7 @@ void gfx_makefade(float ratio, byte *source_base, byte red, byte green, byte blu
     int count = 256;
     int inverse = 256 - weight;
 
-    while (--count != -1) {
+    while (count--) {
         dest[0] = (red * inverse + source[0] * weight) >> 8;
         dest[1] = (green * inverse + source[1] * weight) >> 8;
         dest[2] = (blue * inverse + source[2] * weight) >> 8;
@@ -48,7 +48,7 @@ void gfx_makecrossfade(float ratio, byte *first_base, byte *second_base, byte *d
     int count = 256;
     int inverse = 256 - weight;
 
-    while (--count != -1) {
+    while (count--) {
         dest[0] = (first[0] * inverse + second[0] * weight) >> 8;
         dest[1] = (first[1] * inverse + second[1] * weight) >> 8;
         dest[2] = (first[2] * inverse + second[2] * weight) >> 8;

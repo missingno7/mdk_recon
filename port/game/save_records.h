@@ -155,14 +155,14 @@ static void record_alien(SaveRecord *r, alien_data *a)
 {
     if (r->reading) memset(a, 0, sizeof *a);
     WORDS(4, a, offsetof(alien_data, type), 2);
-    WORDS(16, a, offsetof(alien_data, motion), 20);
+    WORDS(16, a, offsetof(alien_data, pos), 20);
     ARENA(96, a->arena);
-    WORDS(100, a, offsetof(alien_data, bounds), 6);
+    WORDS(100, a, offsetof(alien_data, minsx), 6);
     WORDS(124, a, offsetof(alien_data, saveId), 26);
     SHORTS(228, a, offsetof(alien_data, iframeno), 2);
     WORDS(232, a, offsetof(alien_data, pathspd), 1);
     SCRIPT(236, a->path);
-    WORDS(240, a, offsetof(alien_data, pathState), 6);
+    WORDS(240, a, offsetof(alien_data, pathidx), 6);
     SCRIPT(264, a->cmdptr);
     SCRIPT(268, a->ordercmdptr);
     SCRIPT(272, a->death_command);
@@ -180,7 +180,7 @@ static void record_alien(SaveRecord *r, alien_data *a)
     SCRIPT(336, a->hitsound);
     SCRIPT(340, a->diesound);
     SCRIPT(348, a->ambname);
-    WORDS(384, a, offsetof(alien_data, collision), 39);
+    WORDS(384, a, offsetof(alien_data, lastpos), 39);
     BYTES(540, a, offsetof(alien_data, lost_part), 4);
     WORDS(544, a, offsetof(alien_data, hitCount), 4);
     SCRIPT(560, a->pauseloc);
@@ -192,10 +192,10 @@ static void record_alien(SaveRecord *r, alien_data *a)
     SHORTS(620, a, offsetof(alien_data, timers), 5);
     BYTES(630, a, offsetof(alien_data, gluePart), 2);
     ID(632, a->gluealien);
-    WORDS(636, a, offsetof(alien_data, limits), 9);
-    BYTES(672, a, offsetof(alien_data, movement), 2);
+    WORDS(636, a, offsetof(alien_data, limitbox), 9);
+    BYTES(672, a, offsetof(alien_data, stuckcnt), 2);
     SHORTS(674, a, offsetof(alien_data, max_hp), 1);
-    WORDS(676, a, offsetof(alien_data, moreLimits), 3);
+    WORDS(676, a, offsetof(alien_data, stuckdiff), 3);
     if (r->reading) {
         if (mdk_u32le(r->bytes + 688)) a->standface = &floorFace;
         if (mdk_u32le(r->bytes + 692)) a->standplane = &floorPlane;
@@ -205,7 +205,7 @@ static void record_alien(SaveRecord *r, alien_data *a)
     }
     ID(696, a->buddy);
     ARENA(700, a->newarena);
-    WORDS(704, a, offsetof(alien_data, lines), 4);
+    WORDS(704, a, offsetof(alien_data, touchscale), 4);
     BYTES(720, a, offsetof(alien_data, linecolour), 2);
     WORDS(722, a, offsetof(alien_data, line), 12);
     if (a->flags & 0x100000) {
