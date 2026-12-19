@@ -17,6 +17,8 @@ Rules (each edit is one place):
   block     remove the braces of a bare block that declares nothing
   return    remove `return;` at the very end of a void function
   empty     remove an empty statement `;;`
+  fraction  a long decimal that is exactly a ratio of small integers: `0.03333333333333333` -> `(1.0 / 30)`,
+            and `x * 0.14285714285714285` -> `x / 7.0` (the compiler turns a division by a constant into that product)
 
 Edits are tested one by one, then together; a set that fails together is split until the largest kept set is found.
 Rounds repeat because one removal exposes the next (nested casts). The result is written to --out (default
@@ -56,7 +58,7 @@ KEYWORD_TYPES = set('int char short long float double unsigned signed void struc
                     '__int64 far near __far __near'.split())
 CONTROL = set('if while for switch return sizeof do else case goto'.split())
 BINOPS = ('+', '-', '*', '/', '%', '&', '|', '^', '<<', '>>')
-RULES = ('cast', 'parens', 'compound', 'incr', 'index', 'block', 'return', 'empty')
+RULES = ('cast', 'parens', 'compound', 'incr', 'index', 'block', 'return', 'empty', 'fraction')
 
 
 class Tok:
@@ -144,6 +146,18 @@ def spell(toks, a, b):
     return ' '.join(t.text for t in toks[a:b])
 
 
+def as_fraction(literal):
+    """`(p.0 / q)` when a long decimal double literal is exactly p/q for small p and q, else None."""
+    if not re.fullmatch(r"\d*\.\d{10,}", literal):
+        return None
+    value = float(literal)
+    for q in range(2, 1001):
+        p = round(value*q)
+        if 0 < p <= 2000 and p % q and float(p)/q == value:
+            return f"({p}.0 / {q})"
+    return None
+
+
 def proposals(text, types, rules):
     """[(start, end, replacement, rule, note)] on the text; they may overlap, the rounds sort that out."""
     toks = lex(text)
@@ -178,6 +192,15 @@ def proposals(text, types, rules):
         for i in range(lo+1, hi):
             t = toks[i]
             prev, nxt = toks[i-1], toks[i+1]
+            if 'fraction' in rules and t.kind == 'num':
+                frac = as_fraction(t.text)
+                if frac:
+                    inside = prev.text == '(' and nxt.text == ')'              # already parenthesised: keep one pair
+                    add(t.start, t.end, frac[1:-1] if inside else frac, 'fraction', i)
+                    # `x * 0.142857...` is what this compiler makes of `x / 7.0`: offer the division itself
+                    a, b = (i-1, i+1) if inside else (i, i)
+                    if frac.startswith('(1.0 / ') and toks[a-1].kind == 'op' and toks[a-1].text == '*':
+                        add(toks[a-1].start, toks[b].end, '/ '+frac[7:-1]+'.0', 'fraction', i)
             if t.kind == 'op' and t.text == '(' and i in pair:
                 j = pair[i]
                 after = toks[j+1] if j+1 <= hi else None
@@ -440,8 +463,6 @@ def main():
     root = Path(__file__).resolve().parents[1]
     start = Path(a.file) if a.file else root/a.tu
     text = start.read_bytes().decode('latin-1')
-    if '\r' in text:
-        raise SystemExit('source has CR line ends')
     work = Path(tempfile.mkdtemp(prefix='t', dir=str((root/'build'/'tidy').resolve()) if (root/'build'/'tidy').is_dir() or not (root/'build'/'tidy').mkdir(parents=True) else None))
     try:
         project = Project(a.tu, work)

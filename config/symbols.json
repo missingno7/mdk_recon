@@ -9430,16 +9430,16 @@
   "STREAM_init": {
    "va": "00433b50",
    "kind": "func",
-   "status": "confirmed",
-   "evidence": "Mac and PS1 high 00433b50. Body clears level memory, messages and frames then sets up textures 433c21, loads sounds and HUD bitmaps 433e93.",
-   "provenance": "original",
+   "status": "matched",
+   "evidence": "src/main/stream.c STREAM_init_ full extent 3168",
+   "provenance": "promote / src/main/stream.c",
    "aliases": [],
-   "tu": "src/main/options.c",
+   "tu": "src/main/stream.c",
    "previous": {
     "va": "00433b50",
     "kind": "func",
-    "status": "hypothesis",
-    "evidence": "research/mac/pc_names.csv#00433b50 STREAM_init high | research/crosswalk/names.csv#00433b50 STREAM_init high | src/main/options.c options_action_ field 00426a5e, addend 00000000",
+    "status": "confirmed",
+    "evidence": "Mac and PS1 high 00433b50. Body clears level memory, messages and frames then sets up textures 433c21, loads sounds and HUD bitmaps 433e93.",
     "provenance": "original",
     "aliases": [],
     "tu": "src/main/options.c",
@@ -9447,23 +9447,38 @@
      "va": "00433b50",
      "kind": "func",
      "status": "hypothesis",
-     "evidence": "src/main/options.c options_action_ field 00426a5e, addend 00000000",
-     "provenance": "promote / src/main/options.c",
+     "evidence": "research/mac/pc_names.csv#00433b50 STREAM_init high | research/crosswalk/names.csv#00433b50 STREAM_init high | src/main/options.c options_action_ field 00426a5e, addend 00000000",
+     "provenance": "original",
      "aliases": [],
      "tu": "src/main/options.c",
      "previous": {
       "va": "00433b50",
       "kind": "func",
-      "status": "original-candidate",
-      "evidence": "MAIN.SYM STREAM_init via research/crosswalk/ | shared 'BONESANIM', 'GUNTANIM', 'KURTANIM', 'PROFSHIP' | calls make_xform_deg_xyzs, setup_one_ob, alloc_enemy, make_enemy_clone, HUD_ReadBitmaps, SOUND_SpotEffectDup et al. | shared immediates 0x6630, 0x18000",
-      "provenance": "research/crosswalk high",
-      "aliases": []
+      "status": "hypothesis",
+      "evidence": "src/main/options.c options_action_ field 00426a5e, addend 00000000",
+      "provenance": "promote / src/main/options.c",
+      "aliases": [],
+      "tu": "src/main/options.c",
+      "previous": {
+       "va": "00433b50",
+       "kind": "func",
+       "status": "original-candidate",
+       "evidence": "MAIN.SYM STREAM_init via research/crosswalk/ | shared 'BONESANIM', 'GUNTANIM', 'KURTANIM', 'PROFSHIP' | calls make_xform_deg_xyzs, setup_one_ob, alloc_enemy, make_enemy_clone, HUD_ReadBitmaps, SOUND_SpotEffectDup et al. | shared immediates 0x6630, 0x18000",
+       "provenance": "research/crosswalk high",
+       "aliases": []
+      },
+      "witness": {
+       "public": "options_action_",
+       "site": 4352606,
+       "target": 4406096
+      }
      },
      "witness": {
       "public": "options_action_",
       "site": 4352606,
       "target": 4406096
-     }
+     },
+     "name_class": "original"
     },
     "witness": {
      "public": "options_action_",
@@ -9471,11 +9486,6 @@
      "target": 4406096
     },
     "name_class": "original"
-   },
-   "witness": {
-    "public": "options_action_",
-    "site": 4352606,
-    "target": 4406096
    },
    "name_class": "original"
   },

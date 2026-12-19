@@ -25,14 +25,14 @@ StreamSurface *stream_background_surface = NULL;
 typedef char StreamColourSize[(sizeof(void *) != 4 || (sizeof(StreamColour) == 4)) ? 1 : -1];
 
 /* 00433b50 */
-/* UNRESOLVED: shape */ void STREAM_init(void)
+void STREAM_init(void)
 {
-    byte *data, lut[9];
-    byte palette[256][4];
-    int width, height, i, n, j, steps;
+    byte lut[9];
+    byte *data;
+    int iw, ih, i;
 
     memblock_reset_level();
-    if (stereo_enabled)
+    if (GAME_STATE.stereo_enabled)
         set_stereo_distance(3);
     FlushMessageQueue();
     clearVideo();
@@ -57,7 +57,7 @@ typedef char StreamColourSize[(sizeof(void *) != 4 || (sizeof(StreamColour) == 4
     binfile_get_raw("PAL", &data);
     memcpy(stream.lut + 192, data + 192, 576);
     memcpy(stream.lut, menu_palette, 192);
-    binfile_get_bmsz("BG", &width, &height, &i, &stream.bg);
+    binfile_get_bmsz("BG", &iw, &ih, &i, &stream.bg);
     binfile_get_bmsz("PLANET", &stream.planetdims[0], &stream.planetdims[1],
                        &stream.planetdims[2], &stream.planetbmp);
     LOAD_STREAM_SOUND(stream.wind, "WIND", 1);
@@ -72,7 +72,7 @@ typedef char StreamColourSize[(sizeof(void *) != 4 || (sizeof(StreamColour) == 4
     LOAD_STREAM_SOUND(stream.hurt[5], "HURT6", 0);
     LOAD_STREAM_SOUND(stream.hurt[6], "HURT7", 0);
     SOUND_SetSphereSpace();
-    binfile_get_bmsz("LIGHT", &width, &height, &i, &stream.lightbmp);
+    binfile_get_bmsz("LIGHT", &iw, &ih, &i, &stream.lightbmp);
     HUD_ReadBitmaps(hud_bitmap_names);
 
     LOAD_STREAM_MODEL(enemies[1], "KURT");
@@ -105,9 +105,8 @@ typedef char StreamColourSize[(sizeof(void *) != 4 || (sizeof(StreamColour) == 4
     stream_light.bitmap = stream.lightbmp;
     stream_light.texture = NULL;
     create_texture(&stream_light);
-    game_state = 5;
-
-    switch (FIELD(skill)) {
+    GAME_STATE.game_state = 5;
+    switch (config.skill) {
     case 0:
         stream.maxdangles = GAME_STATE.level_index + 6.0;
         stream.maxradius = 17.0 - (GAME_STATE.level_index >> 1);
@@ -124,7 +123,7 @@ typedef char StreamColourSize[(sizeof(void *) != 4 || (sizeof(StreamColour) == 4
         stream.minradius = 10.0 - (GAME_STATE.level_index >> 1);
         break;
     }
-    stream.currentviewdepth = stream.currentcreatedepth = 0;
+    stream.currentcreatedepth = stream.currentviewdepth = 0;
     stream.mats[0][0] = stream.mats[0][5] = stream.mats[0][10] = 1.0f;
     stream.radius = 10.0f;
     stream.currentcolour = rand() & 63;
@@ -135,49 +134,57 @@ typedef char StreamColourSize[(sizeof(void *) != 4 || (sizeof(StreamColour) == 4
     zap_framerate(&g_timing);
 
     light_luts = memblock_level(6 * 64 * 256);
-    for (i = 0; i < 256; i++) {
-        palette[i][0] = stream.lut[i * 3 + 2];
-        palette[i][1] = stream.lut[i * 3 + 1];
-        palette[i][2] = stream.lut[i * 3];
-    }
-    COL_GeneratePaletteTree(&bones_palette_tree, palette[0]);
-    lut[0] = colour_ramp[0].red;
-    lut[1] = colour_ramp[0].green;
-    lut[2] = colour_ramp[0].blue;
-    n = 0;
-    i = 0;
-    while (i < 64) {
-        n++;
-        lut[3] = colour_ramp[n].red;
-        lut[4] = colour_ramp[n].green;
-        lut[5] = colour_ramp[n].blue;
-        if (!lut[3] && !lut[4] && !lut[5])
-            break;
-        steps = colour_ramp[n].steps;
-        for (j = 0; j < steps; j++) {
-            lut[6] = (lut[0] * (steps - j) + lut[3] * j) / steps;
-            lut[7] = (lut[1] * (steps - j) + lut[4] * j) / steps;
-            lut[8] = (lut[2] * (steps - j) + lut[5] * j) / steps;
-            STORE_STREAM_CHANNEL(0);
-            STORE_STREAM_CHANNEL(1);
-            STORE_STREAM_CHANNEL(2);
-            glass_rgba_or_stream_alpha.stream[i].rgba[3] = 90;
-            glass_rgba_or_stream_alpha.stream[i + 64].rgba[3] = 85;
-            glass_rgba_or_stream_alpha.stream[i + 128].rgba[3] = 80;
-            glass_rgba_or_stream_alpha.stream[i + 192].rgba[3] = 60;
-            glass_rgba_or_stream_alpha.stream[i + 256].rgba[3] = 40;
-            glass_rgba_or_stream_alpha.stream[i + 320].rgba[3] = 15;
-            MAKE_STREAM_LUT(0, 90);
-            MAKE_STREAM_LUT(1, 85);
-            MAKE_STREAM_LUT(2, 80);
-            MAKE_STREAM_LUT(3, 60);
-            MAKE_STREAM_LUT(4, 40);
-            MAKE_STREAM_LUT(5, 15);
-            i++;
+    {
+        byte templut[1024];
+
+        for (i = 0; i < 256; i++) {
+            templut[i * 4] = stream.lut[i * 3 + 2];
+            templut[i * 4 + 1] = stream.lut[i * 3 + 1];
+            templut[i * 4 + 2] = stream.lut[i * 3];
         }
-        lut[0] = lut[3];
-        lut[1] = lut[4];
-        lut[2] = lut[5];
+        COL_GeneratePaletteTree(&bones_palette_tree, templut);
+    }
+    {
+        int n, j, steps;
+
+        lut[0] = colour_ramp[0].red;
+        lut[1] = colour_ramp[0].green;
+        lut[2] = colour_ramp[0].blue;
+        n = 0;
+        i = 0;
+        while (i < 64) {
+            n++;
+            lut[3] = colour_ramp[n].red;
+            lut[4] = colour_ramp[n].green;
+            lut[5] = colour_ramp[n].blue;
+            if (!lut[3] && !lut[4] && !lut[5])
+                break;
+            steps = colour_ramp[n].steps;
+            for (j = 0; j < steps; j++) {
+                lut[6] = (lut[0] * (steps - j) + lut[3] * j) / steps;
+                lut[7] = (lut[1] * (steps - j) + lut[4] * j) / steps;
+                lut[8] = (lut[2] * (steps - j) + lut[5] * j) / steps;
+                STORE_STREAM_CHANNEL(0);
+                STORE_STREAM_CHANNEL(1);
+                STORE_STREAM_CHANNEL(2);
+                glass_rgba_or_stream_alpha.stream[i].rgba[3] = 90;
+                glass_rgba_or_stream_alpha.stream[i + 64].rgba[3] = 85;
+                glass_rgba_or_stream_alpha.stream[i + 128].rgba[3] = 80;
+                glass_rgba_or_stream_alpha.stream[i + 192].rgba[3] = 60;
+                glass_rgba_or_stream_alpha.stream[i + 256].rgba[3] = 40;
+                glass_rgba_or_stream_alpha.stream[i + 320].rgba[3] = 15;
+                MAKE_STREAM_LUT(0, 90);
+                MAKE_STREAM_LUT(1, 85);
+                MAKE_STREAM_LUT(2, 80);
+                MAKE_STREAM_LUT(3, 60);
+                MAKE_STREAM_LUT(4, 40);
+                MAKE_STREAM_LUT(5, 15);
+                i++;
+            }
+            lut[0] = lut[3];
+            lut[1] = lut[4];
+            lut[2] = lut[5];
+        }
     }
 
     VIEW.vrp.x = VIEW.vrp.y = VIEW.vrp.z = 0.0f;
@@ -193,6 +200,7 @@ typedef char StreamColourSize[(sizeof(void *) != 4 || (sizeof(StreamColour) == 4
                        stream.kurt->origin.x, stream.kurt->origin.y, stream.kurt->origin.z, stream.kurt->rmat);
     stream.kurt->scale = 1.0f;
     stream.kurt->anim = stream.fly_anim;
+    stream.kurt->flags |= 8;
     stream.kurt->iframeno = -1;
     stream.kurt->frameno = -1.0f;
     stream.kurt->animpause = -1;
@@ -201,7 +209,6 @@ typedef char StreamColourSize[(sizeof(void *) != 4 || (sizeof(StreamColour) == 4
     stream.kurt->vel.x = 0.0f;
     stream.kurt->vel.y = 1.0f;
     stream.kurt->vel.z = 0.0f;
-    stream.kurt->flags |= 8;
     if (stream.laststream) {
         stream.gunter = STREAM_GetAlien(stream.currentviewdepth + 5.0, stream.currentviewdepth + 5);
         stream.gunter->model = make_enemy_clone(&enemies[4]);
@@ -211,6 +218,8 @@ typedef char StreamColourSize[(sizeof(void *) != 4 || (sizeof(StreamColour) == 4
         make_xform_deg_xyzs(stream.gunter->tilt, stream.gunter->vpnz, stream.gunter->vpn, stream.gunter->scale,
                            stream.gunter->origin.x, stream.gunter->origin.y, stream.gunter->origin.z, stream.gunter->rmat);
         stream.gunter->scale = 1.0f;
+        stream.gunter->anim = stream.gunt_anim;
+        stream.gunter->flags |= 8;
         stream.gunter->iframeno = -1;
         stream.gunter->frameno = -1.0f;
         stream.gunter->animpause = -1;
@@ -219,8 +228,6 @@ typedef char StreamColourSize[(sizeof(void *) != 4 || (sizeof(StreamColour) == 4
         stream.gunter->vel.x = 0.0f;
         stream.gunter->vel.y = 1.0f;
         stream.gunter->vel.z = 0.0f;
-        stream.gunter->anim = stream.gunt_anim;
-        stream.gunter->flags |= 8;
     } else {
         stream.power150 = STREAM_GetAlien(stream.currentviewdepth + 16.0f, stream.currentviewdepth + 16);
         stream.power150->model = make_enemy_clone(&enemies[4]);
@@ -231,6 +238,7 @@ typedef char StreamColourSize[(sizeof(void *) != 4 || (sizeof(StreamColour) == 4
                            stream.power150->origin.x, stream.power150->origin.y, stream.power150->origin.z, stream.power150->rmat);
         stream.power150->scale = 1.0f;
         stream.power150->anim = stream.gunt_anim;
+        stream.power150->flags |= 8;
         stream.power150->iframeno = -1;
         stream.power150->frameno = -1.0f;
         stream.power150->animpause = -1;
@@ -239,7 +247,6 @@ typedef char StreamColourSize[(sizeof(void *) != 4 || (sizeof(StreamColour) == 4
         stream.power150->vel.x = 0.0f;
         stream.power150->vel.y = 1.0f;
         stream.power150->vel.z = 0.0f;
-        stream.power150->flags |= 8;
     }
     stream.windsound = SOUND_SpotEffectDup(stream.wind);
     end_frame();

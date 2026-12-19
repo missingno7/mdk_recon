@@ -1,0 +1,14 @@
+slot,size,value,first_write,reads,lifetime,source
+ebp-0x448,1024,templut[1024] (BGRx palette for COL_GeneratePaletteTree),00434116 loop,call 0043415d (lea ebp-0x444 = templut+4: first store index is eax=4),palette block only,byte templut[1024] in its own block (PS1 block 17)
+ebp-0x44,3,lut[0..2] start colour of the ramp interval,00434169,004341d7 00434230.. interpolation,ramp block,byte lut[9] (PS1)
+ebp-0x41,3,lut[3..5] end colour,0043418e,004341a3 004341df ..,ramp block,lut[9]
+ebp-0x3e,3,lut[6..8] interpolated colour; lut+6 passed to the six LUT calls,004341f9,00434232 lea 004342e7..,inner loop,lut[9]
+ebp-0x30,4,data (PS1: temp) out-parameter of binfile_get_raw,callee,00433c4c .. 00433f.. each load,whole head,byte *data (address taken)
+ebp-0x2c,4,iw out-parameter of binfile_get_bmsz,callee,never,head,int iw (address taken)
+ebp-0x28,4,ih,callee,never,head,int ih (address taken)
+ebp-0x24,4,i: aliens loop count; AddLayer loop; palette loop; ramp colour index 0..63,00433bc3,004342d7 .. 004343d2,whole function,int i (address taken: third bmsz out-parameter)
+ebp-0x20,4,compiler temporary: level_index >> 1 as integer for fild,0043464f 00434683 004346b6,fild next instruction,one switch arm,none (expression temporary home)
+ebp-0x1c,4,compiler induction value n*4 (ramp entry offset),00434171,00434182 004341bb,ramp loops,none: n is never stored; strength-reduced index of colour_ramp[n]
+ebp-0x18,4,steps (interval length; divisor and loop bound),004341c8,004341e7 004343b5,inner loop,int steps (register refused: all six used)
+esi,4,j,004341c6,inner loop,inner loop,int j
+edi,4,steps - j (compiler induction value; dec at 004343aa),004341d3,imul,inner loop,none
