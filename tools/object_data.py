@@ -648,7 +648,7 @@ def shared_storage(img, db, objects, used):
 def bss_order(objects, groups, strict, parts):
     """D34 order, cross-checked against the D32 partition. Never sort by proposed bases."""
     path = ROOT/"research/idata1/inputs.json"
-    if sha256_file(path)!="b03e6ef9bb95de39f682478cea15ee347bc8fe1bef8c2cc8044144a1597f1d59":
+    if sha256_file(path)!="0a068c6ef32d48bac841637a3a100e2b4fc7ca7e1521087f1a4b8250e342f246":
         raise ValueError("review changed D34 order inputs")
     sources = load_json(path)["sources"]
     order = [t for t in sorted(sources,key=lambda t:sources[t]["first"]) if t in parts]

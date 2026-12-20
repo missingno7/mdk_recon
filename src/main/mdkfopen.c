@@ -130,10 +130,10 @@ void mdk_file_copy(char *src, char *dst, Progress progress)
     FILE *in;
     FILE *out;
     char *buffer;
-    long total;
-    long bytes_left;
-    long bytes_copied;
-    long count;
+    int total;
+    int bytes_left;
+    int bytes_copied;
+    int count;
     struct stat info;
     struct utimbuf times;
 

@@ -13,19 +13,6 @@
 #define MDK_SEP '/'
 #endif
 
-#ifndef _WIN32
-/* The game compares names with the Watcom/MSVC spellings (posix_abi.h). */
-int stricmp(const char *a, const char *b)
-{
-    return strcasecmp(a, b);
-}
-
-int _stricmp(const char *a, const char *b)
-{
-    return strcasecmp(a, b);
-}
-#endif
-
 static char root[1024];
 
 static int is_file(const char *path)

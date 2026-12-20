@@ -802,7 +802,7 @@ int F3Dcompare(const sorty **s1, const sorty **s2)
 extern struct Batch main_batch;
 extern matdef *explosion_materials[];
 void STREAMER_Draw2(STREAMER *, float *);
-void DRAW_objects_nosort(Object *, int, float *, unsigned long);
+void DRAW_objects_nosort(Object *, int, float *, unsigned int);
 void FALL3D_RenderAliens(void)
 {
     alien_data *me = fall.kurt;
@@ -1348,7 +1348,7 @@ alien_data *FALL3D_HandleRadar(alien_data *me)
 
 #include "fall_radar.h"
 
-extern void *MemAllocLevelMsg(unsigned long, char *, char *, unsigned short);
+extern void *MemAllocLevelMsg(unsigned int, char *, char *, unsigned short);
 void FALL3D_SetupRadarModel(void)
 {
     Triangle *t;

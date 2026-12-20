@@ -1,7 +1,7 @@
 /* Inferred path: share/wintime.c. */
-__declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+__declspec(dllimport) unsigned int __stdcall timeGetTime(void);
 
-unsigned long time_ms(void)
+unsigned int time_ms(void)
 {
     return timeGetTime();
 }

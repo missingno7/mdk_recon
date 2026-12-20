@@ -7,15 +7,15 @@
 
 struct Batch *current_batch = NULL;
 unsigned int execute_render_state = 0;
-unsigned long execute_texture_handle = 0;
+unsigned int execute_texture_handle = 0;
 
 extern int max_batch_vertices, execute_buffer_bytes;
 extern ExecuteDevice *d3d_device;
 extern ExecuteViewport *d3d_viewport;
 extern int renderer_options;
 extern unsigned int device_caps;
-extern unsigned long alpha_shade_mode;
-extern unsigned long background_handle;
+extern unsigned int alpha_shade_mode;
+extern unsigned int background_handle;
 extern int video_left, video_top;
 
 extern int scene_count;
@@ -98,7 +98,7 @@ void d3d_reset_batch(struct Batch *batch)
     STATE(current_batch)->state = LIGHT_MATERIAL;
     /* Keep this scoped copy for the original Watcom instruction sequence. */
     {
-        unsigned long material = background_handle;
+        unsigned int material = background_handle;
         STATE(current_batch)->value = material;
     }
     ADVANCE(current_batch, ExecuteState);
@@ -136,7 +136,7 @@ void begin_batch(struct Batch *batch)
 
 void d3d_unlock_batch(struct Batch *batch)
 {
-    long result;
+    int result;
 
     if (!batch->locked)
         return;
@@ -155,7 +155,7 @@ void d3d_unlock_batch(struct Batch *batch)
 void end_batch(struct Batch *batch)
 {
     ExecuteData data;
-    long result;
+    int result;
 
     if (batch->locked) {
         INSTRUCTION(batch)->opcode = OP_EXIT;
@@ -198,11 +198,11 @@ void end_batch(struct Batch *batch)
 
 #define BACKDROP_MATERIAL(id) ((id) <= MATERIAL_BACKDROP_LAST && (id) >= MATERIAL_BACKDROP_FIRST)
 #define COLOR_WITH_ALPHA(color) \
-    (((unsigned long)(color).a << 24) | pack_rgb888((color).r, (color).g, (color).b))
+    (((unsigned int)(color).a << 24) | pack_rgb888((color).r, (color).g, (color).b))
 #define DIM_COLOR_WITH_ALPHA(color) \
-    (((unsigned long)(color).a << 24) | pack_rgb888((color).r >> 1, (color).g >> 1, (color).b >> 1))
+    (((unsigned int)(color).a << 24) | pack_rgb888((color).r >> 1, (color).g >> 1, (color).b >> 1))
 
-void d3d_set_material(int material, TextureSlot **texture, unsigned long *diffuse, int smooth)
+void d3d_set_material(int material, TextureSlot **texture, unsigned int *diffuse, int smooth)
 {
     ExecuteInstruction *state_header = NULL;
     unsigned int state, changed;
@@ -369,7 +369,7 @@ void d3d_backdrop_uv(TextureSlot *texture, int material, struct Vertex *vertex,
 
 /* Emit an empty triangle instruction when needed to align the next triangle data. */
 #define ALIGN_TRIANGLES() do { \
-    if (((unsigned long)current_batch->next_instruction & 7) == 0) \
+    if (((unsigned int)current_batch->next_instruction & 7) == 0) \
         EMIT_INSTRUCTION(current_batch, OP_TRIANGLE, ExecuteTriangle, 0); \
 } while (0)
 
@@ -408,8 +408,8 @@ void d3d_backdrop_uv(TextureSlot *texture, int material, struct Vertex *vertex,
     (out).v = (in).v * (v_scale); \
 } while (0)
 
-#define ARGB(color) (((unsigned long)(color).a << 24) | ((unsigned long)(color).r << 16) | \
-                     ((unsigned long)(color).g << 8) | (color).b)
+#define ARGB(color) (((unsigned int)(color).a << 24) | ((unsigned int)(color).r << 16) | \
+                     ((unsigned int)(color).g << 8) | (color).b)
 
 void d3d_submit_triangle(int unused_mode, int unused_shade, struct Vertex *a, struct Vertex *b,
                          struct Vertex *c, TexUV *uv_a, TexUV *uv_b, TexUV *uv_c,
@@ -417,7 +417,7 @@ void d3d_submit_triangle(int unused_mode, int unused_shade, struct Vertex *a, st
 {
     ExecuteVertex *out;
     float scale_v;
-    unsigned long color;
+    unsigned int color;
     TextureSlot *texture;
     float scale_u;
 
@@ -472,7 +472,7 @@ void d3d_submit_colored_triangle(struct Vertex *a, struct Vertex *b, struct Vert
 {
     struct Batch *batch;
     ExecuteVertex *out;
-    unsigned long color;
+    unsigned int color;
 
     if (material == MATERIAL_SKIP)
         return;
@@ -504,7 +504,7 @@ void d3d_submit_colored_triangle(struct Vertex *a, struct Vertex *b, struct Vert
 void d3d_submit_fan(struct Vertex *vertices, TexUV *uv, int material, int count)
 {
     ExecuteVertex *out;
-    unsigned long color;
+    unsigned int color;
     TextureSlot *texture;
     int i;
 
@@ -572,7 +572,7 @@ void d3d_submit_colored_fan(struct Vertex *vertices, RenderColor *colors, int ma
                             int count)
 {
     ExecuteVertex *out;
-    unsigned long color;
+    unsigned int color;
     int i;
 
     if (material == MATERIAL_SKIP)

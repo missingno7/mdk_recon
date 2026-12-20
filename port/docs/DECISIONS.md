@@ -235,10 +235,24 @@ resize during pause from exposing only the CPU sky. The CPU profiler writes its 
 after issuing glyphs inside a frame lock. In fill mode its comparison waits for unlock
 so the first label cannot consume the snapshot early.
 
+## Linux (0.1.2)
+
+The shared source spelled 32-bit integers as `long`, which is 64 bits on Linux and other LP64 systems.
+Records read from the game files (alien animation offsets, hide flags, script offsets, key words) then had
+the wrong size. The shared game code now spells them `int`. Watcom C has 32-bit `int` and `long`, and all
+120 reconstructed objects stay byte-identical (decision D66 of the reconstruction). The Win32 API
+declarations keep `long`. Print calls whose original format says `%lu` or `%ld` cast their arguments to
+`long`, so the format strings stay those of the original.
+
+`posix_abi.h`, included first on other systems, gives the Win32 calling conventions an empty meaning,
+declares the Watcom/Microsoft `stricmp` spellings and replaces `rand()`. The game scales `rand()` as a
+15-bit value (`rndint` is `(rand() * limit) >> 15`); glibc returns 31 bits, which ran indexes past their
+arrays. `core/posix.c` uses the Microsoft C runtime's generator, so both systems draw the same sequence.
+The six-level soak produces bit-identical screenshots on Windows (MinGW GCC 12) and Linux (GCC 11 and 15).
+
 ## Remaining limits
 
-The tested ABI is little-endian Windows x64 with 32-bit `long`. Some shared packed scalar records
-and CRT declarations still assume that ABI. The arithmetic uses native floating point, and the CPU
+The tested ABIs are little-endian Windows x64 (32-bit `long`) and Linux x86-64 (64-bit `long`). The arithmetic uses native floating point, and the CPU
 compatibility routines report a family 6 processor without hardware probes. The original renderer
 uses affine texture interpolation. Full-game fidelity, timing against the original, other host toolchains
 and a complete playthrough remain open.

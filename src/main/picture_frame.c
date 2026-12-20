@@ -13,7 +13,7 @@ void texture_set_frame(matdef *material, int relative, float frame)
     int changed = 0;
     int pixels = material->xsize * material->ysize;
     byte *offsets = bitmap + pixels + sizeof(float);
-    long *table = (long *)offsets;
+    int *table = (int *)offsets;
     float current = ((float *)offsets)[-1];
     int index, data_index;
 

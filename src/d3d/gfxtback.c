@@ -48,7 +48,7 @@ void backdrop_setup(void)
     SurfaceDesc locked;
     int i = 0;
     int width;
-    long result;
+    int result;
     byte *src;
     unsigned short *dest;
 
@@ -125,7 +125,7 @@ void sky_draw(POINT *origin, const POINT *size)
     float heading;
     int remaining;
     int piece;
-    long result;
+    int result;
     POINT dest_origin = { 0, 0 };
     BlitEffects fill;
     BlitEffects black;

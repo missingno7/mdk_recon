@@ -1,12 +1,14 @@
 # Third-party software in the MDK native port
 
-The Windows x64 ZIP includes the SDL shared library and a MinGW-w64 build of `mdk.exe`.
+The Windows x64 ZIP includes the SDL shared library and a MinGW-w64 build of `mdk.exe`. The Linux x86-64
+archive includes the SDL shared library and a GCC build of `mdk`.
 It contains no retail executables, game data or publisher artwork. See [LICENSE](LICENSE)
 for the terms covering the port and the reconstructed game code.
 
 ## SDL 3
 
-`SDL3.dll` is the unmodified x64 library from SDL 3.4.16 in the tested release.
+`SDL3.dll` is the unmodified x64 library from SDL 3.4.16 in the tested release. `libSDL3.so.0` in the Linux
+archive is built from the unmodified SDL 3.4.16 source.
 [SDL uses the zlib licence](https://www.libsdl.org/license.php). The notice below
 comes from the SDL distribution's `LICENSE.txt`.
 

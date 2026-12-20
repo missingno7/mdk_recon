@@ -9,7 +9,7 @@ extern unsigned movie_banks_per_window;
 extern void (__cdecl *movie_bank_switch)(unsigned);
 extern MovieShow movie_show_callback;
 extern void __cdecl movie_write_vga(byte sync, const byte *registers);
-__declspec(dllimport) unsigned long __stdcall timeGetTime(void);
+__declspec(dllimport) unsigned int __stdcall timeGetTime(void);
 
 void __cdecl movie_memory(MovieAlloc allocate, MovieFree release)
 {

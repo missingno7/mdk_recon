@@ -15,7 +15,7 @@
 #define D3D_STAGE_SECONDS 2.0
 #define D3D_STAGE_LIMIT 8
 
-extern unsigned long renderer_options, device_caps;
+extern unsigned int renderer_options, device_caps;
 extern int max_texture_size;
 #include <fields.h>
 

@@ -19,11 +19,11 @@ typedef struct { int x, y; } ScreenPos;
 
 extern RGBQUAD palette_rgb[256];
 /* The two previous view positions identify the borders to clear on each page of the flip chain. */
-void move_video_view(long left, long top, long previous_left, long previous_top)
+void move_video_view(int left, int top, int previous_left, int previous_top)
 {
     BltFx fx;
     RECT rect;
-    long min_left, strip_width;
+    int min_left, strip_width;
 
     if (primary_surface->lpVtbl->IsLost(primary_surface) == DDERR_SURFACELOST)
         primary_surface->lpVtbl->Restore(primary_surface);

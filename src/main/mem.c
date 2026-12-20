@@ -15,7 +15,7 @@
 
 #pragma pack(1)
 typedef struct Packet {
-    unsigned long magic, size;
+    unsigned int magic, size;
     struct Packet *next, *prev;
     char file[20];
     int line;
@@ -25,14 +25,14 @@ static int initialized = 0;
 static int options = 0;
 static char *guard = "0123456789ABCDEF";
 static struct {
-    unsigned long largest, totalBytes, currentCount, currentBytes;
-    unsigned long maxBytes, totalCount, maxCount;
+    unsigned int largest, totalBytes, currentCount, currentBytes;
+    unsigned int maxBytes, totalCount, maxCount;
     Packet root;
 } heap;
 #pragma pack()
 /* MDK95 and 3DFX both leave one word after the heap, before different tables.
    Its purpose and original name are unknown; nothing in this unit reads it. */
-static unsigned long unknown_after_heap;
+static unsigned int unknown_after_heap;
 
 /* No caller in the image: the boundary is reviewed (D51), the name is ours. */
 void MemError(int code, char *msg)
@@ -53,7 +53,7 @@ void MemCheckBounds(Packet *p)
     edge = (char *)(p + 1);
     data = edge + GUARD;
     if (memcmp(edge, guard, GUARD)) {
-        sprintf(msg, "Crpt strt pkt sz/ad %lu/" ADDRESS_HEX, p->size, (Address)data);
+        sprintf(msg, "Crpt strt pkt sz/ad %lu/" ADDRESS_HEX, (unsigned long)p->size, (Address)data);
         debug_error(msg);
         sprintf(msg, "  from %s line %d", p->file, p->line);
         debug_error(msg);
@@ -62,7 +62,7 @@ void MemCheckBounds(Packet *p)
     }
     edge += p->size + GUARD;
     if (memcmp(edge, guard, GUARD)) {
-        sprintf(msg, "Crpt end pkt sz/ad %lu/" ADDRESS_HEX, p->size, (Address)data);
+        sprintf(msg, "Crpt end pkt sz/ad %lu/" ADDRESS_HEX, (unsigned long)p->size, (Address)data);
         debug_error(msg);
         sprintf(msg, "  from %s line %d", p->file, p->line);
         debug_error(msg);
@@ -150,7 +150,7 @@ void MemTerm(void)
             data = (char *)(p + 1);
             if (options & BOUNDS)
                 data += GUARD;
-            fprintf(stderr, "Memory block size %lu at " ADDRESS_HEX "\n", p->size, (Address)data);
+            fprintf(stderr, "Memory block size %lu at " ADDRESS_HEX "\n", (unsigned long)p->size, (Address)data);
             fprintf(stderr, "  from MemAlloc in %s at line %d\n", p->file, p->line);
         }
     }
@@ -163,19 +163,19 @@ void MemStats(void)
     Packet *p;
     char msg[100];
     if (options & STATS) {
-        sprintf(msg, "  Total # of allocations  : %8lu", heap.totalCount);
+        sprintf(msg, "  Total # of allocations  : %8lu", (unsigned long)heap.totalCount);
         debug_error(msg);
-        sprintf(msg, "  Max simultaneous allocs : %8lu", heap.maxCount);
+        sprintf(msg, "  Max simultaneous allocs : %8lu", (unsigned long)heap.maxCount);
         debug_error(msg);
-        sprintf(msg, "  Total allocated bytes   : %8lu", heap.totalBytes);
+        sprintf(msg, "  Total allocated bytes   : %8lu", (unsigned long)heap.totalBytes);
         debug_error(msg);
-        sprintf(msg, "  Max simultaneous bytes  : %8lu", heap.maxBytes);
+        sprintf(msg, "  Max simultaneous bytes  : %8lu", (unsigned long)heap.maxBytes);
         debug_error(msg);
-        sprintf(msg, "  Largest allocation      : %8lu", heap.largest);
+        sprintf(msg, "  Largest allocation      : %8lu", (unsigned long)heap.largest);
         debug_error(msg);
-        sprintf(msg, "  Current allocated bytes : %8lu", heap.currentBytes);
+        sprintf(msg, "  Current allocated bytes : %8lu", (unsigned long)heap.currentBytes);
         debug_error(msg);
-        sprintf(msg, "  Current allocs          : %8lu", heap.currentCount);
+        sprintf(msg, "  Current allocs          : %8lu", (unsigned long)heap.currentCount);
         debug_error(msg);
     }
     for (p = heap.root.next; p->magic != ROOT; p = p->next) {
@@ -204,10 +204,10 @@ void MemBaseName(int len, char *out, char *path)
     out[end - start + 1] = 0;
 }
 
-void *MemAlloc(unsigned long size, char *file, unsigned short line)
+void *MemAlloc(unsigned int size, char *file, unsigned short line)
 {
     Packet *p;
-    unsigned long bytes;
+    unsigned int bytes;
     char *data;
 
     if (!initialized)
@@ -253,10 +253,10 @@ void *MemAlloc(unsigned long size, char *file, unsigned short line)
     return data;
 }
 
-void *MemAllocLevel(unsigned long size, char *file, unsigned short line)
+void *MemAllocLevel(unsigned int size, char *file, unsigned short line)
 {
     Packet *p;
-    unsigned long bytes;
+    unsigned int bytes;
     char *data;
 
     if (!initialized)
@@ -334,24 +334,24 @@ void LevelFree(void *data, char *file, unsigned short line)
     mem_free(data, file, line);
 }
 
-void *MemAllocMsg(unsigned long size, char *what, char *file, unsigned short line)
+void *MemAllocMsg(unsigned int size, char *what, char *file, unsigned short line)
 {
     char msg[200];
     void *p = MemAlloc(size, file, line);
     if (!p) {
-        sprintf(msg, "No memory for %s (%ld bytes)(%s:%d)", what, size, file, line);
+        sprintf(msg, "No memory for %s (%ld bytes)(%s:%d)", what, (long)size, file, line);
         debug_error(msg);
         QuitGame(999);
     }
     return p;
 }
 
-void *MemAllocLevelMsg(unsigned long size, char *what, char *file, unsigned short line)
+void *MemAllocLevelMsg(unsigned int size, char *what, char *file, unsigned short line)
 {
     char msg[200];
     void *p = MemAllocLevel(size, file, line);
     if (!p) {
-        sprintf(msg, "No memory for %s (%ld bytes)(%s:%d)", what, size, file, line);
+        sprintf(msg, "No memory for %s (%ld bytes)(%s:%d)", what, (long)size, file, line);
         debug_error(msg);
         QuitGame(999);
     }
@@ -360,11 +360,11 @@ void *MemAllocLevelMsg(unsigned long size, char *what, char *file, unsigned shor
 
 #pragma pack(1)
 typedef struct {
-    unsigned long size;
+    unsigned int size;
     char *file;
     int line;
     Address address;
-    unsigned long magic;
+    unsigned int magic;
 } MemRecord;
 #pragma pack()
 

@@ -121,15 +121,15 @@ void draw_damp_anim(int x, int y, const RleSprite *sprite,
 #else
 /* The on-disk header is four packed 16-bit fields. Read the sign-bearing
  * halves as the upper halves of the overlapping words used by the PC code. */
-#define HOTSPOT_X(sprite) (*(const long *)(&(sprite)->height) >> 16)
-#define HOTSPOT_Y(sprite) (*(const long *)(&(sprite)->hotspot_x) >> 16)
+#define HOTSPOT_X(sprite) (*(const int *)(&(sprite)->height) >> 16)
+#define HOTSPOT_Y(sprite) (*(const int *)(&(sprite)->hotspot_x) >> 16)
 #endif
 
 /* Mac name is draw_anim. */
 void draw_anim(int x, int y, const RleSprite *sprite)
 {
     RleSize size;
-    long hx, hy;
+    int hx, hy;
 
     if (!sprite)
         return;

@@ -6,7 +6,7 @@ You need Windows 10 or later on x64, OpenGL 3.3 and your own copy of MDK.
 The ZIP contains no game data.
 
 1. Install MDK from GOG or Steam. Open the game folder containing `MISC`, `TRAVERSE`, `FALL3D` and `STREAM`.
-2. Extract `mdk-port-0.1.1-win64.zip` into that folder. Keep the new `mdk-port` folder next to those four
+2. Extract `mdk-port-0.1.2-win64.zip` into that folder. Keep the new `mdk-port` folder next to those four
    folders. Windows treats `mdk.exe` and `MDK.EXE` as the same name, so keep the port in its own folder.
 3. Double-click `mdk-port\mdk.exe`. Leave `SDL3.dll` beside it. Press **Alt+Enter** to toggle fullscreen.
 
@@ -14,6 +14,19 @@ After installation the game folder can be read-only. Paste `%APPDATA%\mdk` into 
 `SAVES\`, the game's own `MDK.CFG` and the optional `settings.cfg` for [video options](#video).
 The port uses SDL's per-user preferences folder and leaves the original settings and saves alone.
 To uninstall, remove just the `mdk-port` folder. This keeps your saves.
+
+## Install the Linux release
+
+You need 64-bit Linux with glibc 2.35 or later (Ubuntu 22.04, Debian 12, Fedora 36 or newer), X11 or
+Wayland, OpenGL 3.3 and your own copy of MDK. The archive contains no game data.
+
+1. Find the game folder containing `MISC`, `TRAVERSE`, `FALL3D` and `STREAM`. A GOG or Steam copy installed
+   through Wine, Proton, Lutris or Heroic works, and so do the files copied from your own disc.
+2. Extract `mdk-port-0.1.2-linux-x86_64.tar.gz` into that folder: `tar xzf mdk-port-0.1.2-linux-x86_64.tar.gz`.
+3. Run `mdk-port/mdk`, or `./mdk --data "/path/to/MDK"` from anywhere. Leave `libSDL3.so.0` beside it.
+
+Saves, `MDK.CFG` and `settings.cfg` go to `~/.local/share/mdk` (`$XDG_DATA_HOME/mdk`). File names in the
+game folder are matched regardless of case.
 
 ## Build from the repository root
 
@@ -50,11 +63,28 @@ ctest --test-dir build/rel --output-on-failure
 cpack --config build/rel/CPackConfig.cmake -C Release -G ZIP -B build/rel
 ```
 
-`build/rel/mdk-port-0.1.1-win64.zip` contains the stripped `mdk.exe`, `SDL3.dll`, `README.txt`, `LICENSE`
+`build/rel/mdk-port-0.1.2-win64.zip` contains the stripped `mdk.exe`, `SDL3.dll`, `README.txt`, `LICENSE`
 and `THIRD_PARTY.md` together under `mdk-port\`. Run `mdk.exe --version` to check the version or
 `mdk.exe --help` for launcher switches. Both work without game data.
 For unattended startup tests, `--frames N` with a positive frame count also suppresses error dialogs.
 Errors still go to stderr and startup failures return a nonzero exit code.
+
+## Package a Linux release
+
+The release is built on Ubuntu 22.04 (GCC 11, glibc 2.35) against SDL 3.4.16 built from source, so that it
+runs on that release and newer ones. The archive carries `libSDL3.so.0`, and `mdk` finds it beside itself
+(RUNPATH `$ORIGIN`).
+
+```sh
+cmake -S SDL3-3.4.16 -B build/sdl3 -DCMAKE_BUILD_TYPE=Release -DSDL_TESTS=OFF -DCMAKE_INSTALL_PREFIX=$PWD/build/sdl3-install
+cmake --build build/sdl3 --parallel && cmake --install build/sdl3
+cmake -S port -B build/rel -DCMAKE_BUILD_TYPE=Release -DMDK_WERROR=ON -DSDL3_DIR=$PWD/build/sdl3-install/lib/cmake/SDL3
+cmake --build build/rel --parallel
+ctest --test-dir build/rel --output-on-failure
+cpack --config build/rel/CPackConfig.cmake -C Release -G TGZ -B build/rel
+```
+
+With a distribution's SDL3 development package (3.2 or newer) the plain build above also works.
 
 ## Play with your own files
 

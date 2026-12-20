@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include "mdk.h"
 
-typedef void (*Progress)(long done, long total);
+typedef void (*Progress)(int done, int total);
 typedef void *(*Allocate)(unsigned);
 
 void SavePath(char *, char *);
@@ -28,7 +28,7 @@ struct find_t {
     char reserved[21];
     unsigned char attrib;
     unsigned short wr_time, wr_date;
-    unsigned long size;
+    unsigned int size;
     char name[256];
 };
 #pragma pack()

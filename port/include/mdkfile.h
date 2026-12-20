@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include "mdk.h"
 
-typedef void (*Progress)(long done, long total);
+typedef void (*Progress)(int done, int total);
 typedef void *(*Allocate)(unsigned);
 
 void SavePath(char *, char *);

@@ -45,7 +45,7 @@ void loading_update_one(int current, int total)
     loading_draw();
 }
 
-void CopyProgress(long current, long total)
+void CopyProgress(int current, int total)
 {
     loading.c2_current = current;
     loading.c2_total = total;

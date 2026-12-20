@@ -2,8 +2,8 @@
 #define MVE_PLAYER_H
 
 /* Win32 ABI declarations for the legacy SDK calls used here. */
-typedef unsigned long DWORD;
-typedef long HRESULT;
+typedef unsigned int DWORD;
+typedef int HRESULT;
 typedef struct MovieRect MovieRect;
 typedef struct IDirectDrawSurface IDirectDrawSurface;
 typedef struct IDirectSoundBuffer IDirectSoundBuffer;
@@ -26,7 +26,7 @@ typedef struct MoviePixelFormat {
  * ABI. */
 typedef struct DDSURFACEDESC {
     DWORD dwSize, flags, height, width;
-    long pitch;
+    int pitch;
     DWORD backBufferCount, depth, alphaDepth, reserved;
     void *lpSurface;
     MovieColorKey destOverlay, destBlt, srcOverlay, srcBlt;

@@ -27,7 +27,7 @@ void gf_text_bigcen(int a, int y, char *s) { (void)a; (void)y; (void)s; }
 void gf_text_smallcen(int a, int y, char *s) { gf_text_bigcen(a, y, s); }
 void gf_text_smallleft(int a, int x, int y, char *s) { (void)x; gf_text_bigcen(a, y, s); }
 
-void *MemAllocMsg(unsigned long n, char *s, char *p, unsigned short line)
+void *MemAllocMsg(unsigned int n, char *s, char *p, unsigned short line)
 {
     (void)n; (void)s; (void)p; (void)line;
     assert(0);

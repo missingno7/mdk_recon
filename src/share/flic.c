@@ -243,7 +243,7 @@ int FLIC_NextFrame(FLIC *f)
         return -3;
     if (!(f->flags & FLIC_MEMORY)) {
         if (frame.size > BUFFER_SIZE) {
-            fseek(f->fp, -(long)sizeof frame, SEEK_CUR);
+            fseek(f->fp, -(int)sizeof frame, SEEK_CUR);
             return -1;
         }
     }

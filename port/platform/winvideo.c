@@ -5,7 +5,7 @@
 int video_left = 20, video_top = 60;
 int previous_video_left = 20, previous_video_top = 60;
 
-void move_video_view(long left, long top, long previous_left, long previous_top)
+void move_video_view(int left, int top, int previous_left, int previous_top)
 {
     present_screen();
     /* Screen shake must never expose pixels from an earlier frame. */

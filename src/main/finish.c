@@ -14,16 +14,16 @@
 typedef struct Surface Surface;
 typedef struct {
     DWORD dwSize, dwFlags, dwHeight, dwWidth;
-    long lPitch;
+    int lPitch;
     DWORD dwBackBufferCount, dwMipMapCount, dwAlphaBitDepth, dwReserved;
     void *lpSurface;
     DWORD colorKeys[8], pixelFormat[8], caps;
 } SurfaceDesc;
 typedef struct {
     void *methods[25];
-    long (WINAPI *Lock)(Surface *, RECT *, SurfaceDesc *, DWORD, void *);
+    int (WINAPI *Lock)(Surface *, RECT *, SurfaceDesc *, DWORD, void *);
     void *otherMethods[6];
-    long (WINAPI *Unlock)(Surface *, void *);
+    int (WINAPI *Unlock)(Surface *, void *);
 } SurfaceOps;
 struct Surface { SurfaceOps *lpVtbl; };
 

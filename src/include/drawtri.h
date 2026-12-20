@@ -12,6 +12,6 @@ void begin_scene(void);
 void end_scene(void);
 void begin_batch(struct Batch *);
 void end_batch(struct Batch *);
-void DRAW_objects(Object *, int, float *, unsigned long);
+void DRAW_objects(Object *, int, float *, unsigned int);
 
 #endif

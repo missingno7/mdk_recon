@@ -160,7 +160,7 @@ void sky_release_texture(void)
 void query_free_texture_memory(DWORD *total, DWORD *available)
 {
     DWORD caps = DDSCAPS_TEXTURE;
-    long result;
+    int result;
     result = direct_draw2->methods->GetAvailableVidMem(direct_draw2, &caps, total, available);
     if (result) {
         debug_error("Cannot get free texture memory");
@@ -173,7 +173,7 @@ int texture_surface_changes_memory(SurfaceDesc *desc)
     DWORD before, after;
     RenderSurface *surface;
     RenderTexture *texture;
-    long result;
+    int result;
     query_free_texture_memory(NULL, &before);
     result = direct_draw->methods->CreateSurface(direct_draw, desc, &surface, NULL);
     if (result) {
@@ -427,7 +427,7 @@ int load_texture_surface(TextureSlot *slot)
     SurfaceDesc locked;
     DWORD color_key[2];
     int retries;
-    long result;
+    int result;
     void **texture;
     byte entries[256][4];
 

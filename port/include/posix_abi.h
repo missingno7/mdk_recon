@@ -11,4 +11,10 @@
 int stricmp(const char *a, const char *b);
 int _stricmp(const char *a, const char *b);
 
+/* The game expects a 15-bit rand() (RAND_MAX 0x7fff), as on Windows. */
+#define rand mdk_rand
+#define srand mdk_srand
+int mdk_rand(void);
+void mdk_srand(unsigned int value);
+
 #endif

@@ -629,11 +629,11 @@ void setup_alien_defaults(alien_data *alien)
     for (i = 0; i < count; ++i) {
         if (strmatch(name, (char *)entry + 1))
             break;
-        entry += *entry + 1 + sizeof(long);
+        entry += *entry + 1 + sizeof(int);
     }
     if (i < count) {
         entry += *entry + 1;
-        alien->cmdptr = command_table + *(unsigned long *)entry;
+        alien->cmdptr = command_table + *(unsigned int *)entry;
         tcmd_alien(alien);
         alien->cmdptr = 0;
     }
@@ -688,11 +688,11 @@ void arena_aliens(arena_struct *arena)
             for (i = 0; i < count; ++i) {
                 if (strmatch(name, (char *)entry + 1))
                     break;
-                entry += *entry + 1 + sizeof(long);
+                entry += *entry + 1 + sizeof(int);
             }
             if (i < count) {
                 entry += *entry + 1;
-                alien->cmdptr = command_table + *(unsigned long *)entry;
+                alien->cmdptr = command_table + *(unsigned int *)entry;
             }
         } else if (spot->type == 4) {
             for (alien = arena->alive_alien; alien; alien = alien->next) {
@@ -726,11 +726,11 @@ void arena_aliens(arena_struct *arena)
             for (i = 0; i < count; ++i) {
                 if (strmatch(name, (char *)entry + 1))
                     break;
-                entry += *entry + 1 + sizeof(long);
+                entry += *entry + 1 + sizeof(int);
             }
             if (i < count) {
                 entry += *entry + 1;
-                alien->cmdptr = command_table + *(unsigned long *)entry;
+                alien->cmdptr = command_table + *(unsigned int *)entry;
             }
 
             if (strmatch("SW_DUMMY", alien->model->ename)) {
@@ -1420,7 +1420,7 @@ byte *cmdtab_get_obtab(void)
     count = *(int *)table;
     table += sizeof(int);
     for (i = 0; i < count; ++i)
-        table += *table + 1 + sizeof(long);
+        table += *table + 1 + sizeof(int);
     return table;
 }
 
@@ -1430,7 +1430,7 @@ byte *cmdtab_get_setup(void)
     int i, count = *header++;
     byte *table = (byte *)header;
     for (i = 0; i < count; ++i)
-        table += *table + 1 + sizeof(long);
+        table += *table + 1 + sizeof(int);
     return table;
 }
 
@@ -1440,7 +1440,7 @@ byte *cmdtab_get_arena(void)
     int i, count = *header++;
     byte *table = (byte *)header;
     for (i = 0; i < count; ++i)
-        table += *table + 1 + sizeof(long);
+        table += *table + 1 + sizeof(int);
     return table;
 }
 
@@ -1454,14 +1454,14 @@ void cmdtab_get_arena_info(char *name, char *background, char *song)
     count = *(int *)table;
     for (i = 0; i < count; ++i) {
         if (strmatch(name, (char *)entry + 1)) {
-            unsigned long offset = *(unsigned long *)(entry + *entry + 1);
+            unsigned int offset = *(unsigned int *)(entry + *entry + 1);
             entry = command_table + offset;
             strcpy(background, (char *)entry + 1);
             entry += *entry + 1;
             strcpy(song, (char *)entry + 1);
             return;
         }
-        entry += *entry + 1 + sizeof(long);
+        entry += *entry + 1 + sizeof(int);
     }
     *background = *song = 0;
 }
@@ -1469,7 +1469,7 @@ void cmdtab_get_arena_info(char *name, char *background, char *song)
 byte *cmdtab_get_arena_control(char *name)
 {
     byte *table, *entry;
-    unsigned long offset;
+    unsigned int offset;
     int i, count;
 
     table = cmdtab_get_arena();
@@ -1478,15 +1478,15 @@ byte *cmdtab_get_arena_control(char *name)
     for (i = 0; i < count; ++i) {
         if (strmatch(name, (char *)entry + 1)) {
             byte *base = command_table;
-            offset = *(unsigned long *)(entry + *entry + 1);
+            offset = *(unsigned int *)(entry + *entry + 1);
             entry = base + offset;
             entry += *entry + 1;
-            offset = *(unsigned long *)(entry + *entry + 1);
+            offset = *(unsigned int *)(entry + *entry + 1);
             if (!offset)
                 return 0;
             return base + offset;
         }
-        entry += *entry + 1 + sizeof(long);
+        entry += *entry + 1 + sizeof(int);
     }
     return 0;
 }

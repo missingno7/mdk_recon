@@ -10,7 +10,7 @@
 #include "savegame.h"
 #pragma pack(1)
 extern FILE *saveFile;
-long saveSize;
+int saveSize;
 unsigned char *saveBuffer;
 int saveFill, simpleSave;
 unsigned checksum;

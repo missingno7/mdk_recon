@@ -18,7 +18,7 @@
     fprintf(stderr, "%s:%d: %s\n", __FILE__, __LINE__, #expr); exit(1); \
 } } while (0)
 
-void *MemAllocMsg(unsigned long n, char *tag, char *file, unsigned short line)
+void *MemAllocMsg(unsigned int n, char *tag, char *file, unsigned short line)
 {
     (void)tag;
     (void)file;

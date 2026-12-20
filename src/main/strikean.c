@@ -69,7 +69,7 @@ void airstrike_anim(int opt)
     plane = gen_alien(damp_loc.arena,5000,5000,10000,1,en,NULL,0);
     if (!plane) return;
     if (player.air_strike && opt != 1) {
-        plane->objhideflags = ~0UL;
+        plane->objhideflags = ~0U;
         for (i = 0; i < plane->model->numobjs; i++) {
             for (part = plane_parts; part->name; part++) {
                 if (!_stricmp(part->name, plane->model->objlist[i].oname)) {

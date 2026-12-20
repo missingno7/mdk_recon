@@ -48,7 +48,7 @@ void present_screen(void);
 void capture_presented_frame(void);
 void lockFrame(unsigned short **, int *);
 void unlockFrame(void);
-void move_video_view(long, long, long, long);
+void move_video_view(int, int, int, int);
 void end_frame(void);
 void present_indexed_frame(const byte *);
 void clearVideo(void);

@@ -1,0 +1,40 @@
+MDK native port @PROJECT_VERSION@ for Linux x86-64
+
+You need a 64-bit Linux with glibc 2.35 or later (Ubuntu 22.04, Debian 12,
+Fedora 36 or newer), X11 or Wayland, OpenGL 3.3 and your own copy of MDK.
+The archive contains no game data.
+
+1. Find your MDK game folder, the one with MISC, TRAVERSE, FALL3D and
+   STREAM. A GOG or Steam copy installed through Wine, Proton, Lutris or
+   Heroic works; so do the files copied from your own disc.
+2. Extract the archive there. Keep the mdk-port folder beside MISC,
+   TRAVERSE, FALL3D and STREAM. Leave the original files in place.
+3. Run mdk-port/mdk. Keep libSDL3.so.0 beside it.
+
+To keep the port elsewhere, start it with the game folder:
+    ./mdk --data "/path/to/MDK"
+
+Use the arrow keys and Enter in menus. Esc goes back. During play, use
+the arrows to move and turn, left Alt to jump, left Ctrl to fire, Space
+for sniper mode and P to pause. Change bindings in Options. Alt+Enter
+switches between a window and fullscreen.
+
+Change video settings in the game under Options > Video. Most changes
+apply at once; a renderer change applies after a restart. Your SAVES
+folder, game settings (MDK.CFG) and settings.cfg are in ~/.local/share/mdk
+(or $XDG_DATA_HOME/mdk). You can also edit settings.cfg as plain text
+while the game is closed, one setting per line:
+
+fullscreen=desktop
+vsync=on
+window=1920x1080
+msaa=4
+
+The default enhanced renderer fits a 5:3 picture. Use view=original for
+the full 4:3 page or renderer=original for the original 640x480 renderer.
+MDK switches to the original renderer if OpenGL cannot start.
+
+Report problems at https://github.com/missingno7/mdk_recon/issues
+Include version @PROJECT_VERSION@, distribution, desktop (X11 or Wayland),
+graphics card and driver, game edition, steps to reproduce the problem and
+any error text. Keep game files private.

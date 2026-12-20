@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20)
 
-project(mdk VERSION 0.1.1 LANGUAGES C)
+project(mdk VERSION 0.1.2 LANGUAGES C)
 
 # MDK native port (docs/ARCHITECTURE.md). Targets, each depending only on those above it:
 #   mdk-core      byte readers, read-only game files; no SDL
@@ -44,6 +44,9 @@ add_library(mdk-core STATIC
     core/bni.c core/bni.h
     core/picture.c core/picture.h)
 target_include_directories(mdk-core PUBLIC .)
+if(NOT WIN32)
+    target_sources(mdk-core PRIVATE core/posix.c)
+endif()
 
 add_library(mdk-headers INTERFACE)
 target_include_directories(mdk-headers INTERFACE include ../src/include)
@@ -195,6 +198,8 @@ endif()
 if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
     # GCC diagnoses a deliberate zero-byte PC memset and fixed-width model names.
     set_source_files_properties(../src/main/keys.c PROPERTIES COMPILE_OPTIONS -Wno-memset-transposed-args)
+    # Alien opcode 159 with an operand above 2 passes an unset point, as the original does (GCC 11 flags it).
+    set_source_files_properties(../src/main/tr_alcmd.c PROPERTIES COMPILE_OPTIONS -Wno-uninitialized)
     # mem.c keeps an unread word of the original storage layout (unknown_after_heap).
     set_source_files_properties(../src/main/mem.c PROPERTIES COMPILE_OPTIONS -Wno-unused-variable)
     set_source_files_properties(../src/share/allocenm.c PROPERTIES COMPILE_OPTIONS -Wno-stringop-truncation)
@@ -264,6 +269,21 @@ if(MDK_BUILD_APP)
 
         set(CPACK_GENERATOR ZIP)
         set(CPACK_PACKAGE_FILE_NAME "mdk-port-${PROJECT_VERSION}-win64")
+        set(CPACK_INCLUDE_TOPLEVEL_DIRECTORY OFF)
+        include(CPack)
+    elseif(UNIX AND NOT APPLE AND CMAKE_SIZEOF_VOID_P EQUAL 8)
+        # Linux: the release folder carries the SDL library it was built with and
+        # finds it beside the program (RUNPATH $ORIGIN).
+        target_link_options(mdk PRIVATE $<$<CONFIG:Release>:-s>)
+        set_target_properties(mdk PROPERTIES INSTALL_RPATH "$ORIGIN")
+        configure_file(packaging/README-linux.txt.in generated/README.txt @ONLY)
+        install(TARGETS mdk RUNTIME DESTINATION mdk-port)
+        install(FILES "$<TARGET_FILE:SDL3::SDL3-shared>" DESTINATION mdk-port RENAME libSDL3.so.0)
+        install(FILES "${CMAKE_CURRENT_BINARY_DIR}/generated/README.txt" LICENSE THIRD_PARTY.md
+                DESTINATION mdk-port)
+
+        set(CPACK_GENERATOR TGZ)
+        set(CPACK_PACKAGE_FILE_NAME "mdk-port-${PROJECT_VERSION}-linux-x86_64")
         set(CPACK_INCLUDE_TOPLEVEL_DIRECTORY OFF)
         include(CPack)
     endif()

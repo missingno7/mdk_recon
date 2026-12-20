@@ -36,8 +36,8 @@ typedef union {
 } KeyInfo;
 
 typedef struct {
-    unsigned long pressed[4];
-    unsigned long down[4];
+    unsigned int pressed[4];
+    unsigned int down[4];
 } KeyState;
 #pragma pack()
 extern KeyState *key_bits;

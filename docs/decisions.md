@@ -1360,3 +1360,16 @@ Result: pending 65 -> 39 (1,130 game C functions closed), D39 311 discharges; pl
 bytes, historical control (WinMain as compiled, no play helper) 41,352; tools/baseline.py diff: 141 gains, 0 losses.
 Remaining differences, by class, in research/image5/REPORT.md.
 
+## D66 (supervisor, 2026-12-20) 32-bit integers spelled `int` in the shared game source, for 64-bit Linux
+
+The native port (D57) now also builds on Linux x86-64, where `long` is 64 bits. 108 uses of `long` in the shared
+game code outside the Win32 API headers (win*.h, ddraw*, d3d*, execute_types.h, palette_win32.h,
+render_texture.h, stream_render.h, address.h) are spelled `int` (research/lp64/long2int.py: outside strings and
+comments). Exceptions kept as `long`: control.c's ctl_init (read with the original's `%lu`) and the two
+tr_alcmd.c diagnostic casts. Seven print calls with the original's `%lu`/`%ld` formats cast their arguments to
+`long`; strikean.c writes `~0U` for `~0UL`. Watcom C 11.0 (and MSVC 4.2) give `int` and `long` the same 32-bit
+representation: `tools/keep.py check`: 120 of 120 objects identical; every changed unit deterministic; ledger
+republished; tools/baseline.py diff against the previous replay: 0 gains, 0 losses (141 / 0 against the
+campaign baseline). This is a spelling change made for the port, not a historical claim: the original may well
+have written `long`.
+

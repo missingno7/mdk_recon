@@ -49,8 +49,8 @@ enum {
 };
 
 static int installed = 0;
-static unsigned long pressed[4] = {0};
-static unsigned long previous[4] = {0};
+static unsigned int pressed[4] = {0};
+static unsigned int previous[4] = {0};
 
 /* Scan-code words and masks for a-z followed by 0-9. */
 #define LETTER_CODES(X) \
@@ -60,7 +60,7 @@ static unsigned long previous[4] = {0};
     X(11), X(2), X(3), X(4), X(5), X(6), X(7), X(8), X(9), X(10)
 #define KEY_WORD(n) ((n) >> 5)
 static int letter_word[36] = { LETTER_CODES(KEY_WORD) };
-static unsigned long letter_mask[36] = { LETTER_CODES(BIT) };
+static unsigned int letter_mask[36] = { LETTER_CODES(BIT) };
 #define ALNUM_WORD_0 0xc3ff0ffcUL
 #define ALNUM_WORD_1 0x7f07fUL
 

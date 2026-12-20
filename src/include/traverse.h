@@ -14,7 +14,7 @@ typedef struct Fan Fan;
 struct AlienAnim {
     float speed;
     int npieces, nframes;
-    unsigned long offpieces[1];
+    unsigned int offpieces[1];
 };
 struct hotspot_struct {
     int type;
@@ -114,7 +114,7 @@ struct alien_data {
     union { alien_data *buddy; int buddy_id; };
     arena_struct *newarena;
     float touchscale, hitrange;
-    unsigned long objhideflags;
+    unsigned int objhideflags;
     unsigned detached_parts;
     byte linecolour, lineflags;
     Point3D line[2][2];
@@ -135,7 +135,7 @@ struct alien_data {
             float radius;
             union { struct { byte flags, visibility; short delay; }; void *flag_slot; };
             char *opened, *opening, *closed, *closing;
-            unsigned long hideClosed, hideOpen;
+            unsigned int hideClosed, hideOpen;
         } door;
         struct {
             int stage, tooth;
@@ -264,7 +264,7 @@ typedef struct {
     arena_struct *song_overlay;
     char music[12], ambient[12];                                    /* 174 */
     float vars[4];
-    unsigned long varflags;
+    unsigned int varflags;
     int level_ending, flight, flashlut, flashlutlast, hurtlut;
     union { int hurtlutlast; float fade; };                         /* 1b4 two files read this word with two types */
     float pivot_distance, pivot_height;

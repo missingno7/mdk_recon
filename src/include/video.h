@@ -23,7 +23,7 @@ void set_palette(byte *, int);
 void refresh_colors(void);
 void refresh_display(void);
 void expand_video_pixels(unsigned short *, const byte *, unsigned);
-void move_video_view(long left, long top, long previous_left, long previous_top);
+void move_video_view(int left, int top, int previous_left, int previous_top);
 
 /* Flash overlay material and renderer option. */
 #define MATERIAL_FLASH_OVERLAY (-1037)

@@ -1494,7 +1494,7 @@ void STREAM_CreateBackground(void)
     SurfaceDesc desc;
     byte *src;
     unsigned x, y;
-    long result;
+    int result;
 
     for (x = 0; x < 256; x++)
         pixels[x] = pack_color(texture_palette[x][0], texture_palette[x][1],

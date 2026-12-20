@@ -153,7 +153,7 @@ static int compare(const void *left, const void *right)
         break; \
     }
 /* This entry starts at index zero in the shared sort buffers, replacing any open polygon list. */
-void DRAW_objects(Object *objects, int count, float *matrix, unsigned long hide_mask)
+void DRAW_objects(Object *objects, int count, float *matrix, unsigned int hide_mask)
 {
     /* The same local is a triangle vertex during sorting and the vertex-array base during drawing. */
     Point3D2D *vertices;
@@ -213,7 +213,7 @@ void DRAW_objects(Object *objects, int count, float *matrix, unsigned long hide_
 
 /* Address the game-state member directly. The native short-name macro is restored below. */
 
-void DRAW_objects_nosort(Object *objects, int count, float *matrix, unsigned long hide_mask)
+void DRAW_objects_nosort(Object *objects, int count, float *matrix, unsigned int hide_mask)
 {
     Triangle *tri;
     int part, i;
@@ -275,7 +275,7 @@ void DRAW_CreateDummyPolyInList(BspObject *effect)
 }
 
 void DRAW_CreatePolyList(Object *objects, int count, float *matrix, matdef **textures,
-                       unsigned long hide_mask)
+                       unsigned int hide_mask)
 {
     int part, i;
     Point3D2D *c, *a, *b;

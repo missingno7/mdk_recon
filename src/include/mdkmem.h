@@ -3,8 +3,8 @@
 
 #include "mdk.h"
 
-void *MemAlloc(unsigned long, char *, unsigned short);
-void *MemAllocMsg(unsigned long, char *, char *, unsigned short);
+void *MemAlloc(unsigned int, char *, unsigned short);
+void *MemAllocMsg(unsigned int, char *, char *, unsigned short);
 void mem_free(void *, char *, unsigned short);
 
 #pragma pack(1)

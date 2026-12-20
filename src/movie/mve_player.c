@@ -515,7 +515,7 @@ void __cdecl movie_sync_audio(void)
             movie_start_timer(movie_clock_period);
         }
     } else {
-        long margin;
+        int margin;
 
         target = (movie_audio_positions[movie_audio_read_index] + movie_audio_caps.bufferBytes +
             movie_audio_packet_bytes) % movie_audio_caps.bufferBytes;
@@ -523,7 +523,7 @@ void __cdecl movie_sync_audio(void)
         if (margin < 0)
             margin += movie_audio_caps.bufferBytes;
         margin = movie_audio_caps.bufferBytes - margin - 1;
-        if (margin > (long)movie_audio_caps.bufferBytes / 2)
+        if (margin > (int)movie_audio_caps.bufferBytes / 2)
             margin = movie_audio_caps.bufferBytes >> 1;
         play = (play - margin + movie_audio_caps.bufferBytes) % movie_audio_caps.bufferBytes;
         if (!RING_CONTAINS(play, write, target))

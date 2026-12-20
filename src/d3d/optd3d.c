@@ -108,7 +108,7 @@ static void draw_d3d_option(int row, int selected, int value, int unavailable)
 void update_d3d_options(void)
 {
     int row;
-    unsigned long toggled;
+    unsigned int toggled;
 
     if (d3d_test_stage) {
         render_d3d_test();
@@ -200,7 +200,7 @@ void update_d3d_options(void)
             }
             break;
         case 4:
-            switch (((long)renderer_options >> OPT_SIZE_SHIFT) & 3) { /* Mask off the sign extension. */
+            switch (((int)renderer_options >> OPT_SIZE_SHIFT) & 3) { /* Mask off the sign extension. */
             case 0:
                 draw_d3d_option(row, d3d_selected_option == row, 0, 0);
                 max_texture_size = 64;

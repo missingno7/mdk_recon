@@ -31,7 +31,7 @@ typedef struct {
     int lock_controls, autorecord, idle_ticks;
     int interobject_polysort, bsp_split_aliens, double_buffer, effects_detail;
     int no_die, suppress_abort;
-    unsigned long blink_counter;
+    unsigned int blink_counter;
     int pause_enabled, cpu_type;
     char *travname;
     int debug_enabled, intro_active, language, backdraw, sound_only, check_disc;

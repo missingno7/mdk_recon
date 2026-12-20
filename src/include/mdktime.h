@@ -3,7 +3,7 @@
 #pragma pack(1)
 typedef struct demomode {
     int playing, recording;
-    unsigned long data[5]; /* KEYS packet, a leading 1 and four pressed-key words. */
+    unsigned int data[5]; /* KEYS packet, a leading 1 and four pressed-key words. */
     int recorded_units120, playback_units120;
 } Demo;
 typedef struct Timing {

@@ -23,7 +23,7 @@ unsigned char extended_scan_codes[128] = {
 /* The original polling loop repeats the single-event update inline. */
 void update_scan_code(int down, int scan, int extended)
 {
-    unsigned long mask;
+    unsigned int mask;
     int index;
 
     if (extended)
@@ -68,7 +68,7 @@ void poll_keyboard(void)
                 int scan = events[i].offset & 255;
                 DWORD down;
                 int index;
-                unsigned long mask;
+                unsigned int mask;
                 if (scan > 127)
                     scan = extended_scan_codes[scan & 127];
                 down = events[i].data & 0x80;

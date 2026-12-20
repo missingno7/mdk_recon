@@ -31,7 +31,7 @@ extern int previous_anim;
 extern int damp_mat_loading;
 extern int corridor_loading;
 extern float movement_or_cursor;
-extern unsigned long damp_varflags;
+extern unsigned int damp_varflags;
 extern int level_over;
 extern int last_white_flash;
 extern int last_red_flash;
